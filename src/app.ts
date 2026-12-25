@@ -621,4 +621,5 @@ addEventListener("resize", () => {
   }
 });
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change", refaire);
-deux();
+if (document.readyState === "complete") deux();
+else addEventListener("load", deux);

@@ -25,4 +25,6 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
   réformes du chômage (6,5, addition sans proposant). Sans montant trouvé : CSG à +1 point pour tous, taxe foncière, RSA, police.
 - `src/_headers` interdit tout script extérieur, toute connexion et tout attribut `style` dans le HTML : passer par une classe.
   `no-transform` empêche Cloudflare d'insérer sa mesure d'audience.
+- Les couleurs des canvas viennent du CSS : premier dessin à `load`, jamais avant. Safari lance le script avant que la feuille de style
+  soit là, et tout sortait en noir (vu par Sylve sur iPhone, 25/12/2026).
 - La sonde flicker ne juge pas les canvas : regarder la boîte sur des captures.
