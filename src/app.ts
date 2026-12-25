@@ -1,4 +1,4 @@
-import { blocs, DEPENSES, P, PIB, pieces, RECETTES, TROU, type Groupe, type Piece } from "./donnees";
+import { DEPENSES, entrees, P, PIB, pieces, RECETTES, sorties, TROU, type Groupe, type Piece } from "./donnees";
 
 type Point = [number, number];
 type Case = { id: string; cle: string };
@@ -490,40 +490,50 @@ function deux() {
     n = 24,
     c = Math.floor(((w - 12) / 2 / n) * 10) / 10,
     h = Math.ceil(DEPENSES / n) * c,
+    vide = toile($<HTMLCanvasElement>("manque"), w, h),
     x = toile($<HTMLCanvasElement>("deux"), w, h),
-    dx = w - n * c,
-    e = Math.round(RECETTES);
-  const zones: [number, number, string, number][] = [];
-  const pose = (ox: number, i: number, col: string) => {
-    x.fillStyle = col;
-    x.fillRect(ox + (i % n) * c, h - (Math.floor(i / n) + 1) * c, c - 1, c - 1);
-  };
-  x.strokeStyle = css("--rec");
-  for (let i = 0; i < 1714; i++)
-    if (i < e) pose(0, i, css("--gris"));
-    else x.strokeRect((i % n) * c + 0.5, h - (Math.floor(i / n) + 1) * c + 0.5, c - 2, c - 2);
-  let s = 0,
-    i = 0;
-  for (const [nom, v, col] of blocs) {
-    const a = i;
-    s += v;
-    for (; i < Math.min(1714, Math.round(s)); i++) pose(dx, i, col);
-    zones.push([a, i, nom, v]);
+    e = Math.round(RECETTES),
+    fin = Math.round(DEPENSES);
+  const coin = (i: number): Point => [(i % n) * c, h - (Math.floor(i / n) + 1) * c];
+  vide.strokeStyle = css("--rec");
+  vide.lineWidth = 1.5;
+  for (let i = e; i < fin; i++) {
+    const [X, Y] = coin(i);
+    vide.strokeRect(X + 0.75, Y + 0.75, c - 2.5, c - 2.5);
   }
-  x.font = "600 12px system-ui";
+  x.font = "600 11px system-ui";
   x.textBaseline = "middle";
-  const mot = (t: string, ox: number, y: number) => {
-    const l = x.measureText(t).width;
-    x.fillStyle = "rgba(20,19,17,.82)";
+  const mot = (t: string, X: number, i: number) => {
+    const y = h - (i / n) * c;
+    x.fillStyle = "rgba(20,19,17,.78)";
     x.beginPath();
-    x.roundRect(ox, y - 9, l + 10, 18, 5);
+    x.roundRect(X, y - 7, x.measureText(t).width + 8, 14, 4);
     x.fill();
     x.fillStyle = "#fff";
-    x.fillText(t, ox + 5, y + 0.5);
+    x.fillText(t, X + 4, y + 0.5);
   };
-  for (const [a, b, nom, v] of zones) if (v >= 140) mot(nom, dx + 5, h - ((a + b) / 2 / n) * c);
-  mot("Impôts, cotisations…", 5, h / 2);
-  mot("Il manque 152,5", 5, h - ((e + 76) / n) * c);
+  const colonne = (gauche: number, blocs: typeof entrees, total: number) => {
+    let s = 0,
+      i = 0;
+    const noms: [string, string, number][] = [];
+    for (const [nom, v, col] of blocs) {
+      const a = i;
+      s += v;
+      x.fillStyle = col;
+      for (; i < Math.min(total, Math.round(s)); i++) {
+        const [X, Y] = coin(i);
+        x.fillRect(gauche + X, Y, c - 1, c - 1);
+      }
+      noms.push([nom, f(Math.round(v)), (a + i) / 2]);
+    }
+    for (const [nom, v, m] of noms) {
+      mot(nom, gauche + 3, m);
+      mot(v, gauche + n * c - x.measureText(v).width - 12, m);
+    }
+  };
+  colonne(0, entrees, e);
+  colonne(w - n * c, sorties, fin);
+  mot("Il manque 152,5", 3, (e + fin) / 2);
 }
 function apres() {
   const [o, k] = [ordre, couts],

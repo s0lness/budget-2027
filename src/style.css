@@ -96,8 +96,28 @@ button {
   font-size: 20px;
   font-variant-numeric: tabular-nums;
 }
-#deux {
+#pile {
+  position: relative;
   margin-bottom: 24px;
+}
+#deux {
+  position: relative;
+}
+#manque {
+  position: absolute;
+  left: 0;
+  top: 0;
+  animation: clignote 0.8s ease-in-out infinite alternate;
+}
+@keyframes clignote {
+  to {
+    opacity: 0.1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #manque {
+    animation: none;
+  }
 }
 #haut {
   position: sticky;

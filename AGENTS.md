@@ -3,7 +3,7 @@
 Jeu : on glisse des mesures débattues dans une boîte et on voit le déficit bouger. En ligne sur https://budget-2027.sylve.org,
 public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budget-2027. Aucun lien avec 2027.sylve.org.
 
-- `src/donnees.ts` : comptes de 2025, dépenses par bloc, mesures (`v` en milliards par an, `src` = page où le montant est lu).
+- `src/donnees.ts` : comptes de 2025, recettes (`entrees`, Insee, tableau 3.217) et dépenses (`sorties`, tableau 3.301) par bloc, mesures (`v` en milliards par an, `src` = page où le montant est lu).
 - `src/app.ts` : la boîte, le glisser-déposer, le bilan. `build.ts` produit `dist/`.
 - Lancer : `bun install`, `bun run servir`, puis http://127.0.0.1:8429. Avant un push : `bun run build` (types compris).
 - Déployer : `git push` sur `main`, Cloudflare Pages construit (`bun install && bun run build`, sortie `dist`).
