@@ -16,6 +16,8 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - Textes courts, mots simples, pas de jargon.
 - Page de garde et bilan : ronds pour les recettes, carrés pour les dépenses, sans compter sur la couleur (Sylve, 25/12/2026).
 - 1 carré = 1 milliard. Une pièce pleine réduit le déficit, une pièce en pointillés le creuse.
+- `de` : qui propose la mesure, jamais qui la chiffre seulement. Les partis sont regroupés par famille. « Tout poser » saute une mesure
+  déjà comprise dans une plus grosse de la même origine (demande de Sylve, 25/12/2026).
 - `contre` : mesures incompatibles ou comptées deux fois. L'écrire d'un seul côté suffit, `donnees.ts` complète l'autre.
 
 ## Pièges

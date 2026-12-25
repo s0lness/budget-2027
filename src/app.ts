@@ -1,4 +1,4 @@
-import { DEPENSES, entrees, P, PIB, pieces, RECETTES, sorties, TROU, type Groupe, type Piece } from "./donnees";
+import { DEPENSES, entrees, origines, P, PIB, pieces, RECETTES, sorties, TROU, type Groupe, type Origine, type Piece } from "./donnees";
 
 type Point = [number, number];
 type Case = { id: string; cle: string };
@@ -39,6 +39,7 @@ let remplace: { id: string; texte: string } | null = null,
   couts: string[] = [],
   choisi: string | null = null,
   tri: Groupe = "rp",
+  origine: Origine | "" = "",
   tenu: string | null = null,
   survol: number | null = null,
   ici = new Map<string, Point>(),
@@ -306,22 +307,39 @@ const boiteDe = (p: Piece, c = taille()): Point => {
   const F = forme(p.v);
   return [(Math.max(...F.map((a) => a[0])) + 1) * c, (Math.max(...F.map((a) => a[1])) + 1) * c];
 };
+function carte(p: Piece) {
+  const d = document.createElement("div");
+  d.className = "piece";
+  d.dataset.id = p.id;
+  d.innerHTML = `<button class="prise" aria-label="${p.nom}"><canvas></canvas></button><div><strong>${p.nom}</strong><a href="${p.src}" target="_blank" rel="noopener">${p.dit}</a></div><b class="${p.g}">${signe(p)}</b>`;
+  const c = W() / 23,
+    [w, h] = boiteDe(p, c);
+  dessine(toile(d.querySelector("canvas")!, w + 1, h + 1), p, 0, 0, c);
+  return d;
+}
+function lot() {
+  const choix: string[] = [];
+  if (!origine) return choix;
+  for (const p of pieces.filter((p) => origine && p.de.includes(origine)).sort((a, b) => b.v - a.v))
+    if (!p.contre?.some((c) => choix.includes(c))) choix.push(p.id);
+  return choix;
+}
 function liste() {
   document.querySelectorAll<HTMLElement>("#tri button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === tri)));
+  $("tri").hidden = !!origine;
+  $("lot").hidden = !origine;
+  const groupes: Groupe[] = origine ? ["rp", "rm", "dp", "dm"] : [tri];
   $("liste").replaceChildren(
-    ...pieces
-      .filter((p) => p.g === tri)
-      .sort((a, b) => b.v - a.v)
-      .map((p) => {
-        const d = document.createElement("div");
-        d.className = "piece";
-        d.dataset.id = p.id;
-        d.innerHTML = `<button class="prise" aria-label="${p.nom}"><canvas></canvas></button><div><strong>${p.nom}</strong><a href="${p.src}" target="_blank" rel="noopener">${p.dit}</a></div><b class="${p.g}">${signe(p)}</b>`;
-        const c = W() / 23,
-          [w, h] = boiteDe(p, c);
-        dessine(toile(d.querySelector("canvas")!, w + 1, h + 1), p, 0, 0, c);
-        return d;
-      }),
+    ...groupes.flatMap((g) => {
+      const cartes = pieces
+        .filter((p) => p.g === g && (!origine || p.de.includes(origine)))
+        .sort((a, b) => b.v - a.v)
+        .map(carte);
+      if (!origine || !cartes.length) return cartes;
+      const titre = document.createElement("h2");
+      titre.textContent = document.querySelector(`#tri [data-t=${g}]`)!.textContent;
+      return [titre, ...cartes];
+    }),
   );
   posees();
 }
@@ -332,6 +350,7 @@ function posees() {
     d.classList.toggle("posee", o);
     d.querySelector("button")!.setAttribute("aria-pressed", String(o));
   }
+  $("tout").textContent = lot().every(posee) ? "Tout retirer" : "Tout poser";
 }
 function oter(id: string) {
   ordre = ordre.filter((i) => i !== id);
@@ -427,6 +446,20 @@ function lacher(e: PointerEvent) {
   posees();
 }
 let fini = 0;
+const choixOrigine = $<HTMLSelectElement>("origine");
+for (const [o, nom] of Object.entries(origines)) choixOrigine.add(new Option(nom, o));
+choixOrigine.onchange = () => {
+  origine = choixOrigine.value as Origine | "";
+  liste();
+};
+$("tout").onclick = () => {
+  const l = lot(),
+    pleins = l.every(posee);
+  l.filter((id) => pleins || !posee(id)).forEach((id) => (pleins ? oter(id) : poser(id)));
+  choisi = null;
+  bouger();
+  posees();
+};
 $("liste").onpointerdown = (e) => {
   const cible = e.target as Element,
     d = cible.closest<HTMLElement>(".piece");
@@ -625,6 +658,7 @@ $("zero").onclick = () => {
   couts = [];
   choisi = null;
   tri = "rp";
+  origine = choixOrigine.value = "";
   montrer(2);
 };
 const refaire = () => montrer([1, 2, 3].find((i) => !$("vue" + i).hidden)!);

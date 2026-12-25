@@ -166,6 +166,30 @@ button {
   padding: 0 12px;
   font-size: 14px;
 }
+#origine {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 0 36px 0 12px;
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+  color: var(--encre);
+  font: inherit;
+  appearance: none;
+  background: var(--carte)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238d8a80' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 14px center;
+}
+#origine option {
+  background: var(--carte);
+  color: var(--encre);
+}
+#lot {
+  margin-top: 8px;
+}
+#lot p {
+  margin-top: 6px;
+}
 .tri {
   display: grid;
   grid-template-columns: 1fr 1fr;

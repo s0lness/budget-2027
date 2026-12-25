@@ -1,5 +1,26 @@
 export type Groupe = "rp" | "rm" | "dp" | "dm";
-export type Piece = { id: string; g: Groupe; v: number; nom: string; qui: string; dit: string; src: string; contre?: string[] };
+export type Origine = "centre" | "cour" | "droite" | "gauche" | "gouv" | "rn" | "senat" | "autres";
+export const origines: Record<Origine, string> = {
+  centre: "Centre (Renaissance, Ensemble)",
+  cour: "Cour des comptes",
+  droite: "Droite (LR, UDR)",
+  gauche: "Gauche (NFP, LFI, PS, Écologistes, PCF)",
+  gouv: "Gouvernement",
+  rn: "RN",
+  senat: "Sénat",
+  autres: "Experts et autres",
+};
+export type Piece = {
+  de: Origine[];
+  id: string;
+  g: Groupe;
+  v: number;
+  nom: string;
+  qui: string;
+  dit: string;
+  src: string;
+  contre?: string[];
+};
 
 export const RECETTES = 1561.6,
   DEPENSES = 1714.1,
@@ -36,16 +57,18 @@ const BAYROU = "https://www.info.gouv.fr/upload/media/content/0001/14/0d2938baa1
 export const pieces: Piece[] = [
   {
     id: "age",
+    de: ["autres"],
     g: "dm",
     v: 10,
     nom: "Retraite à 65 ans",
     qui: "Actifs",
-    dit: "Cour des comptes, gain en 2035",
+    dit: "Chiffre de la Cour des comptes, gain en 2035",
     src: "https://www.ccomptes.fr/sites/default/files/2026-11/20261124-note-thematique-Retraites.pdf",
     contre: ["r23"],
   },
   {
     id: "etat",
+    de: ["gouv"],
     g: "dm",
     v: 10,
     nom: "Geler les dépenses de l’État, sauf la défense",
@@ -55,6 +78,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "blanche",
+    de: ["gouv"],
     g: "dm",
     v: 7.1,
     nom: "Année blanche : aides, retraites et barème de l’impôt gelés",
@@ -64,6 +88,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "sante",
+    de: ["gouv"],
     g: "dm",
     v: 5.5,
     nom: "Freiner la santé : franchises, arrêts maladie, hôpital",
@@ -73,6 +98,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "colloc",
+    de: ["gouv"],
     g: "dm",
     v: 5.3,
     nom: "Limiter les dépenses des communes, départements et régions",
@@ -82,15 +108,17 @@ export const pieces: Piece[] = [
   },
   {
     id: "tele",
+    de: ["rn"],
     g: "dm",
     v: 3.9,
     nom: "Supprimer l’argent de l’audiovisuel public",
     qui: "Services publics",
-    dit: "Montant : Sénat, budget 2026",
+    dit: "RN, 2024. Montant : Sénat",
     src: "https://www.senat.fr/rap/l25-139-318/l25-139-318-syn.pdf",
   },
   {
     id: "tva",
+    de: ["autres"],
     g: "rp",
     v: 11,
     nom: "TVA : 1 point de plus sur tous les taux",
@@ -98,28 +126,40 @@ export const pieces: Piece[] = [
     dit: "FIPECO, « TVA sociale »",
     src: FIPECO,
   },
-  { id: "cot", g: "rp", v: 9, nom: "Cotisations des employeurs : 1 point de plus", qui: "Entreprises", dit: "FIPECO", src: FIPECO },
+  {
+    id: "cot",
+    de: ["autres"],
+    g: "rp",
+    v: 9,
+    nom: "Cotisations des employeurs : 1 point de plus",
+    qui: "Entreprises",
+    dit: "FIPECO",
+    src: FIPECO,
+  },
   {
     id: "abat",
+    de: ["gouv"],
     g: "rp",
     v: 5.3,
     nom: "Supprimer l’abattement d’impôt de 10 % des retraités",
     qui: "Retraités",
-    dit: "Cour des comptes, 2025",
+    dit: "Gouvernement, 2025. Montant : Cour des comptes",
     src: CCNICHES,
   },
   {
     id: "zuc",
+    de: ["gauche"],
     g: "rp",
     v: 5.5,
     nom: "Impôt minimum de 2 % sur les très grandes fortunes",
     qui: "Plus aisés",
-    dit: "Institut de l’entreprise ; 15 à 25 selon Zucman",
+    dit: "Gauche, 2025. Institut de l’entreprise ; 15 à 25 selon Zucman",
     src: "https://www.institut-entreprise.fr/wp-content/uploads/2026/06/TCT_Taxe-Zucman-2026.pdf",
     contre: ["isf", "hold"],
   },
   {
     id: "csg",
+    de: ["autres"],
     g: "rp",
     v: 4.2,
     nom: "CSG des retraités au taux des actifs",
@@ -129,6 +169,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "fer",
+    de: ["gouv"],
     g: "rp",
     v: 4.2,
     nom: "Travailler deux jours fériés",
@@ -138,43 +179,48 @@ export const pieces: Piece[] = [
   },
   {
     id: "pfu",
+    de: ["gauche"],
     g: "rp",
     v: 2.5,
     nom: "Impôt sur les dividendes et intérêts à 35 %",
     qui: "Plus aisés",
-    dit: "Amendement rejeté, budget 2025",
+    dit: "Écologistes, 2024, amendement rejeté",
     src: "https://www.assemblee-nationale.fr/dyn/17/amendements/0324A/CION_FIN/CF546.pdf",
   },
   {
     id: "cir",
+    de: ["gauche"],
     g: "rp",
     v: 1.6,
     nom: "Crédit d’impôt recherche réduit pour les grands groupes",
     qui: "Entreprises",
-    dit: "Amendement rejeté, budget 2025",
+    dit: "PS, 2024, amendement rejeté",
     src: "https://www.assemblee-nationale.fr/dyn/17/amendements/0324A/AN/2010.pdf",
   },
   {
     id: "ener",
+    de: ["rn"],
     g: "rm",
     v: 11.3,
     nom: "TVA à 5,5 % sur l’énergie et les carburants",
     qui: "Tout le monde",
-    dit: "Institut Montaigne, 2024",
+    dit: "RN, 2024. Montant : Institut Montaigne",
     src: "https://www.institutmontaigne.org/legislatives-2024/rassemblement-national/baisser-la-tva-de-20-a-55-pour-les-carburants-lelectricite-le-gaz-et-le-fioul-domestique",
   },
   {
     id: "r23",
+    de: ["rn", "gauche"],
     g: "dp",
     v: 6.2,
     nom: "Abroger la réforme des retraites de 2023",
     qui: "Actifs",
-    dit: "Institut Montaigne, avant la suspension",
+    dit: "RN et NFP, 2024. Montant : Institut Montaigne",
     src: "https://www.institutmontaigne.org/legislatives-2024/rassemblement-national/abroger-la-reforme-des-retraites-et-pour-ceux-ayant-commence-a-travailler-avant-20-ans-partir-a-40-annuites-de-cotisations",
     contre: ["age"],
   },
   {
     id: "isf",
+    de: ["gauche"],
     g: "rp",
     v: 3.5,
     nom: "Rétablir l’impôt sur la fortune",
@@ -185,6 +231,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "hold",
+    de: ["cour"],
     g: "rp",
     v: 1.0,
     nom: "Taxer davantage les biens privés logés dans des sociétés",
@@ -194,6 +241,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "dut",
+    de: ["cour"],
     g: "rp",
     v: 1.3,
     nom: "Réduire l’avantage fiscal sur la transmission d’entreprises",
@@ -203,6 +251,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "gafam",
+    de: ["gauche"],
     g: "rp",
     v: 1.9,
     nom: "Alourdir la taxe sur les géants du numérique",
@@ -212,6 +261,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "ttf",
+    de: ["gauche"],
     g: "rp",
     v: 0.66,
     nom: "Taxe sur les achats d’actions à 0,5 %",
@@ -221,6 +271,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "tranches",
+    de: ["gauche"],
     g: "rp",
     v: 5.2,
     nom: "Impôt sur le revenu à 14 tranches",
@@ -230,6 +281,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "assvie",
+    de: ["autres"],
     g: "rp",
     v: 4.5,
     nom: "Imposer l’assurance-vie au décès comme un héritage",
@@ -239,6 +291,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "conj",
+    de: ["autres"],
     g: "rp",
     v: 3.2,
     nom: "Plafonner l’avantage d’impôt des couples",
@@ -248,15 +301,17 @@ export const pieces: Piece[] = [
   },
   {
     id: "dom",
+    de: ["gauche"],
     g: "rp",
     v: 0.87,
     nom: "Aide à domicile, sauf enfants et dépendance : crédit d’impôt de 40 %",
     qui: "Familles",
-    dit: "Rapporteure du budget, 2026",
+    dit: "PS, 2026. Montant : ses auteurs",
     src: "https://www.assemblee-nationale.fr/dyn/17/amendements/3210A/CION_FIN/CF376",
   },
   {
     id: "alleg",
+    de: ["gauche"],
     g: "rp",
     v: 3.9,
     nom: "Réduire les baisses de cotisations des employeurs",
@@ -267,24 +322,27 @@ export const pieces: Piece[] = [
   },
   {
     id: "hsup",
+    de: ["gauche"],
     g: "rp",
     v: 2.25,
     nom: "Faire cotiser les heures supplémentaires",
     qui: "Actifs",
-    dit: "Amendement, 2025. Coût actuel de l’avantage",
+    dit: "Communistes, 2025. Coût actuel de l’avantage",
     src: "https://www.assemblee-nationale.fr/dyn/17/amendements/1907/AN/271.pdf",
   },
   {
     id: "csgcap",
+    de: ["gauche"],
     g: "rp",
     v: 1.9,
     nom: "CSG sur les revenus du capital : 1 point de plus",
     qui: "Plus aisés",
-    dit: "Amendement, 2025. Montant : ses auteurs",
+    dit: "PS, 2025. Montant : ses auteurs",
     src: "https://www.assemblee-nationale.fr/dyn/17/amendements/1907/CION-SOC/AS133.pdf",
   },
   {
     id: "tvazero",
+    de: ["rn"],
     g: "rm",
     v: 6.75,
     nom: "Zéro TVA sur les produits de première nécessité",
@@ -294,6 +352,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "cvae",
+    de: ["rn"],
     g: "rm",
     v: 7.3,
     nom: "Supprimer deux impôts sur les entreprises, CVAE et C3S",
@@ -303,6 +362,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "surtaxe",
+    de: ["rn", "centre", "droite"],
     g: "rm",
     v: 5,
     nom: "Arrêter la surtaxe sur les grandes entreprises",
@@ -312,6 +372,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "ifi",
+    de: ["droite"],
     g: "rm",
     v: 1.9,
     nom: "Supprimer l’impôt sur la fortune immobilière",
@@ -322,6 +383,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "veufs",
+    de: ["rn"],
     g: "rm",
     v: 3.3,
     nom: "Une demi-part d’impôt pour tous les veufs",
@@ -331,6 +393,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "part",
+    de: ["rn"],
     g: "rm",
     v: 3.4,
     nom: "Une part d’impôt entière dès le deuxième enfant",
@@ -340,6 +403,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "don",
+    de: ["rn"],
     g: "rm",
     v: 1,
     nom: "Donner 100 000 € sans impôt tous les 10 ans",
@@ -350,6 +414,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "succ",
+    de: ["centre"],
     g: "rm",
     v: 3,
     nom: "Alléger l’impôt sur les héritages et les donations",
@@ -359,6 +424,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "notaire",
+    de: ["centre"],
     g: "rm",
     v: 2.8,
     nom: "Pas de frais de notaire pour un premier achat",
@@ -368,6 +434,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "prime",
+    de: ["centre"],
     g: "rm",
     v: 2,
     nom: "Élargir la prime versée par l’employeur sans impôt",
@@ -377,6 +444,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "smic",
+    de: ["rn"],
     g: "rm",
     v: 4,
     nom: "Salaires augmentés de 10 % : hausse sans cotisations patronales",
@@ -386,6 +454,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "hsimp",
+    de: ["centre"],
     g: "rm",
     v: 0.215,
     nom: "Heures supplémentaires sans impôt, sans plafond",
@@ -395,6 +464,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "def",
+    de: ["gouv"],
     g: "dp",
     v: 6.7,
     nom: "Augmenter le budget de la défense",
@@ -404,6 +474,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "r60",
+    de: ["gauche"],
     g: "dp",
     v: 58,
     nom: "Retraite à 60 ans pour tous",
@@ -414,6 +485,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "rn60",
+    de: ["rn"],
     g: "dp",
     v: 34.7,
     nom: "Retraite à 60 ans si on a commencé avant 20 ans",
@@ -424,6 +496,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "point",
+    de: ["gauche"],
     g: "dp",
     v: 20,
     nom: "Fonctionnaires : 10 % de plus sur le salaire de base",
@@ -433,6 +506,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "prof",
+    de: ["gauche"],
     g: "dp",
     v: 6.8,
     nom: "Recruter des enseignants, moins d’élèves par classe",
@@ -442,6 +516,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "soin",
+    de: ["gauche"],
     g: "dp",
     v: 4.6,
     nom: "Recruter et mieux payer les soignants",
@@ -452,6 +527,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "ecole",
+    de: ["gauche"],
     g: "dp",
     v: 13,
     nom: "École gratuite : cantine, fournitures, activités",
@@ -461,6 +537,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "creche",
+    de: ["gauche"],
     g: "dp",
     v: 5.7,
     nom: "Créer 500 000 places de garde pour les jeunes enfants",
@@ -470,6 +547,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "apl",
+    de: ["gauche"],
     g: "dp",
     v: 1.5,
     nom: "Augmenter les aides au logement de 10 %",
@@ -480,6 +558,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "jeunes",
+    de: ["gauche"],
     g: "dp",
     v: 12.3,
     nom: "Compléter les revenus des jeunes pauvres",
@@ -489,6 +568,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "pens",
+    de: ["gauche"],
     g: "dp",
     v: 3.4,
     nom: "Augmenter les retraites comme les salaires",
@@ -499,6 +579,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "hlm",
+    de: ["gauche"],
     g: "dp",
     v: 2.1,
     nom: "Construire 200 000 logements publics par an",
@@ -508,6 +589,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "vieux",
+    de: ["autres"],
     g: "dp",
     v: 9,
     nom: "Financer le grand âge",
@@ -517,6 +599,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "train",
+    de: ["autres"],
     g: "dp",
     v: 1.5,
     nom: "Rénover davantage le réseau de trains",
@@ -526,6 +609,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "justice",
+    de: ["gouv"],
     g: "dp",
     v: 0.4,
     nom: "Augmenter le budget de la justice et des prisons",
@@ -535,6 +619,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "rech",
+    de: ["gauche"],
     g: "dp",
     v: 2,
     nom: "Investir plus dans la recherche",
@@ -544,6 +629,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "naiss",
+    de: ["gouv"],
     g: "dp",
     v: 0.3,
     nom: "Créer un congé de naissance",
@@ -553,6 +639,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "gel",
+    de: ["cour"],
     g: "dm",
     v: 4.8,
     nom: "Ne pas augmenter retraites et allocations pendant un an",
@@ -563,6 +650,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "fonc",
+    de: ["senat"],
     g: "dm",
     v: 0.7,
     nom: "Remplacer un départ de fonctionnaire d’État sur deux",
@@ -573,6 +661,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "agences",
+    de: ["rn", "senat"],
     g: "dm",
     v: 0.5,
     nom: "Supprimer ou regrouper des agences de l’État",
@@ -583,6 +672,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "arrets",
+    de: ["cour"],
     g: "dm",
     v: 1.1,
     nom: "Moins indemniser les arrêts maladie",
@@ -593,6 +683,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "ald",
+    de: ["autres"],
     g: "dm",
     v: 1.3,
     nom: "Faire payer une part des soins aux malades chroniques",
@@ -603,6 +694,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "franch",
+    de: ["cour"],
     g: "dm",
     v: 0.9,
     nom: "Étendre les franchises médicales et mieux les encaisser",
@@ -613,6 +705,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "medic",
+    de: ["cour"],
     g: "dm",
     v: 1.6,
     nom: "Baisser le prix des médicaments remboursés",
@@ -623,6 +716,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "chomm",
+    de: ["gouv"],
     g: "dm",
     v: 2,
     nom: "Durcir l’assurance chômage",
@@ -632,6 +726,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "ame",
+    de: ["rn", "droite"],
     g: "dm",
     v: 0.7,
     nom: "Limiter l’aide médicale d’État aux urgences",
@@ -641,6 +736,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "etrang",
+    de: ["rn"],
     g: "dm",
     v: 2.5,
     nom: "Attendre 5 ans avant certaines aides pour les étrangers",
@@ -651,6 +747,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "appr",
+    de: ["cour"],
     g: "dm",
     v: 0.6,
     nom: "Réduire les aides à l’apprentissage",
@@ -661,6 +758,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "renov",
+    de: ["gouv"],
     g: "dm",
     v: 1,
     nom: "Réduire l’aide à la rénovation des logements",
@@ -671,6 +769,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "dev",
+    de: ["droite"],
     g: "dm",
     v: 2,
     nom: "Réduire l’aide aux pays pauvres",
@@ -681,6 +780,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "ue",
+    de: ["rn"],
     g: "dm",
     v: 9,
     nom: "Réduire la contribution à l’Union européenne",
@@ -690,6 +790,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "eol",
+    de: ["rn"],
     g: "dm",
     v: 5,
     nom: "Arrêter l’argent public pour l’éolien et le solaire",
@@ -700,6 +801,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "aident",
+    de: ["autres"],
     g: "dm",
     v: 20,
     nom: "Supprimer une partie des aides aux entreprises",
@@ -710,6 +812,7 @@ export const pieces: Piece[] = [
   },
   {
     id: "fusion",
+    de: ["droite"],
     g: "dm",
     v: 7,
     nom: "Fusionner et plafonner les aides sociales",
