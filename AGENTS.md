@@ -85,10 +85,13 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - La base est 2025, dernière année complète (Insee, mai 2026). Des mesures sont chiffrées pour une autre année : retraite à 65 ans
   en 2035, grand âge en 2030, surtaxe des grandes entreprises en 2027.
 - Écartées faute de chiffre fiable : multinationales (26, LFI), rachats d'actions (8, RN), cotisations contre salaire net (40, Attal),
-  réformes du chômage (6,5, addition sans proposant). Sans montant trouvé : CSG à +1 point pour tous, taxe foncière, RSA, police.
+  réformes du chômage (6,5, addition sans proposant). Sans montant trouvé : taxe foncière, RSA, police.
 - Écartées le 25/12/2026 : niches de LFI (22, sans liste), superprofits (5, proche de la surtaxe déjà en base), TVA à la source du RN (18 à 26, plus que toute
   la fraude estimée), doublons entre collectivités du Medef (7,5 : tout leur coût, pas une économie), achats des collectivités (5,2, non atteignable à court terme
   selon l'IGF), hausse de TVA du Medef (compensée par des baisses de cotisations, sans effet sur le déficit), barème kilométrique (seulement si l'essence baisse).
+- Grosses mesures (25/12/2026) : plusieurs gains arrivent en 2030 ou plus tard (gel de l'État, dotations, plan Retailleau, 66 ans), l'année est sur la carte.
+  La synthèse NFP de l'Institut Montaigne colle le mauvais titre au 6,3 : son PDF, p. 15, chiffre l'épargne salariale et les heures supplémentaires, pas la hausse des cotisations retraite.
+- `src/apercu.png` : image du lien partagé, 1200 × 630, dessinée à part ; à refaire si le nom ou les couleurs changent.
 - `src/_headers` interdit tout script extérieur, toute connexion et tout attribut `style` dans le HTML : passer par une classe.
   `no-transform` empêche Cloudflare d'insérer sa mesure d'audience.
 - Les couleurs des canvas viennent du CSS : premier dessin à `load`, jamais avant. Safari lance le script avant que la feuille de style
