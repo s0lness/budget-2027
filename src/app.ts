@@ -534,11 +534,14 @@ function jeton(x: CanvasRenderingContext2D, X: number, Y: number, c: number, col
     x.fill();
   }
 }
+const bureau = matchMedia("(min-width:960px)");
 function deux() {
-  const w = W(),
-    n = 24,
-    c = Math.floor(((w - 12) / 2 / n) * 10) / 10,
-    h = Math.ceil(DEPENSES / n) * c,
+  const n = 24,
+    rangs = Math.ceil(DEPENSES / n),
+    ideal = bureau.matches ? Math.min(13, Math.max(6, (innerHeight - 200) / rangs)) : (W() - 12) / 2 / n,
+    c = Math.floor(ideal * 10) / 10,
+    w = bureau.matches ? 2 * n * c + 24 : W(),
+    h = rangs * c,
     vide = toile($<HTMLCanvasElement>("manque"), w, h),
     x = toile($<HTMLCanvasElement>("deux"), w, h),
     e = Math.round(RECETTES),
@@ -662,10 +665,11 @@ $("zero").onclick = () => {
   montrer(2);
 };
 const refaire = () => montrer([1, 2, 3].find((i) => !$("vue" + i).hidden)!);
-let lw = largeur();
+const cadre = () => largeur() + (bureau.matches ? "x" + innerHeight : "");
+let lw = cadre();
 addEventListener("resize", () => {
-  if (largeur() !== lw) {
-    lw = largeur();
+  if (cadre() !== lw) {
+    lw = cadre();
     const y = scrollY;
     refaire();
     scrollTo(0, y);

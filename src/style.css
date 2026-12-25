@@ -313,6 +313,42 @@ button {
   font-variant-numeric: tabular-nums;
 }
 @media (min-width: 960px) {
+  body:not(.jeu) {
+    padding-bottom: 24px;
+  }
+  #vue1 {
+    margin: 0 -240px;
+    text-align: center;
+  }
+  #go {
+    max-width: 448px;
+  }
+  #garde {
+    position: relative;
+    width: fit-content;
+    margin: 16px auto 0;
+  }
+  #garde .cols {
+    display: contents;
+  }
+  #garde .cols > div {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    margin: 0 24px;
+    white-space: nowrap;
+    text-align: right;
+  }
+  #garde .cols > div:last-child {
+    right: auto;
+    left: 100%;
+    text-align: left;
+  }
+  #garde .cols b {
+    font-size: 32px;
+    line-height: 1.2;
+  }
+
   body.jeu {
     max-width: 1040px;
   }
