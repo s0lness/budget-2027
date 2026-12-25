@@ -728,7 +728,7 @@ function noms() {
 }
 function ouvrir(z: Zone) {
   const d = $<HTMLDialogElement>("detail"),
-    { parts, note, src } = details[z.nom];
+    { parts, note, src, retraites } = details[z.nom];
   $("dnom").textContent = `${z.nom} : ${f(z.v)} milliards`;
   $("dnote").textContent = note;
   $("dnote").hidden = !note;
@@ -738,23 +738,30 @@ function ouvrir(z: Zone) {
   const large = $("dparts").clientWidth,
     c = 9,
     n = Math.floor(large / c);
-  $("dparts").replaceChildren(
-    ...parts.map(([nom, v]) => {
-      const bloc = document.createElement("div"),
-        tete = document.createElement("div"),
-        titre = document.createElement("span"),
-        montant = document.createElement("b"),
-        dessin = document.createElement("canvas"),
-        k = Math.max(1, Math.round(v)),
-        x = toile(dessin, large, Math.ceil(k / n) * c);
-      for (let i = 0; i < k; i++) jeton(x, (i % n) * c, Math.floor(i / n) * c, c, z.col, z.rond);
-      titre.textContent = nom;
-      montant.textContent = f(v);
-      tete.append(titre, montant);
-      bloc.append(tete, dessin);
-      return bloc;
-    }),
-  );
+  const bloc = (nom: string, v: number, trait = 0) => {
+    const b = document.createElement("div"),
+      tete = document.createElement("div"),
+      titre = document.createElement("span"),
+      montant = document.createElement("b"),
+      dessin = document.createElement("canvas"),
+      k = Math.max(1, Math.round(v)),
+      x = toile(dessin, large, Math.ceil(k / n) * c);
+    for (let i = 0; i < k; i++) jeton(x, (i % n) * c, Math.floor(i / n) * c, c, z.col, z.rond, trait);
+    titre.textContent = nom;
+    montant.textContent = f(v);
+    tete.append(titre, montant);
+    b.append(tete, dessin);
+    return b;
+  };
+  $("dparts").replaceChildren(...parts.map(([nom, v]) => bloc(nom, v)));
+  if (retraites) {
+    const b = bloc("Dont retraites des agents, déjà comptées ci-dessus", retraites[0], 1.5),
+      a = document.createElement("a");
+    b.className = "dont";
+    [a.textContent, a.href, a.target, a.rel] = [retraites[1], retraites[2], "_blank", "noopener"];
+    b.append(a);
+    $("dparts").append(b);
+  }
   d.scrollTop = 0;
 }
 $("dfermer").onclick = () => $<HTMLDialogElement>("detail").close();

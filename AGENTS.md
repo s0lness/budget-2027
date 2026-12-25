@@ -43,6 +43,9 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
   (EIR 2020, pension brute totale), montants multipliés par 1 752 / 1 532 (pension moyenne fin 2024 / fin 2020), 5 650 € de moyenne
   au-dessus de 4 500 €. Le reste (31,5) : maisons de retraite, aide, gestion.
 - Rechargement : `app.js` est dans le `head` avec `blocking="render"`, sinon la page s'affiche un instant sans les blocs. `app.js` et `style.css` sont gardés un an (leur adresse change à chaque version).
+- `retraites` dans `details` : cotisations de l'État pour les retraites de ses agents, déjà dans les salaires, dessinées en carrés vides (Sylve, 25/12/2026).
+  Police et gendarmerie : crédits 2027 avec moins sans CAS Pensions (14 145 - 9 924, 11 314 - 7 176) ; armées : 59,95 - 50,5.
+- Détails Famille et Arrêts maladie : prestations des comptes de la Sécu (tous régimes, 2025), départements et communes de 2024, reste par différence.
 - Au toucher, la croix apparaît sous le doigt et recevait le même toucher : elle n'agit que si l'appui a commencé sur elle.
 
 - La base est 2025, dernière année complète (Insee, mai 2026). Des mesures sont chiffrées pour une autre année : retraite à 65 ans

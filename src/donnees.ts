@@ -1077,13 +1077,18 @@ for (const p of pieces)
     const q = P[c]!;
     if (!q.contre?.includes(p.id)) q.contre = [...(q.contre || []), p.id];
   }
-export const details: Record<string, { parts: [string, number][]; note: string; src?: [string, string] }> = {
+export const details: Record<
+  string,
+  { parts: [string, number][]; note: string; src?: [string, string]; retraites?: [number, string, string] }
+> = {
   "Cotisations sociales": {
     parts: [
-      ["Cotisations versées", 446.3],
+      ["Employeurs", 303.5],
+      ["Salariés et indépendants", 142.8],
       ["Retraites et aides payées directement par l’employeur public", 52.4],
     ],
-    note: "",
+    note: "Le total vient de l’Insee. Le partage est une estimation : 68 % pour les employeurs, 32 % pour les salariés et les indépendants, selon FIPECO.",
+    src: ["FIPECO, 2025", "https://www.fipeco.fr/fiche/Les-cotisations-sociales"],
   },
   TVA: {
     parts: [
@@ -1128,14 +1133,29 @@ export const details: Record<string, { parts: [string, number][]; note: string; 
   },
   "CSG et CRDS": {
     parts: [
-      ["CSG", 156.6],
-      ["CRDS", 9.3],
+      ["CSG sur les salaires et revenus du travail", 110.7],
+      ["CSG sur les retraites", 25.4],
+      ["CSG sur le chômage, l’invalidité, les arrêts", 2.8],
+      ["CSG sur l’épargne et le patrimoine", 17.6],
+      ["CRDS, pour la dette de la Sécu", 9.3],
     ],
-    note: "",
+    note: "Le total vient de l’Insee, la répartition des comptes de la Sécu.",
+    src: [
+      "Comptes de la Sécurité sociale, octobre 2026",
+      "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS-octobre-2026_assemble_VDEF.pdf",
+    ],
   },
   "Impôt sur le revenu": {
-    parts: [["Impôt sur le revenu", 103.6]],
-    note: "Avant crédits d’impôt : 9,3 milliards sont ensuite déduits ou rendus.",
+    parts: [
+      ["Les 10 % de foyers les plus aisés", 68],
+      ["Les 10 % suivants", 14.4],
+      ["Les 10 % suivants", 7.2],
+      ["Les 10 % suivants", 3.7],
+      ["Les 10 % suivants", 1.3],
+      ["Crédits d’impôt et différences de comptage", 9],
+    ],
+    note: "Après crédits d’impôt, la moitié la moins aisée ne paie rien au total. Calcul : impôt moyen de chaque groupe, multiplié par 4,2 millions de foyers.",
+    src: ["Impôts, revenus de 2025, cités par Economie Matin", "https://www.economiematin.fr/?p=241233"],
   },
   "Impôt sur les sociétés": {
     parts: [
@@ -1191,10 +1211,41 @@ export const details: Record<string, { parts: [string, number][]; note: string; 
     ],
   },
   "Arrêts maladie, handicap": {
-    parts: [["Arrêts maladie, invalidité, handicap", 90.7]],
-    note: "L’Insee ne détaille pas plus dans ce tableau.",
+    parts: [
+      ["Établissements pour personnes handicapées", 22.4],
+      ["Allocation adultes handicapés", 14.9],
+      ["Arrêts maladie", 12],
+      ["Accidents du travail : arrêts et rentes", 11.5],
+      ["Pensions d’invalidité", 9.8],
+      ["Aide à domicile et enfants handicapés", 4.9],
+      ["Gestion", 5.6],
+      ["Autres, dont agents publics", 9.6],
+    ],
+    note: "Total de l’Insee. Les montants viennent des comptes de la Sécu et, pour 2024, des départements : ce sont des ordres de grandeur.",
+    src: [
+      "Comptes de la Sécurité sociale, octobre 2026",
+      "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS-octobre-2026_assemble_VDEF.pdf",
+    ],
   },
-  Famille: { parts: [["Famille et enfants", 67.5]], note: "L’Insee ne détaille pas plus dans ce tableau." },
+  Famille: {
+    parts: [
+      ["Allocations familiales", 13.9],
+      ["Aide à l’enfance en danger", 11.7],
+      ["Crèches, centres de loisirs", 9.8],
+      ["Aide pour faire garder son enfant", 7.4],
+      ["Naissance, jeune enfant, congé parental", 4.1],
+      ["Congés maternité et paternité", 4],
+      ["Parent seul", 3.4],
+      ["Familles nombreuses modestes", 2.6],
+      ["Rentrée scolaire", 2.2],
+      ["Gestion et autres", 8.4],
+    ],
+    note: "Total de l’Insee. Les montants viennent des comptes de la Sécu et, pour 2024, des départements et des communes : ce sont des ordres de grandeur.",
+    src: [
+      "Comptes de la Sécurité sociale, octobre 2026",
+      "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS-octobre-2026_assemble_VDEF.pdf",
+    ],
+  },
   "RSA, aides au logement": {
     parts: [
       ["Pauvreté (RSA…)", 36],
@@ -1203,7 +1254,15 @@ export const details: Record<string, { parts: [string, number][]; note: string; 
     ],
     note: "",
   },
-  Chômage: { parts: [["Chômage", 48.1]], note: "L’Insee ne détaille pas plus dans ce tableau." },
+  Chômage: {
+    parts: [
+      ["Allocations de l’assurance chômage", 37.4],
+      ["Allocations payées par l’État", 3.4],
+      ["Salaires et achats, surtout France Travail", 4.7],
+      ["Autres", 2.6],
+    ],
+    note: "",
+  },
   Santé: {
     parts: [
       ["Hôpitaux", 111.8],
@@ -1236,7 +1295,12 @@ export const details: Record<string, { parts: [string, number][]; note: string; 
       ["Formation sans niveau précis", 8.5],
       ["Autres", 0.6],
     ],
-    note: "Les salaires comprennent les cotisations de l’État pour les retraites de ses agents : 25 milliards sur 90 dans le budget 2026 de l’Éducation nationale (Sénat). L’Insee ne sépare pas cette part ici.",
+    note: "",
+    retraites: [
+      25.1,
+      "Éducation nationale, sans les universités, budget 2027",
+      "https://www.lafinancepourtous.com/2026/10/22/retraites-quelle-place-dans-les-budgets-des-ministeres/",
+    ],
   },
   Administration: {
     parts: [
@@ -1279,15 +1343,23 @@ export const details: Record<string, { parts: [string, number][]; note: string; 
     ],
     note: "",
   },
-  "Intérêts de la dette": { parts: [["Intérêts de la dette", 65.1]], note: "L’Insee ne les détaille pas dans ce tableau." },
-  Défense: {
+  "Intérêts de la dette": {
     parts: [
-      ["Armées", 50.0],
-      ["Aide militaire à l’étranger", 1.8],
-      ["Recherche", 1.7],
-      ["Autres", 3.1],
+      ["État et ses organismes", 53.3],
+      ["Communes, départements, régions", 6],
+      ["Sécurité sociale", 5.8],
     ],
     note: "",
+  },
+  Défense: {
+    parts: [
+      ["Salaires", 21.9],
+      ["Achats et entretien", 20.5],
+      ["Équipement et bâtiments", 12.2],
+      ["Autres, dont aide à l’étranger", 2.1],
+    ],
+    note: "",
+    retraites: [9.5, "Budget 2025 des armées (Sénat)", "https://www.senat.fr/rap/l25-736-29/l25-736-291.pdf"],
   },
   "Police, justice, pompiers": {
     parts: [
@@ -1297,6 +1369,11 @@ export const details: Record<string, { parts: [string, number][]; note: string; 
       ["Prisons", 5.3],
       ["Autres", 2.2],
     ],
-    note: "Les salaires comprennent les cotisations de l’État pour les retraites de ses agents : 2,5 milliards sur 13,4 dans le projet de budget 2027 de la Justice (Sénat). L’Insee ne sépare pas cette part ici.",
+    note: "",
+    retraites: [
+      10.9,
+      "Police 4,2, gendarmerie 4,1, justice 2,5 : projet de budget 2027 (Sénat)",
+      "https://www.senat.fr/fileadmin/cru-1792598966/Commissions/Finances/2026-2027/PLF_2027/NP/NP_securites_PN-GN-SR-CAS_PLF_2027__VF.pdf",
+    ],
   },
 };
