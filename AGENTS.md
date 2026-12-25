@@ -46,6 +46,9 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - `retraites` dans `details` : cotisations de l'État pour les retraites de ses agents, déjà dans les salaires, dessinées en carrés vides (Sylve, 25/12/2026).
   Police et gendarmerie : crédits 2027 avec moins sans CAS Pensions (14 145 - 9 924, 11 314 - 7 176) ; armées : 59,95 - 50,5.
 - Détails Famille et Arrêts maladie : prestations des comptes de la Sécu (tous régimes, 2025), départements et communes de 2024, reste par différence.
+- « Administration » (fonction 01 hors dette, 122,9) est éclatée (Sylve, 25/12/2026) : communes et autres 52,7 (tableau 3.307, S1313, 01.1 et 01.3), recherche 20,6 (01.4),
+  Europe 28,3 (versement 23,0, Sénat, plus 01.2), et l'État par différence (21,3 ; détail : missions du budget 2025 exécuté).
+- « Hôpitaux » de l'Insee (07.3) ne contient aucun paiement au privé : les cliniques sont dans 07.2, avec les médecins.
 - Au doigt, la croix est au coin de la bulle : sur la pièce, elle recouvrait les petits carrés et retoucher une pièce la supprimait (25/12/2026).
 - Au toucher, la croix apparaît sous le doigt et recevait le même toucher : elle n'agit que si l'appui a commencé sur elle.
 

@@ -43,14 +43,17 @@ export const sorties: [string, number, string][] = [
   ["Retraites", 447.4, "#b9432f"],
   ["Arrêts maladie, handicap", 90.7, "#f0b548"],
   ["Famille", 67.5, "#8450a8"],
-  ["RSA, aides au logement", 61.3, "#f29b80"],
+  ["RSA, aides au loyer", 61.3, "#f29b80"],
   ["Chômage", 48.1, "#3f6fae"],
   ["Santé", 267.6, "#35a58c"],
   ["Économie, transports", 168.8, "#c4a3e6"],
   ["École, université", 149.6, "#2b5db3"],
-  ["Administration", 122.9, "#a8a498"],
+  ["Recherche", 20.6, "#7cc4d8"],
+  ["Mairies, régions", 52.7, "#9c4f86"],
+  ["Services de l’État", 21.3, "#a8a498"],
+  ["Europe, autres pays", 28.3, "#1f7a6d"],
   ["Culture, sport, médias", 43.6, "#f0c869"],
-  ["Logement, équipements", 42.4, "#a5502c"],
+  ["Construction, éclairage", 42.4, "#a5502c"],
   ["Environnement, déchets", 29.4, "#7fb04a"],
   ["Intérêts de la dette", 65.1, "#7a7468"],
   ["Défense", 56.7, "#8d6b1d"],
@@ -1079,7 +1082,7 @@ for (const p of pieces)
   }
 export const details: Record<
   string,
-  { parts: [string, number][]; note: string; src?: [string, string]; retraites?: [number, string, string] }
+  { parts: [string, number, [string, number][]?][]; note: string; src?: [string, string]; retraites?: [number, string, string] }
 > = {
   "Cotisations sociales": {
     parts: [
@@ -1246,10 +1249,10 @@ export const details: Record<
       "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS-octobre-2026_assemble_VDEF.pdf",
     ],
   },
-  "RSA, aides au logement": {
+  "RSA, aides au loyer": {
     parts: [
       ["Pauvreté (RSA…)", 36],
-      ["Aides au logement", 21.4],
+      ["Aides au loyer (APL…)", 21.4],
       ["Autres", 3.8],
     ],
     note: "",
@@ -1265,8 +1268,18 @@ export const details: Record<
   },
   Santé: {
     parts: [
-      ["Hôpitaux", 111.8],
-      ["Soins de ville", 94.3],
+      [
+        "Hôpitaux publics",
+        111.8,
+        [
+          ["Salaires", 65.8],
+          ["Médicaments, matériel, énergie, repas", 32.3],
+          ["Bâtiments et équipements", 5.8],
+          ["Taxes, surtout sur les salaires", 5.8],
+          ["Autres", 2.1],
+        ],
+      ],
+      ["Médecins, dentistes, analyses, cliniques privées", 94.3],
       ["Médicaments et matériel", 45.5],
       ["Santé publique", 7.9],
       ["Recherche", 6.8],
@@ -1302,15 +1315,36 @@ export const details: Record<
       "https://www.lafinancepourtous.com/2026/10/22/retraites-quelle-place-dans-les-budgets-des-ministeres/",
     ],
   },
-  Administration: {
+  Recherche: {
+    parts: [["Recherche fondamentale : CNRS, laboratoires publics…", 20.6]],
+    note: "La recherche sur un sujet précis est dans ce sujet : Santé 6,8, Économie 22,1.",
+  },
+  "Mairies, régions": {
     parts: [
-      ["Services généraux", 54.2],
-      ["Pouvoirs publics, impôts, diplomatie", 42.2],
-      ["Recherche fondamentale", 20.6],
-      ["Aide aux autres pays", 5.3],
-      ["Autres", 0.7],
+      ["Salaires", 27.9],
+      ["Bâtiments et équipements", 10.6],
+      ["Achats et entretien", 10.3],
+      ["Autres", 3.9],
     ],
-    note: "",
+    note: "Avec les départements. Seulement les services généraux : direction, état civil, informatique, bâtiments. Leurs écoles, routes ou crèches sont dans les autres blocs.",
+  },
+  "Services de l’État": {
+    parts: [
+      ["Impôts, douanes, comptes de l’État", 10.7],
+      ["Diplomatie", 3.4],
+      ["Élysée, Assemblée, Sénat", 1.1],
+      ["Autres services de l’État", 6.1],
+    ],
+    note: "Total de l’Insee. Le détail vient des budgets 2025 lus au Sénat : ce sont des ordres de grandeur.",
+    src: ["Sénat, budget 2025 exécuté", "https://www.senat.fr/rap/l25-736-215/l25-736-2151.pdf"],
+  },
+  "Europe, autres pays": {
+    parts: [
+      ["Versement au budget de l’Union européenne", 23],
+      ["Aide aux autres pays", 5.3],
+    ],
+    note: "La France reçoit aussi de l’argent de l’Europe, surtout pour l’agriculture. Il n’est pas retiré ici.",
+    src: ["Sénat, versement à l’Union européenne en 2025", "https://www.senat.fr/rap/l25-736-233/l25-736-2331.pdf"],
   },
   "Culture, sport, médias": {
     parts: [
@@ -1322,15 +1356,15 @@ export const details: Record<
     ],
     note: "",
   },
-  "Logement, équipements": {
+  "Construction, éclairage": {
     parts: [
-      ["Équipements collectifs", 26.4],
-      ["Logement", 9.5],
+      ["Aménagement des villes et villages", 26.4],
+      ["Construire et rénover des logements", 9.5],
       ["Eau potable", 3.0],
       ["Éclairage public", 1.8],
       ["Autres", 1.7],
     ],
-    note: "Les aides au logement versées aux ménages sont dans « RSA, aides au logement ».",
+    note: "L’argent versé aux gens pour leur loyer est dans « RSA, aides au loyer ».",
   },
   "Environnement, déchets": {
     parts: [

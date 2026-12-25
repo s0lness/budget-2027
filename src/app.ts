@@ -771,7 +771,7 @@ function ouvrir(z: Zone) {
   const large = $("dparts").clientWidth,
     c = 9,
     n = Math.floor(large / c);
-  const bloc = (nom: string, v: number, trait = 0) => {
+  const bloc = (nom: string, v: number, sous: [string, number][] = [], trait = 0) => {
     const b = document.createElement("div"),
       tete = document.createElement("div"),
       titre = document.createElement("span"),
@@ -784,11 +784,19 @@ function ouvrir(z: Zone) {
     montant.textContent = f(v);
     tete.append(titre, montant);
     b.append(tete, dessin);
+    for (const [nom, v] of sous) {
+      const l = document.createElement("div"),
+        s = document.createElement("span");
+      l.className = "sous";
+      s.textContent = nom;
+      l.append(s, f(v));
+      b.append(l);
+    }
     return b;
   };
-  $("dparts").replaceChildren(...parts.map(([nom, v]) => bloc(nom, v)));
+  $("dparts").replaceChildren(...parts.map(([nom, v, sous]) => bloc(nom, v, sous)));
   if (retraites) {
-    const b = bloc("Dont retraites des agents, déjà comptées ci-dessus", retraites[0], 1.5),
+    const b = bloc("Dont retraites des agents, déjà comptées ci-dessus", retraites[0], [], 1.5),
       a = document.createElement("a");
     b.className = "dont";
     [a.textContent, a.href, a.target, a.rel] = [retraites[1], retraites[2], "_blank", "noopener"];
