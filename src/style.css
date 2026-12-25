@@ -291,13 +291,10 @@ button {
   stroke: currentColor;
   stroke-width: 1.8;
 }
-@media (max-width: 480px) {
-  #filtrage:has(#sansfiltre[hidden]) button {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 6px;
-  }
+#menu,
+.court,
+.piece.ouverte .court {
+  display: none;
 }
 @media (max-width: 359px) {
   #unite {
@@ -475,6 +472,147 @@ button {
   }
   .prise {
     min-height: 56px;
+  }
+  .piece .court {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--doux);
+    font-size: 13px;
+    text-align: left;
+  }
+  .piece > div {
+    min-width: 0;
+  }
+  .piece:not(.ouverte) a {
+    display: none;
+  }
+  .piece a:focus:not(:focus-visible) {
+    outline: 0;
+  }
+  #bas {
+    justify-content: space-between;
+    padding: 6px 16px calc(6px + env(safe-area-inset-bottom));
+  }
+  #bas button {
+    width: auto;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 10px;
+    font-size: 15px;
+  }
+  #bas #accueil {
+    padding: 0 8px 0 0;
+    border: 0;
+  }
+  #bas button:disabled {
+    visibility: hidden;
+  }
+}
+#bulle.debut {
+  text-align: center;
+}
+#bulle.debut strong {
+  display: block;
+  font-size: 16px;
+}
+#reste {
+  position: absolute;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: var(--fond);
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+#reste small {
+  display: block;
+  color: var(--doux);
+  font-size: 12px;
+}
+@media (max-width: 959px) and (orientation: portrait), (max-width: 559px) {
+  #outils {
+    position: relative;
+    grid-template-columns: 1fr auto;
+    margin: 10px 0 8px;
+  }
+  #filtrage {
+    order: 1;
+  }
+  #filtrage:has(#sansfiltre[hidden]) span {
+    font-size: 0;
+  }
+  #filtrage:has(#sansfiltre[hidden]) button {
+    justify-content: center;
+    gap: 0;
+    width: 44px;
+    padding: 0;
+  }
+  #menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--trait);
+    border-radius: 10px;
+    background: var(--carte);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+  }
+  #menu svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+  }
+  #menu::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin: -4px 3px 0 auto;
+    border: solid var(--doux);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .tri {
+    display: none;
+  }
+  .tri.ouvert {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 4px;
+    border: 1px solid var(--trait);
+    border-radius: 12px;
+    background: var(--carte);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  .tri.ouvert button {
+    min-height: 46px;
+    border: 0;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  .tri.ouvert button[aria-pressed="true"] {
+    background: var(--trait);
+    box-shadow: none;
   }
 }
 @media (min-width: 960px) {
@@ -778,5 +916,11 @@ dialog::backdrop {
   }
   #bas button {
     min-height: 44px;
+  }
+}
+@media (max-width: 359px) {
+  #menu {
+    gap: 8px;
+    font-size: 14px;
   }
 }

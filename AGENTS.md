@@ -105,5 +105,7 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - Page de garde sous 960 px (choix de Sylve, 25/12/2026) : deux colonnes, noms à l'extérieur comme sur ordinateur, raccourcis en portrait (`COURTS`).
   Une colonne à la fois a été essayée puis retirée ; les noms posés sur les carrés étaient illisibles.
 - Téléphone en paysage (`paysage`) : noms entiers, « Commencer » en haut à droite, jeu côte à côte, explication d'une pièce à droite de la boîte.
+- Jeu en portrait (Sylve, 25/12/2026) : les quatre listes dans un menu, filtre en icône, source courte qui s'ouvre au toucher (`court`), barre du bas basse, « Voir mon budget » caché
+  tant que la boîte est vide. Boîte vide : une explication ; ensuite `#reste` (« Il manque 116,1 Mds ») sur les cases restantes. Quatre boutons gardés en paysage et sur ordinateur.
 - Jeu sous 960 px : l'explication d'une pièce s'ouvre sous la boîte quand on touche une pièce posée, pas à la pose, sans place réservée
   (Sylve : « c'est le bordel », puis « pour gagner de la place »). Déficit et totaux y sont cachés à sa demande ; l'ordinateur les garde.

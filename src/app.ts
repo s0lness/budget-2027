@@ -307,6 +307,22 @@ function dire() {
   $("entre").textContent = "+" + f(Math.round(entre));
   $("sort").textContent = "−" + f(Math.round(sort));
   $<HTMLButtonElement>("fin").disabled = !(ordre.length + couts.length);
+  const r = $("reste"),
+    ajoute = somme(k);
+  r.hidden = bureau.matches || !(o.length + k.length);
+  if (r.hidden) return;
+  const titre = document.createElement("b"),
+    suite = document.createElement("small");
+  titre.textContent = reste > 0.05 ? "Il manque " + f(reste) + " Mds" : reste < -0.05 ? f(-reste) + " Mds de trop" : "Équilibre";
+  suite.textContent = ajoute ? `dont ${f(ajoute)} ajoutés` : "";
+  suite.hidden = !ajoute || reste <= ajoute;
+  r.replaceChildren(titre, suite);
+  const { cases, fin } = plan(),
+    c = taille(),
+    droite = Math.max(...Array.from({ length: Math.max(fin, 1) }, (_, i) => xy(i)[0])) + c,
+    gauche = Math.min(droite, Math.max(0, ...[...cases.keys()].map((i) => xy(i)[0] + c)));
+  r.style.left = Math.max(0, Math.min(droite - r.offsetWidth - 4, (gauche + droite - r.offsetWidth) / 2)) + "px";
+  r.style.top = TETE + (H * c - r.offsetHeight) / 2 + "px";
 }
 function bulle() {
   const b = $("bulle"),
@@ -319,11 +335,14 @@ function bulle() {
   b.classList.toggle("alerte", !!alerte);
   b.classList.toggle("doigt", doigt && !vide && !tenu);
   b.classList.toggle("fixe", !bureau.matches && !vide);
+  b.classList.toggle("debut", vide);
   if (b.hidden) return;
   const [w, h] = espace(),
     c = taille();
   if (vide) {
-    b.textContent = "Glissez une pièce dans la boîte";
+    const titre = document.createElement("strong");
+    titre.textContent = `Il manque ${f(TROU)} milliards`;
+    b.replaceChildren(titre, "1 carré vide = 1 milliard à trouver.", document.createElement("br"), "Posez des mesures pour les remplir.");
     b.style.left = (w - b.offsetWidth) / 2 + "px";
     b.style.top = TETE + (Math.min(h, H * c) - b.offsetHeight) / 2 + "px";
     return;
@@ -415,11 +434,16 @@ const boiteDe = (p: Piece, c = taille()): Point => {
   const F = forme(p.v);
   return [(Math.max(...F.map((a) => a[0])) + 1) * c, (Math.max(...F.map((a) => a[1])) + 1) * c];
 };
+const court = (dit: string) => {
+  const debut = dit.split(/\. | ; /)[0],
+    c = debut.match(/^.*?\b20\d\d/)?.[0] ?? debut;
+  return c === dit ? c : c + "…";
+};
 function carte(p: Piece) {
   const d = document.createElement("div");
   d.className = "piece";
   d.dataset.id = p.id;
-  d.innerHTML = `<button class="prise" aria-label="${p.nom}"><canvas></canvas></button><div><strong>${p.nom}</strong><a href="${p.src}" target="_blank" rel="noopener">${p.dit}</a><span class="vire" hidden></span></div><b class="${p.g}">${signe(p)}</b>`;
+  d.innerHTML = `<button class="prise" aria-label="${p.nom}"><canvas></canvas></button><div><strong>${p.nom}</strong><span class="source"><button class="court" aria-label="Source : ${p.dit}">${court(p.dit)}</button><a href="${p.src}" target="_blank" rel="noopener">${p.dit}</a></span><span class="vire" hidden></span></div><b class="${p.g}">${signe(p)}</b>`;
   const c = bureau.matches ? W() / 23 : 9,
     [w, h] = boiteDe(p, c);
   dessine(toile(d.querySelector("canvas")!, w + 1, h + 1), p, 0, 0, c);
@@ -434,7 +458,8 @@ function lot() {
 }
 function liste() {
   document.querySelectorAll<HTMLElement>("#tri button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === tri)));
-  $("tri").hidden = !!origine;
+  $("tri").hidden = $("menu").hidden = !!origine;
+  $("menu").replaceChildren(...[...document.querySelector(`#tri [data-t=${tri}]`)!.childNodes].map((n) => n.cloneNode(true)));
   $("lot").hidden = $("sansfiltre").hidden = !origine;
   $("filtre").querySelector("span")!.textContent = origine ? origines[origine].split(" (")[0] : "Filtrer";
   document.querySelectorAll<HTMLElement>("#choix button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.o === origine)));
@@ -468,7 +493,7 @@ function posees() {
       vire = d.querySelector<HTMLElement>(".vire")!;
     vire.textContent = alerte;
     vire.hidden = !alerte;
-    d.querySelector("a")!.hidden = !!alerte;
+    d.querySelector<HTMLElement>(".source")!.hidden = !!alerte;
     d.querySelector("button")!.setAttribute("aria-label", P[id].nom + (alerte && ". " + alerte));
     d.classList.toggle("posee", o);
     d.querySelector("button")!.setAttribute("aria-pressed", String(o));
@@ -614,13 +639,18 @@ $("tout").onclick = () => {
 $("liste").onpointerdown = (e) => {
   const cible = e.target as Element,
     d = cible.closest<HTMLElement>(".piece");
-  if (!d || cible.closest("a")) return;
+  if (!d || cible.closest(".source")) return;
   if (e.pointerType !== "mouse" && !cible.closest(".prise")) return;
   saisir(e, d.dataset.id!, false);
 };
 $("liste").onclick = (e) => {
   const cible = e.target as Element,
     d = cible.closest<HTMLElement>(".piece");
+  if (cible.closest(".court")) {
+    d!.classList.add("ouverte");
+    d!.querySelector("a")!.focus({ preventScroll: true });
+    return;
+  }
   if (!d || cible.closest("a") || performance.now() - fini < 250) return;
   const id = d.dataset.id!;
   if (posee(id)) {
@@ -702,8 +732,20 @@ $("tri").onclick = (e) => {
   if (t) {
     tri = t as Groupe;
     liste();
+    deplier(false);
   }
 };
+function deplier(oui: boolean) {
+  $("tri").classList.toggle("ouvert", oui);
+  $("menu").setAttribute("aria-expanded", String(oui));
+}
+$("menu").onclick = () => deplier(!$("tri").classList.contains("ouvert"));
+addEventListener("pointerdown", (e) => {
+  if (!(e.target as Element).closest("#tri, #menu")) deplier(false);
+});
+addEventListener("keydown", (e) => {
+  if ((e as KeyboardEvent).key === "Escape") deplier(false);
+});
 function jeton(x: CanvasRenderingContext2D, X: number, Y: number, c: number, col: string, rond: boolean, trait = 0) {
   const d = c - 1 - trait,
     p = trait / 2;
