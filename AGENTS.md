@@ -34,8 +34,11 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - Couleurs de la page de garde : deux blocs voisins doivent contraster nettement (Sylve, 25/12/2026).
 - Une mesure qui en chasserait une autre le dit avant d'être posée : sur sa carte, pendant le glisser, et sous « Tout poser » (Sylve, 25/12/2026).
 - Pas de dosage (« 2 points de TVA ») : une pièce n'existe que si quelqu'un l'a proposée à ce niveau, avec un montant publié (Sylve, 25/12/2026).
-- Équilibre possible depuis le 25/12/2026 grâce aux mesures de la Cour des comptes (rapport du 9/11/2026), du Medef (juin 2026, gains de 2030)
-  et de la gauche chiffrées par l'Institut Montaigne. La Cour additionne elle-même la pause des avancements et l'effort des communes : pas de `contre`.
+- Équilibre possible en 8 mesures au moins, recettes et dépenses mêlées (tri du 25/12/2026). La Cour additionne elle-même la pause des
+  avancements et l'effort des communes : pas de `contre`.
+- Tri des montants, même règle pour tous les partis (Sylve, 25/12/2026) : une mesure reste si son montant vient d'un organisme qui ne la propose pas
+  (Cour, Sénat, ministère, IPP, Institut Montaigne…), si une deuxième source le confirme, ou si un calcul simple le retrouve. Un total annoncé par
+  son seul auteur sort. Une fourchette large est écrite sur la carte.
 - `contre` : mesures incompatibles ou comptées deux fois. L'écrire d'un seul côté suffit, `donnees.ts` complète l'autre.
 
 ## Pièges
@@ -89,7 +92,15 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - Écartées le 25/12/2026 : niches de LFI (22, sans liste), superprofits (5, proche de la surtaxe déjà en base), TVA à la source du RN (18 à 26, plus que toute
   la fraude estimée), doublons entre collectivités du Medef (7,5 : tout leur coût, pas une économie), achats des collectivités (5,2, non atteignable à court terme
   selon l'IGF), hausse de TVA du Medef (compensée par des baisses de cotisations, sans effet sur le déficit), barème kilométrique (seulement si l'essence baisse).
-- Grosses mesures (25/12/2026) : plusieurs gains arrivent en 2030 ou plus tard (gel de l'État, dotations, plan Retailleau, 66 ans), l'année est sur la carte.
+- Sorties au tri du 25/12/2026. Chiffre du seul auteur : plan Retailleau (immigration 10, aides 30, 400 000 agents 25), Union européenne 9 et éolien 5 (RN),
+  aides aux entreprises 20 (CroissancePlus), aides sociales 7 (Droite républicaine), 66 ans 15 (Institut Montaigne, la Cour donne 10 pour 65 ans),
+  Medef (associations, primes, hôpital, carrières longues, fraude à la TVA). Dépassées : abattement des retraités 5,3 (déjà plafonné), baisses de
+  cotisations 3,9 et 15 (barème refondu en 2026), chômage 2 (accord de 2026), congé de naissance (voté), retraite RN de 2024 (34,7, projet changé le
+  17/11/2026, nouveau chiffre du seul RN). Contradictoire : hausses de 10 % sans cotisations (0,8 à 4).
+- Pas entrées : smic à 1 600 € (3,5 à 19), culture et sport 20,2 (10 à 27), prêt au 3e enfant 12,6 (2 à 31), garantie des loyers (0,25 à 3), voitures
+  électriques sociales (hors budget), loi immigration de 2024 1,3 (chiffre une règle censurée), transmission d'entreprises 5,3 (déjà exonérée à 75 %).
+- Recalculés : impôt sur les dividendes à 35 % 1,6 (1,4 à 1,8, le taux est passé de 30 à 31,4 %) ; HLM 0,7 (1 selon la Cour moins 0,3 de location meublée, votée).
+- Grosses mesures : plusieurs gains arrivent en 2030 ou plus tard (gel de l'État, dotations), l'année est sur la carte.
   La synthèse NFP de l'Institut Montaigne colle le mauvais titre au 6,3 : son PDF, p. 15, chiffre l'épargne salariale et les heures supplémentaires, pas la hausse des cotisations retraite.
 - `src/apercu.png` : image du lien partagé, 1200 × 630, dessinée à part ; à refaire si le nom ou les couleurs changent.
 - `src/_headers` interdit tout script extérieur, toute connexion et tout attribut `style` dans le HTML : passer par une classe.
