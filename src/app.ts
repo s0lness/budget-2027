@@ -374,7 +374,7 @@ function liste() {
   document.querySelectorAll<HTMLElement>("#tri button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === tri)));
   $("tri").hidden = !!origine;
   $("lot").hidden = $("sansfiltre").hidden = !origine;
-  $("filtre").querySelector("span")!.textContent = origine ? origines[origine] : "Filtrer";
+  $("filtre").querySelector("span")!.textContent = origine ? origines[origine].split(" (")[0] : "Filtrer";
   document.querySelectorAll<HTMLElement>("#choix button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.o === origine)));
   $("lotnote").textContent =
     origine === "adopte"

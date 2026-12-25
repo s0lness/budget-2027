@@ -40,9 +40,11 @@
       <div>
         <div id="filtrage">
           <button id="filtre">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2" /></svg><span>Filtrer</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 4h14M4 8h8M6.5 12h3" /></svg><span>Filtrer</span>
           </button>
-          <button id="sansfiltre" hidden>Retirer le filtre</button>
+          <button id="sansfiltre" hidden>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>Retirer le filtre
+          </button>
         </div>
         <div id="lot" hidden>
           <button class="grand sec" id="tout"></button>
@@ -50,24 +52,24 @@
         </div>
         <div class="tri" id="tri">
           <button data-t="rp">
-            <svg class="signe rp" viewBox="0 0 16 16" aria-hidden="true">
+            <svg class="rp" viewBox="0 0 16 16" aria-hidden="true">
               <circle cx="8" cy="8" r="7" />
-              <path d="M8 4.5v7M4.5 8h7" /></svg
+              <path d="M8 5v6M5 8h6" /></svg
             >Augmenter les recettes</button
           ><button data-t="dp">
-            <svg class="signe dp" viewBox="0 0 16 16" aria-hidden="true">
+            <svg class="dp" viewBox="0 0 16 16" aria-hidden="true">
               <rect x="1" y="1" width="14" height="14" />
-              <path d="M8 4.5v7M4.5 8h7" /></svg
+              <path d="M8 5v6M5 8h6" /></svg
             >Augmenter les dépenses</button
           ><button data-t="rm">
-            <svg class="signe rp" viewBox="0 0 16 16" aria-hidden="true">
+            <svg class="rp" viewBox="0 0 16 16" aria-hidden="true">
               <circle cx="8" cy="8" r="7" />
-              <path d="M4.5 8h7" /></svg
+              <path d="M5 8h6" /></svg
             >Baisser les recettes</button
           ><button data-t="dm">
-            <svg class="signe dp" viewBox="0 0 16 16" aria-hidden="true">
+            <svg class="dp" viewBox="0 0 16 16" aria-hidden="true">
               <rect x="1" y="1" width="14" height="14" />
-              <path d="M4.5 8h7" /></svg
+              <path d="M5 8h6" /></svg
             >Baisser les dépenses
           </button>
         </div>

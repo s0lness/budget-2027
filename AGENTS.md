@@ -26,6 +26,7 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - Origine `adopte` : principales mesures du budget 2027 adopté le 18/12/2026 (ids en `27`, plus `def`), montants surtout du Haut Conseil des
   finances publiques. La poser entière ne donne pas les 158 milliards officiels : la base est 2025 et le reste des dépenses augmente.
 - Le filtre par origine est un bouton « Filtrer » qui ouvre un choix (Sylve, 25/12/2026). Jamais de « 3 % » seul : « 3 % du PIB ».
+- Boutons au-dessus des mesures : un seul style, icônes au trait alignées à gauche, couleur gardée quand un bouton est choisi (Sylve, 25/12/2026).
 - Dans la boîte : survoler une pièce la nomme, sa croix la retire sur place (Sylve, 25/12/2026).
 - Couleurs de la page de garde : deux blocs voisins doivent contraster nettement (Sylve, 25/12/2026).
 - `contre` : mesures incompatibles ou comptées deux fois. L'écrire d'un seul côté suffit, `donnees.ts` complète l'autre.
@@ -37,6 +38,9 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - Hors du jeu, car sans effet sur le déficit public ou non chiffré : 2 pris à l'assurance chômage (transfert), hausse des cotisations de
   retraite des communes, surtaxe des grandes entreprises (déjà dans la base 2025), dons jusqu'à 70 000 €, prêt à taux zéro.
 - La TVA par taux est calculée : taux × rendement d'un point (Trésor : 8,9, 1,9, 2,4, 0,4), ramené au total de l'Insee.
+- Retraites par tranche : prestations en argent de l'Insee (D62 de vieillesse et survie, 415,9) réparties selon le tableau 5 de la Drees
+  (EIR 2020, pension brute totale), montants multipliés par 1 752 / 1 532 (pension moyenne fin 2024 / fin 2020), 5 650 € de moyenne
+  au-dessus de 4 500 €. Le reste (31,5) : maisons de retraite, aide, gestion.
 - Au toucher, la croix apparaît sous le doigt et recevait le même toucher : elle n'agit que si l'appui a commencé sur elle.
 
 - La base est 2025, dernière année complète (Insee, mai 2026). Des mesures sont chiffrées pour une autre année : retraite à 65 ans

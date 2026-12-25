@@ -1176,10 +1176,19 @@ export const details: Record<string, { parts: [string, number][]; note: string; 
   },
   Retraites: {
     parts: [
-      ["Retraites et aide aux personnes âgées", 405.9],
-      ["Réversion et veuvage", 41.5],
+      ["Moins de 1 000 € par mois : 22 % des retraités", 26],
+      ["De 1 000 à 1 500 € : 19 %", 54],
+      ["De 1 500 à 2 000 € : 20 %", 80],
+      ["De 2 000 à 3 000 € : 26 %", 138],
+      ["De 3 000 à 4 000 € : 8 %", 62],
+      ["Plus de 4 000 € : 5 %", 56],
+      ["Maisons de retraite, aide aux personnes âgées", 31],
     ],
-    note: "",
+    note: "Avant impôts et CSG, avec la réversion et quelques autres aides en argent. Estimation : la dernière répartition connue (fin 2020), remise au niveau de fin 2024.",
+    src: [
+      "Drees, montants des retraites",
+      "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/4178_distribution-des-pensions-mensuelles/information/",
+    ],
   },
   "Arrêts maladie, handicap": {
     parts: [["Arrêts maladie, invalidité, handicap", 90.7]],

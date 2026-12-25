@@ -212,65 +212,37 @@ button {
 #lot p {
   margin-top: 6px;
 }
+#filtrage,
 .tri {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  margin: 14px 0 8px;
-  border: 1px solid var(--trait);
-  border-radius: 10px;
-  overflow: hidden;
-  background: var(--trait);
-}
-.tri button {
-  min-height: 44px;
-  border: 0;
-  background: var(--fond);
-  font-size: 14px;
-  padding: 0 4px;
-}
-.tri button,
-#filtre {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: 8px;
-}
-.tri svg,
-#filtre svg {
-  flex: none;
-  width: 16px;
-  height: 16px;
-}
-.signe {
-  fill: currentColor;
-}
-.signe path,
-#filtre path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-}
-.signe path {
-  stroke: var(--fond);
-}
-[aria-pressed="true"] .signe {
-  color: var(--fond);
-}
-[aria-pressed="true"] .signe path {
-  stroke: var(--encre);
+  margin: 8px 0;
 }
 #filtrage {
-  display: flex;
   margin-top: 14px;
-  gap: 8px;
 }
-#filtrage button {
+#filtrage button,
+.tri button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 12px;
   border: 1px solid var(--trait);
   border-radius: 10px;
   background: var(--carte);
+  font-size: 14px;
+  text-align: left;
+}
+#filtrage svg,
+.tri svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
 }
 #choix button {
   display: flex;
@@ -294,8 +266,8 @@ button {
   font-weight: 600;
 }
 .tri button[aria-pressed="true"] {
-  background: var(--encre);
-  color: var(--fond);
+  border-color: var(--encre);
+  box-shadow: inset 0 0 0 1px var(--encre);
   font-weight: 600;
 }
 .piece {
