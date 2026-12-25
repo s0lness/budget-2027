@@ -98,6 +98,20 @@ button {
   font-size: 20px;
   font-variant-numeric: tabular-nums;
 }
+#vue1 > p {
+  position: relative;
+}
+#unite {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 30px);
+  min-height: 44px;
+  padding: 0 0 0 12px;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 #pile {
   position: relative;
   margin-bottom: 24px;
@@ -263,6 +277,9 @@ button {
   }
 }
 @media (max-width: 359px) {
+  #unite {
+    font-size: 13px;
+  }
   #outils,
   #filtrage,
   .tri {
@@ -430,6 +447,11 @@ button {
   }
   #vue1 {
     text-align: center;
+  }
+  #unite {
+    position: static;
+    min-height: 0;
+    padding: 0 6px;
   }
   #go {
     max-width: 448px;

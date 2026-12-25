@@ -705,6 +705,13 @@ type Etiquette = { y: number; v: number; rond: boolean };
 type Scene = { jetons: Map<string, Jeton>; noms: Map<string, Etiquette>; haut: number };
 type Cale = { el: HTMLElement; k: number; m: number; trait: number; dont: boolean };
 const MANQUE = "Il manque";
+let pourcent = false;
+const part = (v: number, rond: boolean, precis = true) => {
+  const p = (v / (rond ? RECETTES : DEPENSES)) * 100;
+  return p > 0 && p < 0.05 ? "< 0,1\u00a0%" : f(precis ? p : Math.round(p)) + "\u00a0%";
+};
+const etiquette = (nom: string, v: number, rond: boolean) =>
+  nom === MANQUE ? (pourcent ? part(v, false) + " des dépenses" : f(v)) : pourcent ? part(v, rond, bureau.matches) : f(Math.round(v));
 let zones: Zone[] = [],
   cales: Cale[] = [],
   vise = "",
@@ -772,7 +779,7 @@ function etiquettes(rond: boolean) {
 }
 function remplir(z: Zone, large: number, c: number) {
   const { parts, note, src, retraites, autre } = details[z.nom];
-  $("dnom").textContent = `${z.nom} : ${f(z.v)} milliards`;
+  $("dnom").textContent = `${z.nom} : ${pourcent ? `${part(z.v, z.rond)} des ${z.rond ? "recettes" : "dépenses"}` : f(z.v) + " milliards"}`;
   $("dnote").textContent = note;
   $("dnote").hidden = !note;
   $("dsource").textContent = src?.[0] || "Insee, comptes de 2025";
@@ -789,7 +796,7 @@ function remplir(z: Zone, large: number, c: number) {
     cales.push({ el, k, m, trait: dont || v < 0 ? 1.5 : 0, dont: dont || v < 0 });
     el.style.height = Math.ceil(k / m) * c + "px";
     titre.textContent = nom;
-    montant.textContent = f(v);
+    montant.textContent = pourcent ? part(v, z.rond) : f(v);
     tete.append(titre, montant);
     b.append(tete, el);
     for (const [nom, v] of sous) {
@@ -923,20 +930,21 @@ function tracer({ jetons, noms, haut }: Scene) {
   $("noms").replaceChildren();
   x.font = `600 ${corps}px system-ui`;
   x.textBaseline = "middle";
-  const mot = (t: string, X: number, y: number) => {
+  const mot = (t: string, X: number, y: number, max = 999) => {
+    const l = Math.min(max, x.measureText(t).width);
     x.fillStyle = "rgba(20,19,17,.78)";
     x.beginPath();
-    x.roundRect(X, y - corps / 2 - 1.5, x.measureText(t).width + 8, corps + 3, 4);
+    x.roundRect(X, y - corps / 2 - 1.5, l + 8, corps + 3, 4);
     x.fill();
     x.fillStyle = "#fff";
-    x.fillText(t, X + 4, y + 0.5);
+    x.fillText(t, X + 4, y + 0.5, l);
   };
   for (const [nom, { y, v, rond }] of noms) {
     const gauche = rond ? 0 : w - n * c,
-      montant = f(Math.round(v));
-    if (nom === MANQUE) mot(`${nom} ${f(v)}`, 3, y);
+      montant = etiquette(nom, v, rond);
+    if (nom === MANQUE) mot(`${nom} ${montant}`, 3, y, n * c - 14);
     else {
-      mot(nom, gauche + 3, y);
+      mot(nom, gauche + 3, y, n * c - x.measureText(montant).width - 25);
       mot(montant, gauche + n * c - x.measureText(montant).width - 12, y);
     }
   }
@@ -953,7 +961,7 @@ function nommer() {
         montant = document.createElement("b");
       b.className = rond ? "nom gauche" : "nom";
       b.dataset.nom = nom;
-      montant.textContent = col ? f(Math.round(v)) : f(v);
+      montant.textContent = etiquette(nom, v, rond);
       pion.style.background = col;
       b.append(pion, montant, nom);
       return b;
@@ -1022,6 +1030,12 @@ function ouvrir(nom: string) {
   pas();
 }
 $("dfermer").onclick = () => ouvrir("");
+$("unite").onclick = () => {
+  pourcent = !pourcent;
+  $("unite").textContent = pourcent ? "En milliards" : "En %";
+  $("noms").replaceChildren();
+  deux();
+};
 $("deux").onpointermove = (e) => {
   if (e.pointerType !== "mouse") return;
   const z = sous(e);
@@ -1034,7 +1048,7 @@ $("noms").onpointerover = (e) => viser(nomme(e));
 $("noms").onpointerleave = () => viser("");
 $("vue1").onclick = (e) => {
   const cible = e.target as Element;
-  if (cible.closest("#detail, #go")) return;
+  if (cible.closest("#detail, #go, #unite")) return;
   const nom = cible === $("deux") ? sous(e)?.nom || "" : nomme(e);
   if (nom !== ouvert) ouvrir(nom);
 };

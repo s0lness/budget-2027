@@ -21,6 +21,8 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - Page de garde : survoler un bloc le fait ressortir, cliquer ouvre son détail sur place, jamais dans une fenêtre : ses pions glissent vers ses sous-parties, le reste
   s'écarte (toute la largeur sur téléphone, dans sa colonne sur ordinateur) (`details`, mêmes tableaux de l'Insee, 2025). Sur ordinateur
   les noms sont dans les marges, sur téléphone dans le dessin (Sylve, 25/12/2026).
+- Page de garde : un bouton discret passe les chiffres en % des recettes ou des dépenses totales, détails compris ; les pions restent à 1 milliard.
+  « Il manque » est en % des dépenses (Sylve, 25/12/2026).
 - 1 carré = 1 milliard. Une pièce pleine réduit le déficit, une pièce en pointillés le creuse.
 - `de` : qui propose la mesure, jamais qui la chiffre seulement. Les partis sont regroupés par famille. « Tout poser » saute une mesure
   déjà comprise dans une plus grosse de la même origine (demande de Sylve, 25/12/2026).
