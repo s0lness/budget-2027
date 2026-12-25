@@ -7,7 +7,7 @@ await rm(dist, { recursive: true, force: true });
 await mkdir(dist);
 const { success } = await Bun.build({ entrypoints: [`${src}/app.ts`], outdir: dist, minify: true });
 if (!success) process.exit(1);
-for (const fichier of ["index.html", "style.css", "icone.svg", "_headers"]) await cp(`${src}/${fichier}`, `${dist}/${fichier}`);
+for (const fichier of ["index.html", "style.css", "icone.svg", "apercu.png", "_headers"]) await cp(`${src}/${fichier}`, `${dist}/${fichier}`);
 let page = await Bun.file(`${dist}/index.html`).text();
 for (const fichier of ["app.js", "style.css"])
   page = page.replace(`"${fichier}"`, `"${fichier}?v=${Bun.hash(await Bun.file(`${dist}/${fichier}`).arrayBuffer()).toString(36)}"`);
