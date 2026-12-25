@@ -33,6 +33,9 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - Dans la boîte : survoler ou toucher une pièce ouvre une bulle à côté d'elle, sa croix la retire sur place, toucher ailleurs referme. Pas de barre sous la boîte (Sylve, 25/12/2026).
 - Couleurs de la page de garde : deux blocs voisins doivent contraster nettement (Sylve, 25/12/2026).
 - Une mesure qui en chasserait une autre le dit avant d'être posée : sur sa carte, pendant le glisser, et sous « Tout poser » (Sylve, 25/12/2026).
+- Pas de dosage (« 2 points de TVA ») : une pièce n'existe que si quelqu'un l'a proposée à ce niveau, avec un montant publié (Sylve, 25/12/2026).
+- Équilibre possible depuis le 25/12/2026 grâce aux mesures de la Cour des comptes (rapport du 9/11/2026), du Medef (juin 2026, gains de 2030)
+  et de la gauche chiffrées par l'Institut Montaigne. La Cour additionne elle-même la pause des avancements et l'effort des communes : pas de `contre`.
 - `contre` : mesures incompatibles ou comptées deux fois. L'écrire d'un seul côté suffit, `donnees.ts` complète l'autre.
 
 ## Pièges
@@ -80,6 +83,9 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
   en 2035, grand âge en 2030, surtaxe des grandes entreprises en 2027.
 - Écartées faute de chiffre fiable : multinationales (26, LFI), rachats d'actions (8, RN), cotisations contre salaire net (40, Attal),
   réformes du chômage (6,5, addition sans proposant). Sans montant trouvé : CSG à +1 point pour tous, taxe foncière, RSA, police.
+- Écartées le 25/12/2026 : niches de LFI (22, sans liste), superprofits (5, proche de la surtaxe déjà en base), TVA à la source du RN (18 à 26, plus que toute
+  la fraude estimée), doublons entre collectivités du Medef (7,5 : tout leur coût, pas une économie), achats des collectivités (5,2, non atteignable à court terme
+  selon l'IGF), hausse de TVA du Medef (compensée par des baisses de cotisations, sans effet sur le déficit), barème kilométrique (seulement si l'essence baisse).
 - `src/_headers` interdit tout script extérieur, toute connexion et tout attribut `style` dans le HTML : passer par une classe.
   `no-transform` empêche Cloudflare d'insérer sa mesure d'audience.
 - Les couleurs des canvas viennent du CSS : premier dessin à `load`, jamais avant. Safari lance le script avant que la feuille de style
