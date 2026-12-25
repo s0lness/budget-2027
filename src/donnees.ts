@@ -852,7 +852,7 @@ export const pieces: Piece[] = [
     de: ["cour"],
     g: "rp",
     v: 4.6,
-    nom: "TVA à 20 % sur les restaurants et l’aide à domicile, sauf enfants et dépendance",
+    nom: "TVA à 20 % sur les restaurants et les services comme le ménage à domicile",
     qui: "Tout le monde",
     dit: "Cour des comptes, 2026",
     src: CC18,
@@ -1291,20 +1291,31 @@ export const details: Record<
     parts: [
       [
         "Employeurs",
-        303.5,
+        304.9,
         [
           ["privé, lieux de travail de moins de 10 salariés", 35],
           ["privé, de 10 à 49 salariés", 58],
           ["privé, de 50 à 249 salariés", 66],
           ["privé, 250 salariés et plus", 67],
-          ["employeurs publics, agriculture, particuliers", 77.5],
+          ["employeurs publics, agriculture, particuliers", 78.9],
         ],
       ],
-      ["Salariés et indépendants", 142.8],
+      [
+        "Salariés",
+        106.6,
+        [
+          ["privé, salaires de moins de 2 950 € brut", 26],
+          ["privé, salaires de 2 950 à 5 850 € brut", 35],
+          ["privé, salaires de plus de 5 850 € brut", 19],
+          ["fonctionnaires de l’État, pour leur retraite", 7.6],
+          ["autres agents publics, agriculture, particuliers", 19],
+        ],
+      ],
+      ["Indépendants : artisans, commerçants, libéraux, agriculteurs", 34.8],
       ["Retraites et aides payées directement par l’employeur public", 52.4],
     ],
-    note: "Le total vient de l’Insee. Hors part payée directement par l’employeur public, le partage est une estimation : 68 % pour les employeurs, 32 % pour les salariés et les indépendants, selon FIPECO. Par taille, c’est aussi une estimation : 41 % des salaires bruts, moins les baisses de cotisations connues par l’Urssaf. Le reste va aux employeurs publics, agricoles et particuliers.",
-    src: ["FIPECO, 2025", "https://www.fipeco.fr/fiche/Les-cotisations-sociales"],
+    note: "Employeurs, salariés, indépendants : chiffres de l’Insee. Le détail du privé est une estimation. Employeurs : 41 % des salaires bruts, moins les baisses de cotisations connues par l’Urssaf. Salariés : taux de 2025, environ 11 % du salaire brut, par mois et à temps plein. Les dernières lignes de ces deux blocs sont calculées par différence.",
+    src: ["Insee, tableau 7.301, 2025", "https://www.insee.fr/fr/statistiques/8988833?sommaire=8988934"],
   },
   TVA: {
     parts: [

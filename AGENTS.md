@@ -56,10 +56,13 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
   Europe 28,3 (versement 23,0, Sénat, plus 01.2), et l'État par différence (21,3 ; détail : missions du budget 2025 exécuté).
 - « Hôpitaux » de l'Insee (07.3) ne contient aucun paiement au privé : les cliniques sont dans 07.2, avec les médecins.
 - Découpages estimés (25/12/2026). Employeurs privés par taille d'établissement : salaire moyen × effectifs × 41 % (taux légal moyen, estimé) moins
-  les cotisations exonérées (Urssaf, REPSS 1.6.3, 2025) ; le reste des 303,5 par différence. CSG du travail : moyenne de chaque dixième tirée des
+  les cotisations exonérées (Urssaf, REPSS 1.6.3, 2025) ; le reste des 304,9 par différence. CSG du travail : moyenne de chaque dixième tirée des
   déciles de l'Insee (Première 2132, moyenne 2 797 €), soit 32, 43 et 25 % des salaires. Seuils affichés en brut (Sylve, 25/12/2026) :
   2 238 et 4 441 € nets × 3 693 / 2 797 (brut et net moyens, même source), arrondis à 50 €. Tout seuil de salaire dit « brut » sur sa ligne. Carburants : litres (bilan des transports 2024, G3-5) ×
   0,67 € l'essence, 0,6075 € le gazole, 0,4519 € pour camions et cars (taux remboursé) ; reste par différence.
+- Cotisations par payeur : Insee, tableau 7.301, 2025 (D611 304,9, D613CE 106,6, D613NSI 34,8, D612 52,4). Fonctionnaires de l'État : 7.301 moins 7.306 (7,6).
+  Salariés du privé par salaire : 738 de salaires bruts (FIPECO) × 32, 43 et 25 % × taux salariaux 2025 (11,31 % sous 3 925 €, 10,12 % au-dessus, plus 0,14 % de CET),
+  moins 2,35 d'heures supplémentaires exonérées (Sécu, octobre 2026), arrondis au milliard ; le reste (19) par différence.
 - Impôt sur les sociétés par taille : parts DGFiP Statistiques n° 51 (20,6, 26,9, 23,8, 28,7 %) × 69,5. Taxe foncière : DGFiP Statistiques n° 46
   (55,1 bâti, 2,7 non bâti, taxes annexes comprises) ramené aux 44,2 de l'Insee.
 - « Autres impôts, taxes » : lignes du tableau 3.217 regroupées, 7,1 par différence (non détaillé), moins 6,7 jugés non recouvrables. Lire la colonne 2025 : la redevance audiovisuelle y est vide.
