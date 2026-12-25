@@ -485,6 +485,21 @@ $("tri").onclick = (e) => {
     liste();
   }
 };
+function jeton(x: CanvasRenderingContext2D, X: number, Y: number, c: number, col: string, rond: boolean, trait = 0) {
+  const d = c - 1 - trait,
+    p = trait / 2;
+  x.beginPath();
+  if (rond) x.arc(X + p + d / 2, Y + p + d / 2, d / 2, 0, 7);
+  else x.rect(X + p, Y + p, d, d);
+  if (trait) {
+    x.strokeStyle = col;
+    x.lineWidth = trait;
+    x.stroke();
+  } else {
+    x.fillStyle = col;
+    x.fill();
+  }
+}
 function deux() {
   const w = W(),
     n = 24,
@@ -495,11 +510,10 @@ function deux() {
     e = Math.round(RECETTES),
     fin = Math.round(DEPENSES);
   const coin = (i: number): Point => [(i % n) * c, h - (Math.floor(i / n) + 1) * c];
-  vide.strokeStyle = css("--rec");
-  vide.lineWidth = 1.5;
+  const orange = css("--rec");
   for (let i = e; i < fin; i++) {
     const [X, Y] = coin(i);
-    vide.strokeRect(X + 0.75, Y + 0.75, c - 2.5, c - 2.5);
+    jeton(vide, X, Y, c, orange, true, 1.5);
   }
   x.font = "600 11px system-ui";
   x.textBaseline = "middle";
@@ -519,10 +533,9 @@ function deux() {
     for (const [nom, v, col] of blocs) {
       const a = i;
       s += v;
-      x.fillStyle = col;
       for (; i < Math.min(total, Math.round(s)); i++) {
         const [X, Y] = coin(i);
-        x.fillRect(gauche + X, Y, c - 1, c - 1);
+        jeton(x, gauche + X, Y, c, col, !gauche);
       }
       noms.push([nom, f(Math.round(v)), (a + i) / 2]);
     }
@@ -552,14 +565,7 @@ function apres() {
   const pose = (ox: number, i: number, col: string, vide = false) => {
     const X = ox + (i % n) * c,
       Y = h - (Math.floor((i - bas) / n) + 1) * c;
-    if (vide) {
-      x.strokeStyle = col;
-      x.lineWidth = 1;
-      x.strokeRect(X + 0.5, Y + 0.5, c - 2, c - 2);
-    } else {
-      x.fillStyle = col;
-      x.fillRect(X, Y, c - 1, c - 1);
-    }
+    jeton(x, X, Y, c, col, !ox, vide ? 1 : 0);
   };
   const E = Math.round(entre),
     S = Math.round(sort);

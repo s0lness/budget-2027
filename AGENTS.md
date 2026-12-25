@@ -14,6 +14,7 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
   `dp` et `dm` dépenses en plus et en moins (Sylve, 25/12/2026).
 - Neutre : décrire, jamais conseiller. Un montant donné par ceux qui proposent la mesure est signalé sur la carte.
 - Textes courts, mots simples, pas de jargon.
+- Page de garde et bilan : ronds pour les recettes, carrés pour les dépenses, sans compter sur la couleur (Sylve, 25/12/2026).
 - 1 carré = 1 milliard. Une pièce pleine réduit le déficit, une pièce en pointillés le creuse.
 - `contre` : mesures incompatibles ou comptées deux fois. L'écrire d'un seul côté suffit, `donnees.ts` complète l'autre.
 
