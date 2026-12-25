@@ -104,4 +104,5 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - La sonde flicker ne juge pas les canvas : regarder la boîte sur des captures.
 - Page de garde sous 960 px (choix de Sylve, 25/12/2026) : une colonne à la fois, noms à côté, l'autre en bande fine. Deux colonnes avec les noms posés
   sur les carrés étaient illisibles sur téléphone.
-- Jeu sous 960 px : l'explication d'une pièce prend la place des deux lignes de chiffres, jamais par-dessus (Sylve : « c'est le bordel »).
+- Jeu sous 960 px : l'explication d'une pièce s'ouvre sous la boîte quand on touche une pièce posée, pas à la pose, sans place réservée
+  (Sylve : « c'est le bordel », puis « pour gagner de la place »). Déficit et totaux y sont cachés à sa demande ; l'ordinateur les garde.

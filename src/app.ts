@@ -313,7 +313,6 @@ function bulle() {
     c = taille();
   if (vide) {
     b.textContent = "Glissez une pièce dans la boîte";
-    b.style.height = "";
     b.style.left = (w - b.offsetWidth) / 2 + "px";
     b.style.top = TETE + (Math.min(h, H * c) - b.offsetHeight) / 2 + "px";
     return;
@@ -325,7 +324,7 @@ function bulle() {
   alerte ? b.replaceChildren(alerte) : b.replaceChildren(p.nom, fort);
   if (!alerte && remplace?.id === id) b.append(remplace!.texte);
   if (!bureau.matches) {
-    const place = $("cadre").offsetTop - $("etat").offsetTop;
+    const sommet = TETE + h + 6;
     if (!alerte) {
       const texte = document.createElement("div"),
         nom = document.createElement("span"),
@@ -337,10 +336,9 @@ function bulle() {
       b.replaceChildren(texte, fort);
     }
     b.style.left = "0";
-    b.style.top = -place + "px";
-    b.style.height = place + "px";
-    $("croix").style.left = w - 14 + "px";
-    $("croix").style.top = -place / 2 - 2 + "px";
+    b.style.top = sommet + "px";
+    $("croix").style.left = w - 24 + "px";
+    $("croix").style.top = sommet + b.offsetHeight / 2 + "px";
     return;
   }
   const X = places.map((a) => a[0]),
@@ -479,7 +477,7 @@ function poser(id: string, rang = ordre.length) {
   vires.forEach(oter);
   remplace = vires.length ? { id, texte: "Remplace : " + vires.map((c) => P[c].nom).join(", ") } : null;
   creuse(P[id]) ? couts.push(id) : ordre.splice(rang, 0, id);
-  choisi = id;
+  choisi = bureau.matches ? id : null;
 }
 let armee = false;
 let geste: Geste | null = null;
@@ -719,7 +717,10 @@ function hautPile() {
   return Math.max(420, Math.min(640, vu[1] - $("pile").offsetTop - 90));
 }
 function grille(): [number, number] {
-  if (!bureau.matches) return [16, Math.floor((hautPile() / Math.ceil(DEPENSES / 16)) * 10) / 10];
+  if (!bureau.matches) {
+    const n = W() < 300 ? 9 : W() < 350 ? 13 : 16;
+    return [n, Math.floor((hautPile() / Math.ceil(DEPENSES / n)) * 10) / 10];
+  }
   const large = (Math.min(1500, largeur()) - 540) / 2,
     haut = innerHeight - 206;
   let mieux: [number, number] = [24, 5];
@@ -741,7 +742,7 @@ const part = (v: number, rond: boolean, precis = true) => {
   return p > 0 && p < 0.05 ? "< 0,1\u00a0%" : f(precis ? p : Math.round(p)) + "\u00a0%";
 };
 const etiquette = (nom: string, v: number, rond: boolean) =>
-  nom === MANQUE ? (pourcent ? part(v, false) + " des dépenses" : f(v)) : pourcent ? part(v, rond) : f(Math.round(v));
+  nom === MANQUE ? (pourcent ? part(v, false) + " des dépenses" : f(v)) : pourcent ? part(v, rond, bureau.matches) : f(Math.round(v));
 let zones: Zone[] = [],
   cales: Cale[] = [],
   vise = "",
@@ -1081,7 +1082,7 @@ function ouvrir(nom: string, bascule = false) {
 $("dfermer").onclick = () => ouvrir("");
 $("unite").onclick = () => {
   pourcent = !pourcent;
-  $("unite").textContent = pourcent ? "En milliards" : "En %";
+  $("unite").setAttribute("aria-checked", String(pourcent));
   $("noms").replaceChildren();
   deux();
 };

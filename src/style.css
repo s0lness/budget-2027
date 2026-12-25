@@ -106,11 +106,29 @@ button {
   right: 0;
   top: calc(100% + 30px);
   min-height: 44px;
-  padding: 0 0 0 12px;
+  padding: 0 0 0 6px;
   border: 0;
   background: none;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+}
+#unite span {
+  display: inline-block;
+  padding: 3px 7px;
+  border: 1px solid var(--trait);
+  font-size: 13px;
+}
+#unite span:first-child {
+  border-radius: 7px 0 0 7px;
+}
+#unite span:last-child {
+  border-left: 0;
+  border-radius: 0 7px 7px 0;
+}
+#unite[aria-checked="false"] span:first-child,
+#unite[aria-checked="true"] span:last-child {
+  border-color: var(--encre);
+  background: var(--encre);
+  color: var(--fond);
+  font-weight: 600;
 }
 #pile {
   position: relative;
@@ -199,36 +217,18 @@ button {
   gap: 12px;
   width: 100%;
   max-width: none;
-  padding: 0 0 4px;
-  border: 0;
-  border-radius: 0;
-  background: var(--fond);
-  box-shadow: none;
-  line-height: 1.25;
-  overflow: hidden;
+  min-height: 48px;
 }
 #bulle.fixe div {
   flex: 1;
 }
-#bulle.fixe span,
 #bulle.fixe small {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-}
-#bulle.fixe small {
+  display: block;
   color: var(--manque);
   font-size: 12px;
 }
-#bulle.fixe small:empty {
-  display: none;
-}
-#bulle.fixe span:has(+ small:not(:empty)) {
-  -webkit-line-clamp: 1;
-}
 #bulle.fixe b {
-  margin-right: 40px;
+  margin-right: 28px;
   font-size: 18px;
 }
 #cadre {
@@ -478,6 +478,14 @@ button {
   font-variant-numeric: tabular-nums;
 }
 @media (max-width: 959px) {
+  .score,
+  #etat,
+  #totaux {
+    display: none;
+  }
+  #haut {
+    padding-top: 8px;
+  }
   .piece {
     grid-template-columns: minmax(56px, auto) 1fr auto;
   }
@@ -697,7 +705,7 @@ dialog::backdrop {
 @media (max-width: 959px) {
   #garde .cols {
     gap: 8px;
-    margin: 12px 72px 12px 0;
+    margin: 12px 78px 12px 0;
   }
   #garde .cols > div {
     padding: 5px 10px;
@@ -717,5 +725,11 @@ dialog::backdrop {
   }
   .nom i {
     display: none;
+  }
+}
+@media (max-width: 339px) {
+  .nom {
+    gap: 4px;
+    font-size: 13px;
   }
 }
