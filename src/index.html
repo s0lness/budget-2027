@@ -13,11 +13,12 @@
   <body class="garde">
     <section id="vue1">
       <h1>Construire le budget 2027</h1>
-      <p class="doux">On part des comptes de 2025. 1 rond ou 1 carré = 1 milliard d’euros</p>
+      <p class="doux">En 2025. 1 rond ou 1 carré = 1 milliard d’euros</p>
+      <p class="verdict">Déficit : 152,5 milliards</p>
       <div id="garde">
         <div class="cols">
-          <div><span class="doux">Ce qui entre</span><b>1 562</b></div>
-          <div><span class="doux">Ce qui sort</span><b>1 714</b></div>
+          <div><span class="doux">Ce qui entre</span><b class="rp">+1 562</b></div>
+          <div><span class="doux">Ce qui sort</span><b class="dp">−1 714</b></div>
         </div>
         <div id="pile"><canvas id="manque"></canvas><canvas id="deux"></canvas></div>
       </div>
@@ -27,6 +28,7 @@
       <div id="haut">
         <div class="score"><b id="deficit"></b><span id="pib" class="doux"></span></div>
         <p id="etat" class="doux"></p>
+        <p id="totaux" class="doux"><b class="rp" id="entre"></b> qui entrent <b class="dp" id="sort"></b> qui sortent</p>
         <canvas id="boite"></canvas>
         <div id="nom"><span></span><button hidden>Retirer</button></div>
       </div>
@@ -44,15 +46,15 @@
         </div>
         <div id="liste"></div>
       </div>
-      <div id="bas"><button class="grand" id="fin">Voir mon budget</button></div>
+      <div id="bas"><button class="grand sec" id="accueil">Accueil</button><button class="grand" id="fin">Voir mon budget</button></div>
     </section>
     <section id="vue3" hidden>
       <h1>Votre budget</h1>
       <p class="verdict" id="vdeficit"></p>
       <p id="vtexte"></p>
       <div class="cols">
-        <div><span class="doux">Ce qui entre</span><b id="ventre"></b></div>
-        <div><span class="doux">Ce qui sort</span><b id="vsort"></b></div>
+        <div><span class="doux">Ce qui entre</span><b id="ventre" class="rp"></b></div>
+        <div><span class="doux">Ce qui sort</span><b id="vsort" class="dp"></b></div>
       </div>
       <canvas id="apres"></canvas>
       <h2>Qui est touché</h2>

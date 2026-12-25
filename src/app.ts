@@ -28,11 +28,12 @@ const f = (m: number) =>
     Math.round(m * 10) / 10,
   );
 const calme = matchMedia("(prefers-reduced-motion:reduce)").matches;
-let LARGE = 23;
-const H = 8,
-  TETE = 18,
+const TETE = 18,
   BASE = Math.round(TROU),
-  BOUT = Math.ceil(BASE / H);
+  bureau = matchMedia("(min-width:960px)");
+let H = 8,
+  BOUT = Math.ceil(BASE / H),
+  cote = 0;
 const teintes: Record<Groupe, string[]> = { rm: [], dp: [], dm: ["#1f6f8b", "#3c8ba6", "#155468"], rp: ["#d9822b", "#e89a4c", "#b9671a"] };
 let remplace: { id: string; texte: string } | null = null,
   ordre: string[] = [],
@@ -58,7 +59,31 @@ const toile = (c: HTMLCanvasElement, w: number, h: number) => {
 };
 const largeur = () => document.documentElement.clientWidth,
   W = () => Math.min(480, Math.max(280, largeur())) - 32,
-  taille = () => W() / LARGE;
+  taille = () => cote,
+  espace = (): Point => {
+    if (!bureau.matches) return [W(), (8 * W()) / 23];
+    const reste = $("haut").offsetHeight - $("boite").offsetHeight;
+    return [$("haut").clientWidth, Math.max(200, innerHeight - $("bas").offsetHeight - reste - TETE - 8)];
+  };
+function cadrer(bout: number) {
+  const [l, haut] = espace(),
+    n = [BASE, 200, 260, 340, 460, 700].find((n) => n >= bout) || bout;
+  let mieux: Point = [8, 0];
+  if (bureau.matches)
+    for (let h = 5; h <= 30; h++) {
+      const c = Math.min(l / (Math.ceil(BASE / h) + (n > BASE ? 0.6 + Math.ceil((n - BASE) / h) : 0)), haut / h);
+      if (c > mieux[1]) mieux = [h, c];
+    }
+  else {
+    const cols = Math.ceil(bout > BASE ? BOUT + 1.6 + Math.floor((bout - 1 - BASE) / 8) : BOUT);
+    mieux[1] = l / ([23, 30, 38, 48, 64, 90].find((n) => n >= cols) || cols);
+  }
+  if (mieux[0] === H && mieux[1] === cote) return;
+  [H, cote] = mieux;
+  BOUT = Math.ceil(BASE / H);
+  ici = new Map<string, Point>();
+  depart = null;
+}
 const place = (i: number): Point => {
   const a = i < BASE ? i : i - BASE,
     col = Math.floor(a / H),
@@ -111,17 +136,11 @@ function plan() {
 }
 function peindre() {
   const { o, k, cases, couvre, fin, total } = plan(),
-    bout = Math.max(fin, ...[...cases.keys()].map((i) => i + 1)),
-    cols = Math.ceil(place(bout - 1)[0] + 1),
-    large = [23, 30, 38, 48, 64, 90].find((n) => n >= cols) || cols;
-  if (large !== LARGE) {
-    LARGE = large;
-    ici = new Map<string, Point>();
-    depart = null;
-  }
+    bout = Math.max(fin, ...[...cases.keys()].map((i) => i + 1));
+  cadrer(bout);
   const c = taille(),
-    w = W(),
-    x = toile($<HTMLCanvasElement>("boite"), w, TETE + (H * W()) / 23 + 1),
+    [w, haut] = espace(),
+    x = toile($<HTMLCanvasElement>("boite"), w, TETE + haut + 1),
     fond = css("--fond"),
     encre = css("--encre"),
     q = calme ? 1 : Math.min(1, (performance.now() - t0) / 180),
@@ -236,7 +255,7 @@ const nomPose = $("nom").querySelector("span")!,
   retirer = $("nom").querySelector("button")!;
 function dire() {
   const [o, k] = vus(),
-    { reste } = chiffres(o, k),
+    { reste, entre, sort } = chiffres(o, k),
     seuil = PIB * 0.03;
   $("deficit").textContent = (reste < 0 ? "Excédent : " : "Déficit : ") + f(Math.abs(reste)) + " milliards";
   $("pib").textContent = f(Math.abs(Math.round((reste / PIB) * 1000) / 10)) + " % du PIB";
@@ -246,6 +265,8 @@ function dire() {
       : reste <= seuil
         ? `Sous les 3 %, à ${f(reste)} milliards de l’équilibre`
         : `${f(reste - seuil)} milliards au-dessus des 3 %`;
+  $("entre").textContent = "+" + f(Math.round(entre));
+  $("sort").textContent = "−" + f(Math.round(sort));
   const p = P[tenu || choisi || ""];
   nomPose.textContent =
     !tenu && choisi && remplace?.id === choisi
@@ -534,11 +555,10 @@ function jeton(x: CanvasRenderingContext2D, X: number, Y: number, c: number, col
     x.fill();
   }
 }
-const bureau = matchMedia("(min-width:960px)");
 function grille(): [number, number] {
   if (!bureau.matches) return [24, Math.floor(((W() - 12) / 2 / 24) * 10) / 10];
-  const large = (Math.min(1500, largeur()) - 332) / 2,
-    haut = innerHeight - 200;
+  const large = (Math.min(1500, largeur()) - 360) / 2,
+    haut = innerHeight - 256;
   let mieux: [number, number] = [24, 6];
   for (let n = 24; n <= 80; n++) {
     const c = Math.floor(Math.min(large / n, haut / Math.ceil(DEPENSES / n)) * 10) / 10;
@@ -622,8 +642,8 @@ function apres() {
     i < S - Math.round(cs) ? pose(dx, i, css("--gris")) : i < S ? pose(dx, i, teintes.dm[0]) : pose(dx, i, css("--dep"), true);
   $("vdeficit").textContent = (reste < 0 ? "Excédent : " : "Déficit : ") + f(Math.abs(reste)) + " milliards";
   $("vtexte").textContent = `${f(Math.abs(Math.round((reste / PIB) * 1000) / 10))} % du PIB, contre 5,1 % de déficit en 2025.`;
-  $("ventre").textContent = f(Math.round(entre));
-  $("vsort").textContent = f(Math.round(sort));
+  $("ventre").textContent = "+" + f(Math.round(entre));
+  $("vsort").textContent = "−" + f(Math.round(sort));
   const ligne = (a: string, b: string, g: Groupe) => `<div class="ligne"><span>${a}</span><b class="${g}">${b}</b></div>`,
     tous = [...o, ...k].map((i) => P[i]),
     noms = [...new Set(tous.map((p) => p.qui))];
@@ -651,16 +671,23 @@ function montrer(n: number) {
   document.body.classList.toggle("garde", n === 1);
   document.body.classList.toggle("jeu", n === 2);
   scrollTo(0, 0);
-  if (n === 1) deux();
+  if (n === 1) {
+    $("go").textContent = ordre.length + couts.length ? "Continuer" : "Commencer";
+    deux();
+  }
   if (n === 2) {
     liste();
     ici = new Map<string, Point>();
     t0 = 0;
-    peindre();
     dire();
+    peindre();
   }
   if (n === 3) apres();
 }
+$("accueil").onclick = () => {
+  choisi = null;
+  montrer(1);
+};
 $("go").onclick = () => montrer(2);
 $("fin").onclick = () => {
   choisi = null;

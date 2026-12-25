@@ -141,6 +141,16 @@ button {
   margin-bottom: 6px;
   min-height: 20px;
 }
+#totaux {
+  margin-bottom: 6px;
+}
+#totaux b {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+#totaux .dp {
+  margin-left: 12px;
+}
 #boite {
   touch-action: none;
   cursor: grab;
@@ -277,10 +287,18 @@ button {
   border-top: 1px solid var(--trait);
   z-index: 3;
 }
+#bas {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
 #bas button {
-  display: block;
   max-width: 448px;
-  margin: 0 auto;
+  margin: 0;
+}
+#bas #accueil {
+  width: auto;
+  padding: 0 18px;
 }
 #bas button:disabled {
   opacity: 0.35;
@@ -352,16 +370,27 @@ button {
   }
 
   body.jeu {
-    max-width: 1040px;
+    max-width: 1400px;
   }
   body.jeu #vue2 {
     display: grid;
-    grid-template-columns: 480px 1fr;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: 40px;
     align-items: start;
   }
   #haut {
     border: 0;
+  }
+  .score b,
+  #vue1 .verdict {
+    font-size: clamp(30px, 3vw, 44px);
+    line-height: 1.15;
+  }
+  #totaux b {
+    font-size: 26px;
+  }
+  #totaux .dp {
+    margin-left: 20px;
   }
 }
 .note {

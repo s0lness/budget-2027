@@ -15,6 +15,8 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - Neutre : décrire, jamais conseiller. Un montant donné par ceux qui proposent la mesure est signalé sur la carte.
 - Textes courts, mots simples, pas de jargon.
 - Page de garde et bilan : ronds pour les recettes, carrés pour les dépenses, sans compter sur la couleur (Sylve, 25/12/2026).
+- Ce qui entre porte un +, ce qui sort un −, et le déficit est écrit en gros. Sur ordinateur, la boîte remplit la colonne de gauche :
+  `cadrer` choisit le nombre de rangs selon la fenêtre (Sylve, 25/12/2026).
 - 1 carré = 1 milliard. Une pièce pleine réduit le déficit, une pièce en pointillés le creuse.
 - `de` : qui propose la mesure, jamais qui la chiffre seulement. Les partis sont regroupés par famille. « Tout poser » saute une mesure
   déjà comprise dans une plus grosse de la même origine (demande de Sylve, 25/12/2026).
