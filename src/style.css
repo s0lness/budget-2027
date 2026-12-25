@@ -545,12 +545,43 @@ dialog {
 dialog::backdrop {
   background: rgba(0, 0, 0, 0.5);
 }
-#dfermer {
+#garde {
+  overflow-anchor: none;
+}
+#detail {
+  position: absolute;
+  padding-bottom: 20px;
+  text-align: left;
+}
+#detail h2 {
   position: sticky;
-  bottom: 0;
-  background: var(--carte);
-  box-shadow: 0 0 0 28px var(--carte);
-  clip-path: inset(-4px -20px -28px);
+  top: 0;
+  margin: 0;
+  background: var(--fond);
+}
+#dfermer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+}
+#dfermer svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
 }
 #dsource {
   color: inherit;
@@ -564,11 +595,6 @@ dialog::backdrop {
   padding-top: 4px;
   font-size: 13px;
   color: var(--doux);
-}
-#detail h2 {
-  outline: none;
-  margin: 16px 0 4px;
-  font-size: 20px;
 }
 #dparts h3 {
   margin: 16px 0 4px;

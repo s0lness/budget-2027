@@ -21,7 +21,18 @@
           <div><span class="doux">Ce qui entre</span><b class="rp">+1 562</b></div>
           <div><span class="doux">Ce qui sort</span><b class="dp">−1 714</b></div>
         </div>
-        <div id="pile"><canvas id="manque"></canvas><canvas id="deux"></canvas></div>
+        <div id="pile">
+          <canvas id="manque"></canvas><canvas id="deux"></canvas>
+          <div id="detail" hidden>
+            <h2>
+              <button id="dfermer" aria-expanded="true">
+                <span id="dnom"></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1l-8 8" /></svg>
+              </button>
+            </h2>
+            <div id="dparts"></div>
+            <p class="doux"><span id="dnote"></span> <a id="dsource" target="_blank" rel="noopener">Insee, comptes de 2025</a></p>
+          </div>
+        </div>
         <div id="noms"></div>
       </div>
       <button class="grand" id="go">Commencer</button>
@@ -100,12 +111,6 @@
       </p>
       <button class="grand" id="reprendre">Changer des pièces</button><button class="grand sec" id="zero">Recommencer</button>
     </section>
-    <dialog id="detail">
-      <h2 id="dnom" tabindex="-1" autofocus></h2>
-      <div id="dparts"></div>
-      <p class="doux"><span id="dnote"></span> <a id="dsource" target="_blank" rel="noopener">Insee, comptes de 2025</a></p>
-      <button class="grand sec" id="dfermer">Fermer</button>
-    </dialog>
     <dialog id="filtres" aria-labelledby="ftitre">
       <h2 id="ftitre" tabindex="-1" autofocus>Mesures proposées par</h2>
       <div id="choix"></div>
