@@ -316,8 +316,10 @@ button {
   body:not(.jeu) {
     padding-bottom: 24px;
   }
+  body.garde {
+    max-width: 1500px;
+  }
   #vue1 {
-    margin: 0 -240px;
     text-align: center;
   }
   #go {
@@ -345,7 +347,7 @@ button {
     text-align: left;
   }
   #garde .cols b {
-    font-size: 32px;
+    font-size: 36px;
     line-height: 1.2;
   }
 

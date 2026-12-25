@@ -535,11 +535,21 @@ function jeton(x: CanvasRenderingContext2D, X: number, Y: number, c: number, col
   }
 }
 const bureau = matchMedia("(min-width:960px)");
+function grille(): [number, number] {
+  if (!bureau.matches) return [24, Math.floor(((W() - 12) / 2 / 24) * 10) / 10];
+  const large = (Math.min(1500, largeur()) - 332) / 2,
+    haut = innerHeight - 200;
+  let mieux: [number, number] = [24, 6];
+  for (let n = 24; n <= 80; n++) {
+    const c = Math.floor(Math.min(large / n, haut / Math.ceil(DEPENSES / n)) * 10) / 10;
+    if (c > mieux[1]) mieux = [n, c];
+  }
+  return mieux;
+}
 function deux() {
-  const n = 24,
+  const [n, c] = grille(),
     rangs = Math.ceil(DEPENSES / n),
-    ideal = bureau.matches ? Math.min(13, Math.max(6, (innerHeight - 200) / rangs)) : (W() - 12) / 2 / n,
-    c = Math.floor(ideal * 10) / 10,
+    corps = Math.min(16, Math.max(11, Math.floor(((43 / n) * c) / 1.3))),
     w = bureau.matches ? 2 * n * c + 24 : W(),
     h = rangs * c,
     vide = toile($<HTMLCanvasElement>("manque"), w, h),
@@ -552,13 +562,13 @@ function deux() {
     const [X, Y] = coin(i);
     jeton(vide, X, Y, c, orange, true, 1.5);
   }
-  x.font = "600 11px system-ui";
+  x.font = `600 ${corps}px system-ui`;
   x.textBaseline = "middle";
   const mot = (t: string, X: number, i: number) => {
     const y = h - (i / n) * c;
     x.fillStyle = "rgba(20,19,17,.78)";
     x.beginPath();
-    x.roundRect(X, y - 7, x.measureText(t).width + 8, 14, 4);
+    x.roundRect(X, y - corps / 2 - 1.5, x.measureText(t).width + 8, corps + 3, 4);
     x.fill();
     x.fillStyle = "#fff";
     x.fillText(t, X + 4, y + 0.5);
@@ -638,6 +648,7 @@ function apres() {
 }
 function montrer(n: number) {
   for (const i of [1, 2, 3]) $("vue" + i).hidden = i !== n;
+  document.body.classList.toggle("garde", n === 1);
   document.body.classList.toggle("jeu", n === 2);
   scrollTo(0, 0);
   if (n === 1) deux();
