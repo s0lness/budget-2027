@@ -769,28 +769,25 @@ function ouvrir(z: Zone) {
   $<HTMLAnchorElement>("dsource").href = src?.[1] || "https://www.insee.fr/fr/statistiques/" + (z.rond ? "8988845" : "8988847");
   d.showModal();
   const large = $("dparts").clientWidth,
-    c = 9,
-    n = Math.floor(large / c);
-  const bloc = (nom: string, v: number, sous: [string, number][] = [], trait = 0) => {
+    c = 9;
+  const bloc = (nom: string, v: number, sous: [string, number][] = [], trait = 0, retrait = 0) => {
     const b = document.createElement("div"),
       tete = document.createElement("div"),
       titre = document.createElement("span"),
       montant = document.createElement("b"),
       dessin = document.createElement("canvas"),
       k = Math.max(1, Math.round(v)),
-      x = toile(dessin, large, Math.ceil(k / n) * c);
-    for (let i = 0; i < k; i++) jeton(x, (i % n) * c, Math.floor(i / n) * c, c, z.col, z.rond, trait);
+      m = Math.floor((large - retrait) / c),
+      x = toile(dessin, large - retrait, Math.ceil(k / m) * c);
+    for (let i = 0; i < k; i++) jeton(x, (i % m) * c, Math.floor(i / m) * c, c, z.col, z.rond, trait);
     titre.textContent = nom;
     montant.textContent = f(v);
     tete.append(titre, montant);
     b.append(tete, dessin);
     for (const [nom, v] of sous) {
-      const l = document.createElement("div"),
-        s = document.createElement("span");
-      l.className = "sous";
-      s.textContent = nom;
-      l.append(s, f(v));
-      b.append(l);
+      const s = bloc("Dont " + nom, v, [], 1.5, 16);
+      s.className = "sous";
+      b.append(s);
     }
     return b;
   };

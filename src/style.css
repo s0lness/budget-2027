@@ -573,16 +573,16 @@ dialog::backdrop {
 #dparts > div {
   padding: 10px 0;
 }
-#dparts > div > div {
+#dparts > div > div:first-child,
+.sous > div {
   display: flex;
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 6px;
 }
-#dparts .sous {
-  margin: 6px 0 0 16px;
+.sous {
+  margin: 10px 0 0 16px;
   font-size: 14px;
-  color: var(--doux);
 }
 #dparts b {
   font-variant-numeric: tabular-nums;
