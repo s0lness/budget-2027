@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme:light)" />
+    <meta name="theme-color" content="#171614" media="(prefers-color-scheme:dark)" />
+    <title>Construire le budget 2027</title>
+    <link rel="icon" href="icone.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <section id="vue1">
+      <h1>Construire le budget 2027</h1>
+      <p class="doux">On part des comptes de 2025. 1 carré = 1 milliard d’euros</p>
+      <div class="cols">
+        <div><span class="doux">Ce qui entre</span><b>1 562</b></div>
+        <div><span class="doux">Ce qui sort</span><b>1 714</b></div>
+      </div>
+      <canvas id="deux"></canvas>
+      <p id="detail" class="doux">Touchez une dépense</p>
+      <button class="grand" id="go">Commencer</button>
+    </section>
+    <section id="vue2" hidden>
+      <div id="haut">
+        <div class="score"><b id="deficit"></b><span id="pib" class="doux"></span></div>
+        <p id="etat" class="doux"></p>
+        <canvas id="boite"></canvas>
+        <div id="nom"><span></span><button hidden>Retirer</button></div>
+      </div>
+      <div>
+        <div class="tri" id="tri">
+          <button data-t="rp">Augmenter les recettes</button><button data-t="dp">Augmenter les dépenses</button
+          ><button data-t="rm">Baisser les recettes</button><button data-t="dm">Baisser les dépenses</button>
+        </div>
+        <div id="liste"></div>
+      </div>
+      <div id="bas"><button class="grand" id="fin">Voir mon budget</button></div>
+    </section>
+    <section id="vue3" hidden>
+      <h1>Votre budget</h1>
+      <p class="verdict" id="vdeficit"></p>
+      <p id="vtexte"></p>
+      <div class="cols">
+        <div><span class="doux">Ce qui entre</span><b id="ventre"></b></div>
+        <div><span class="doux">Ce qui sort</span><b id="vsort"></b></div>
+      </div>
+      <canvas id="apres"></canvas>
+      <h2>Qui est touché</h2>
+      <div id="qui"></div>
+      <h2>Vos mesures</h2>
+      <div id="mesures"></div>
+      <p class="doux note">
+        Sans compter les effets sur l’économie : les gens et les entreprises réagissent, les vrais montants seront différents.
+      </p>
+      <button class="grand" id="reprendre">Changer des pièces</button><button class="grand sec" id="zero">Recommencer</button>
+    </section>
+    <canvas id="main" hidden></canvas>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

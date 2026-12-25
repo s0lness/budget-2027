@@ -1,0 +1,635 @@
+import { blocs, DEPENSES, P, PIB, pieces, RECETTES, TROU, type Groupe, type Piece } from "./donnees";
+
+type Point = [number, number];
+type Case = { id: string; cle: string };
+type Geste = {
+  id: string;
+  deBoite: boolean;
+  x: number;
+  y: number;
+  doigt: boolean;
+  n: number;
+  w: number;
+  h: number;
+  X: number;
+  Y: number;
+  vu: boolean;
+};
+
+const creuse = (p: Piece) => p.g === "dp" || p.g === "rm",
+  monte = (p: Piece) => p.g === "dp" || p.g === "rp",
+  nature = (p: Piece) => (p.g[0] === "d" ? "Dépenses" : "Recettes"),
+  coul = (p: Piece) => css(p.g[0] === "d" ? "--dep" : "--rec"),
+  signe = (p: Piece) => (monte(p) ? "+" : "−") + f(p.v);
+const $ = <E extends HTMLElement = HTMLElement>(i: string) => document.getElementById(i) as E,
+  css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const f = (m: number) =>
+  ((n) => n.toLocaleString("fr-FR", { maximumFractionDigits: 1, minimumFractionDigits: n % 1 && Math.abs(n) < 1000 ? 1 : 0 }))(
+    Math.round(m * 10) / 10,
+  );
+const calme = matchMedia("(prefers-reduced-motion:reduce)").matches;
+let LARGE = 23;
+const H = 8,
+  TETE = 18,
+  BASE = Math.round(TROU),
+  BOUT = Math.ceil(BASE / H);
+const teintes: Record<Groupe, string[]> = { rm: [], dp: [], dm: ["#1f6f8b", "#3c8ba6", "#155468"], rp: ["#d9822b", "#e89a4c", "#b9671a"] };
+let remplace: { id: string; texte: string } | null = null,
+  ordre: string[] = [],
+  couts: string[] = [],
+  choisi: string | null = null,
+  tri: Groupe = "rp",
+  tenu: string | null = null,
+  survol: number | null = null,
+  ici = new Map<string, Point>(),
+  depart: Map<string, Point> | null = null,
+  t0 = 0,
+  boucle = 0;
+const toile = (c: HTMLCanvasElement, w: number, h: number) => {
+  const d = devicePixelRatio || 1;
+  c.width = Math.round(w * d);
+  c.height = Math.round(h * d);
+  c.style.width = w + "px";
+  c.style.height = h + "px";
+  const x = c.getContext("2d")!;
+  x.scale(d, d);
+  return x;
+};
+const W = () => Math.min(480, document.documentElement.clientWidth) - 32,
+  taille = () => W() / LARGE;
+const place = (i: number): Point => {
+  const a = i < BASE ? i : i - BASE,
+    col = Math.floor(a / H),
+    k = a % H;
+  return [i < BASE ? col : BOUT + 0.6 + col, col % 2 ? H - 1 - k : k];
+};
+const xy = (i: number): Point => {
+  const c = taille(),
+    [a, b] = place(i);
+  return [a * c, TETE + (H - 1 - b) * c];
+};
+const vus = (): [string[], string[]] => {
+  let o = ordre.filter((id) => id !== tenu),
+    k = couts.filter((id) => id !== tenu);
+  if (tenu && survol !== null) {
+    const c = P[tenu].contre || [];
+    o = o.filter((id) => !c.includes(id));
+    k = k.filter((id) => !c.includes(id));
+    creuse(P[tenu]) ? k.push(tenu) : o.splice(Math.min(survol, o.length), 0, tenu);
+  }
+  return [o, k];
+};
+const somme = (l: string[]) => l.reduce((a, id) => a + P[id].v, 0);
+const chiffres = (o: string[], k: string[]) => {
+  const de = (l: string[], t: (id: string) => boolean) => somme(l.filter(t)),
+    reste = TROU + somme(k) - somme(o);
+  return {
+    reste,
+    entre: RECETTES + de(o, (i) => P[i].g === "rp") - de(k, (i) => P[i].g === "rm"),
+    sort: DEPENSES - de(o, (i) => P[i].g === "dm") + de(k, (i) => P[i].g === "dp"),
+  };
+};
+function plan() {
+  const [o, k] = vus(),
+    cases = new Map<number, Case>(),
+    couvre = new Map<number, string>();
+  let s = BASE;
+  for (const id of k) {
+    const a = Math.round(s);
+    s += P[id].v;
+    for (let i = a; i < Math.round(s); i++) couvre.set(i, id);
+  }
+  s = 0;
+  for (const id of o) {
+    const a = Math.round(s);
+    s += P[id].v;
+    for (let i = a, n = 0; i < Math.round(s); i++, n++) cases.set(i, { id, cle: id + n });
+  }
+  return { o, k, cases, couvre, fin: Math.round(TROU + somme(k)), total: TROU + somme(k) };
+}
+function peindre() {
+  const { o, k, cases, couvre, fin, total } = plan(),
+    bout = Math.max(fin, ...[...cases.keys()].map((i) => i + 1)),
+    cols = Math.ceil(place(bout - 1)[0] + 1),
+    large = [23, 30, 38, 48, 64, 90].find((n) => n >= cols) || cols;
+  if (large !== LARGE) {
+    LARGE = large;
+    ici = new Map<string, Point>();
+    depart = null;
+  }
+  const c = taille(),
+    w = W(),
+    x = toile($<HTMLCanvasElement>("boite"), w, TETE + (H * W()) / 23 + 1),
+    fond = css("--fond"),
+    encre = css("--encre"),
+    q = calme ? 1 : Math.min(1, (performance.now() - t0) / 180),
+    e = 1 - (1 - q) ** 3;
+  const cle = (a: number, b: number) => a.toFixed(1) + "," + b,
+    grille = new Map<string, number>();
+  for (let i = 0; i < bout; i++) grille.set(cle(...place(i)), i);
+  const autour = (i: number) => {
+    const [a, b] = place(i);
+    return [
+      [1, 0],
+      [0, 1],
+      [-1, 0],
+      [0, -1],
+    ].map(([u, v]) => grille.get(cle(a + u, b + v)));
+  };
+  const bord = (X: number, Y: number, n: number, d = 0) => {
+    x.beginPath();
+    const L = [
+      [X + c - d, Y, X + c - d, Y + c],
+      [X, Y + d, X + c, Y + d],
+      [X + d, Y, X + d, Y + c],
+      [X, Y + c - d, X + c, Y + c - d],
+    ][n];
+    x.moveTo(L[0], L[1]);
+    x.lineTo(L[2], L[3]);
+    x.stroke();
+  };
+  x.fillStyle = css("--trou");
+  for (let i = 0; i < fin; i++) {
+    const [X, Y] = xy(i);
+    x.fillRect(X + 0.5, Y + 0.5, c - 1, c - 1);
+  }
+  x.lineWidth = 1.5;
+  x.setLineDash([3, 2]);
+  for (const [i, id] of couvre) {
+    x.strokeStyle = coul(P[id]);
+    const [X, Y] = xy(i);
+    autour(i).forEach((j, n) => {
+      if (j === undefined || couvre.get(j) !== id) bord(X, Y, n, 1);
+    });
+  }
+  x.setLineDash([]);
+  const pos = new Map<string, Point>();
+  for (const [i, z] of cases) {
+    const but = xy(i),
+      d = depart?.get(z.cle) || but;
+    pos.set(z.cle, [d[0] + (but[0] - d[0]) * e, d[1] + (but[1] - d[1]) * e]);
+  }
+  const ton = (id: string) => teintes[P[id].g][o.filter((j) => P[j].g === P[id].g).indexOf(id) % 3];
+  for (const z of cases.values()) {
+    const [X, Y] = pos.get(z.cle)!;
+    x.globalAlpha = z.id === tenu ? 0.55 : 1;
+    x.fillStyle = ton(z.id);
+    x.fillRect(X, Y, c + 0.3, c + 0.3);
+  }
+  x.globalAlpha = 1;
+  for (const [i, z] of cases) {
+    const [X, Y] = pos.get(z.cle)!;
+    autour(i).forEach((j, n) => {
+      const m = j !== undefined && cases.get(j)?.id === z.id;
+      x.strokeStyle = m ? "rgba(255,255,255,.25)" : fond;
+      x.lineWidth = m ? 1 : 2;
+      bord(X, Y, n);
+    });
+  }
+  if (choisi) {
+    x.strokeStyle = encre;
+    x.lineWidth = 2.5;
+    x.lineCap = "square";
+    const m = creuse(P[choisi]) ? couvre : new Map([...cases].map(([i, z]) => [i, z.id]));
+    for (const [i, id] of m)
+      if (id === choisi) {
+        const [X, Y] = m === couvre ? xy(i) : pos.get(cases.get(i)!.cle)!;
+        autour(i).forEach((j, n) => {
+          if (j === undefined || m.get(j) !== choisi) bord(X, Y, n, 1);
+        });
+      }
+    x.lineCap = "butt";
+  }
+  const s = Math.round(total - PIB * 0.03);
+  x.strokeStyle = encre;
+  x.lineWidth = 2;
+  x.setLineDash([5, 3]);
+  for (let i = 0; i < s; i++)
+    autour(i).forEach((j, n) => {
+      if (j !== undefined && j >= s) bord(...xy(i), n);
+    });
+  x.setLineDash([]);
+  x.font = "600 12px system-ui";
+  x.fillStyle = encre;
+  x.textAlign = "center";
+  const mot = (t: string, i: number) => x.fillText(t, Math.min(w - 30, Math.max(30, xy(i)[0] + c / 2)), TETE - 6);
+  mot("3 %", s);
+  mot("équilibre", fin - 1);
+  ici = pos;
+  if (q < 1) boucle = requestAnimationFrame(peindre);
+  else {
+    boucle = 0;
+    depart = null;
+  }
+}
+function bouger(de?: [string, Point][] | null) {
+  cancelAnimationFrame(boucle);
+  depart = new Map(ici);
+  if (de) for (const [a, b] of de) depart.set(a, b);
+  t0 = performance.now();
+  peindre();
+  dire();
+}
+const nomPose = $("nom").querySelector("span")!,
+  retirer = $("nom").querySelector("button")!;
+function dire() {
+  const [o, k] = vus(),
+    { reste } = chiffres(o, k),
+    seuil = PIB * 0.03;
+  $("deficit").textContent = (reste < 0 ? "Excédent : " : "Déficit : ") + f(Math.abs(reste)) + " milliards";
+  $("pib").textContent = f(Math.abs(Math.round((reste / PIB) * 1000) / 10)) + " % du PIB";
+  $("etat").textContent =
+    reste <= 0
+      ? "Les comptes sont équilibrés"
+      : reste <= seuil
+        ? `Sous les 3 %, à ${f(reste)} milliards de l’équilibre`
+        : `${f(reste - seuil)} milliards au-dessus des 3 %`;
+  const p = P[tenu || choisi || ""];
+  nomPose.textContent =
+    !tenu && choisi && remplace?.id === choisi
+      ? remplace.texte
+      : p
+        ? `${nature(p)} ${signe(p)} · ${p.nom}`
+        : o.length + k.length
+          ? "Touchez une pièce"
+          : "Glissez une pièce dans la boîte";
+  retirer.hidden = !choisi || !!tenu;
+  $<HTMLButtonElement>("fin").disabled = !(ordre.length + couts.length);
+}
+const forme = (v: number): Point[] => {
+  const n = Math.max(1, Math.round(v)),
+    h = n > 35 ? 8 : n > 20 ? 6 : n > 12 ? 5 : n > 9 ? 4 : n > 3 ? 3 : n > 1 ? 2 : 1;
+  return Array.from({ length: n }, (_, i) => [Math.floor(i / h), i % h]);
+};
+function dessine(x: CanvasRenderingContext2D, p: Piece, X: number, Y: number, c: number): Point[] {
+  const F = forme(p.v),
+    h = Math.max(...F.map((a) => a[1])),
+    pris = new Set(F.map(String)),
+    cout = creuse(p);
+  for (const [a, b] of F) {
+    const u = X + a * c,
+      v = Y + (h - b) * c;
+    x.fillStyle = cout ? css("--trou") : teintes[p.g][0];
+    x.fillRect(u, v, c + 0.3, c + 0.3);
+    x.strokeStyle = cout ? css("--fond") : "rgba(255,255,255,.25)";
+    x.lineWidth = 1;
+    x.strokeRect(u + 0.5, v + 0.5, c - 1, c - 1);
+    if (cout) {
+      x.strokeStyle = coul(p);
+      x.lineWidth = 1.5;
+      x.setLineDash([3, 2]);
+      x.beginPath();
+      if (!pris.has(String([a + 1, b]))) {
+        x.moveTo(u + c - 1, v);
+        x.lineTo(u + c - 1, v + c);
+      }
+      if (!pris.has(String([a - 1, b]))) {
+        x.moveTo(u + 1, v);
+        x.lineTo(u + 1, v + c);
+      }
+      if (!pris.has(String([a, b + 1]))) {
+        x.moveTo(u, v + 1);
+        x.lineTo(u + c, v + 1);
+      }
+      if (!pris.has(String([a, b - 1]))) {
+        x.moveTo(u, v + c - 1);
+        x.lineTo(u + c, v + c - 1);
+      }
+      x.stroke();
+      x.setLineDash([]);
+    }
+  }
+  return F.map(([a, b]) => [X + a * c, Y + (h - b) * c]);
+}
+const boiteDe = (p: Piece, c = taille()): Point => {
+  const F = forme(p.v);
+  return [(Math.max(...F.map((a) => a[0])) + 1) * c, (Math.max(...F.map((a) => a[1])) + 1) * c];
+};
+function liste() {
+  document.querySelectorAll<HTMLElement>("#tri button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === tri)));
+  $("liste").replaceChildren(
+    ...pieces
+      .filter((p) => p.g === tri)
+      .sort((a, b) => b.v - a.v)
+      .map((p) => {
+        const d = document.createElement("div");
+        d.className = "piece";
+        d.dataset.id = p.id;
+        d.innerHTML = `<button class="prise" aria-label="${p.nom}"><canvas></canvas></button><div><strong>${p.nom}</strong><a href="${p.src}" target="_blank" rel="noopener">${p.dit}</a></div><b class="${p.g}">${signe(p)}</b>`;
+        const c = W() / 23,
+          [w, h] = boiteDe(p, c);
+        dessine(toile(d.querySelector("canvas")!, w + 1, h + 1), p, 0, 0, c);
+        return d;
+      }),
+  );
+  posees();
+}
+const posee = (id: string) => ordre.includes(id) || couts.includes(id);
+function posees() {
+  for (const d of document.querySelectorAll<HTMLElement>("#liste .piece")) {
+    const o = posee(d.dataset.id!);
+    d.classList.toggle("posee", o);
+    d.querySelector("button")!.setAttribute("aria-pressed", String(o));
+  }
+}
+function oter(id: string) {
+  ordre = ordre.filter((i) => i !== id);
+  couts = couts.filter((i) => i !== id);
+}
+function poser(id: string, rang = ordre.length) {
+  oter(id);
+  const vires = (P[id].contre || []).filter(posee);
+  vires.forEach(oter);
+  remplace = vires.length ? { id, texte: "Remplace : " + vires.map((c) => P[c].nom).join(", ") } : null;
+  creuse(P[id]) ? couts.push(id) : ordre.splice(rang, 0, id);
+  choisi = id;
+}
+let geste: Geste | null = null;
+const main = $<HTMLCanvasElement>("main");
+function saisir(e: PointerEvent, id: string, deBoite: boolean) {
+  if (e.button) return;
+  geste = { id, deBoite, x: e.clientX, y: e.clientY, doigt: e.pointerType !== "mouse", n: e.pointerId, w: 0, h: 0, X: 0, Y: 0, vu: false };
+}
+function suivre(e: PointerEvent) {
+  if (!geste || e.pointerId !== geste.n) return;
+  if (!tenu) {
+    if (Math.hypot(e.clientX - geste.x, e.clientY - geste.y) < 6) return;
+    tenu = geste.id;
+    choisi = null;
+    const [w, h] = boiteDe(P[tenu]);
+    dessine(toile(main, w + 1, h + 1), P[tenu], 0, 0, taille());
+    geste.w = w;
+    geste.h = h;
+    main.hidden = false;
+    document.body.style.cursor = "grabbing";
+  }
+  const X = e.clientX - geste.w / 2,
+    Y = e.clientY - geste.h / 2 - (geste.doigt ? 46 : 0);
+  geste.X = X;
+  geste.Y = Y;
+  main.style.transform = `translate(${X}px,${Y}px)`;
+  const r = $("boite").getBoundingClientRect(),
+    cx = X + geste.w / 2 - r.left,
+    cy = Y + geste.h / 2 - r.top,
+    c = taille(),
+    avant = survol;
+  if (cx < -c || cx > r.width + c || cy < -c || cy > r.height + c) survol = null;
+  else {
+    const col = Math.max(0, Math.floor(cx / c)),
+      b = Math.max(0, Math.min(H - 1, H - 1 - Math.floor((cy - TETE) / c))),
+      i = col * H + (col % 2 ? H - 1 - b : b);
+    let s = 0,
+      r2 = 0;
+    for (const id of ordre) {
+      if (id === tenu || P[tenu].contre?.includes(id)) continue;
+      if (s + P[id].v / 2 > i) break;
+      s += P[id].v;
+      r2++;
+    }
+    survol = r2;
+  }
+  if (survol !== avant || !geste.vu) {
+    geste.vu = true;
+    bouger();
+  }
+}
+function lacher(e: PointerEvent) {
+  if (!geste || e.pointerId !== geste.n) return;
+  const g = geste;
+  geste = null;
+  if (!tenu) {
+    if (e.type === "pointerup" && g.deBoite) {
+      choisi = choisi === g.id ? null : g.id;
+      bouger();
+    }
+    return;
+  }
+  const id = tenu,
+    r = $("boite").getBoundingClientRect();
+  main.hidden = true;
+  document.body.style.cursor = "";
+  const annule = e.type === "pointercancel";
+  let de: [string, Point][] | null = null;
+  if (!annule) {
+    if (survol !== null) {
+      const rang = survol;
+      poser(id, rang);
+      de = dessine(document.createElement("canvas").getContext("2d")!, P[id], g.X - r.left, g.Y - r.top, taille()).map((p, n) => [
+        id + n,
+        p,
+      ]);
+    } else oter(id);
+  }
+  tenu = survol = null;
+  fini = performance.now();
+  bouger(de);
+  posees();
+}
+let fini = 0;
+$("liste").onpointerdown = (e) => {
+  const cible = e.target as Element,
+    d = cible.closest<HTMLElement>(".piece");
+  if (!d || cible.closest("a")) return;
+  if (e.pointerType !== "mouse" && !cible.closest(".prise")) return;
+  saisir(e, d.dataset.id!, false);
+};
+$("liste").onclick = (e) => {
+  const cible = e.target as Element,
+    d = cible.closest<HTMLElement>(".piece");
+  if (!d || cible.closest("a") || performance.now() - fini < 250) return;
+  const id = d.dataset.id!;
+  if (posee(id)) {
+    oter(id);
+    choisi = null;
+  } else poser(id);
+  bouger();
+  posees();
+};
+$("liste").ondragstart = (e) => e.preventDefault();
+$("boite").onpointerdown = (e) => {
+  const r = $("boite").getBoundingClientRect(),
+    X = e.clientX - r.left,
+    Y = e.clientY - r.top,
+    c = taille(),
+    { cases, couvre } = plan();
+  let d = 12,
+    id: string | null = null;
+  for (const [i, z] of [...cases].map(([i, z]): [number, string] => [i, z.id]).concat([...couvre].filter(([i]) => !cases.has(i)))) {
+    const [a, b] = xy(i),
+      l = Math.hypot(Math.max(a - X, 0, X - a - c), Math.max(b - Y, 0, Y - b - c));
+    if (l < d) {
+      d = l;
+      id = z;
+    }
+  }
+  if (id) saisir(e, id, true);
+  else if (choisi) {
+    choisi = null;
+    bouger();
+  }
+};
+addEventListener("pointermove", suivre);
+addEventListener("pointerup", lacher);
+addEventListener("pointercancel", lacher);
+retirer.onclick = () => {
+  if (!choisi) return;
+  oter(choisi);
+  choisi = null;
+  bouger();
+  posees();
+};
+$("tri").onclick = (e) => {
+  const t = (e.target as HTMLElement).dataset.t;
+  if (t) {
+    tri = t as Groupe;
+    liste();
+  }
+};
+let G = { n: 1, c: 1, h: 0, dx: 0, zones: [] as [number, number, string, number][] };
+function deux() {
+  const w = W(),
+    n = 24,
+    c = Math.floor(((w - 12) / 2 / n) * 10) / 10,
+    h = Math.ceil(DEPENSES / n) * c,
+    x = toile($<HTMLCanvasElement>("deux"), w, h),
+    dx = w - n * c,
+    e = Math.round(RECETTES);
+  G = { n, c, h, dx, zones: [] };
+  const pose = (ox: number, i: number, col: string) => {
+    x.fillStyle = col;
+    x.fillRect(ox + (i % n) * c, h - (Math.floor(i / n) + 1) * c, c - 1, c - 1);
+  };
+  x.strokeStyle = css("--rec");
+  for (let i = 0; i < 1714; i++)
+    if (i < e) pose(0, i, css("--gris"));
+    else x.strokeRect((i % n) * c + 0.5, h - (Math.floor(i / n) + 1) * c + 0.5, c - 2, c - 2);
+  let s = 0,
+    i = 0;
+  for (const [nom, v, col] of blocs) {
+    const a = i;
+    s += v;
+    for (; i < Math.min(1714, Math.round(s)); i++) pose(dx, i, col);
+    G.zones.push([a, i, nom, v]);
+  }
+  x.font = "600 12px system-ui";
+  x.textBaseline = "middle";
+  const mot = (t: string, ox: number, y: number) => {
+    const l = x.measureText(t).width;
+    x.fillStyle = "rgba(20,19,17,.82)";
+    x.beginPath();
+    x.roundRect(ox, y - 9, l + 10, 18, 5);
+    x.fill();
+    x.fillStyle = "#fff";
+    x.fillText(t, ox + 5, y + 0.5);
+  };
+  for (const [a, b, nom, v] of G.zones) if (v >= 140) mot(nom, dx + 5, h - ((a + b) / 2 / n) * c);
+  mot("Impôts, cotisations…", 5, h / 2);
+  mot("Il manque 152,5", 5, h - ((e + 76) / n) * c);
+}
+$("deux").onclick = (e) => {
+  const r = $("deux").getBoundingClientRect(),
+    X = e.clientX - r.left,
+    i = Math.floor((G.h - e.clientY + r.top) / G.c) * G.n + Math.floor((X - G.dx) / G.c),
+    z = G.zones.find((z) => i >= z[0] && i < z[1]);
+  if (X < G.n * G.c)
+    $("detail").textContent =
+      e.clientY - r.top < G.h - (RECETTES / G.n) * G.c ? "Le déficit : 152,5 milliards" : "Recettes : 1 562 milliards";
+  else if (z && X >= G.dx) $("detail").textContent = `${z[2]} : ${f(z[3])} milliards`;
+};
+function apres() {
+  const [o, k] = [ordre, couts],
+    { reste, entre, sort } = chiffres(o, k),
+    n = 24,
+    w = W(),
+    c = Math.floor(((w - 12) / 2 / n) * 10) / 10,
+    plus = somme(o.filter((i) => P[i].g === "rp")),
+    moins = somme(o.filter((i) => P[i].g === "dm")),
+    cs = somme(k.filter((i) => P[i].g === "dp")),
+    bas = Math.floor((Math.min(entre - plus, sort - cs) - 100) / n) * n,
+    haut = Math.ceil(Math.max(sort + moins, entre) / n + 1) * n,
+    h = ((haut - bas) / n) * c,
+    x = toile($<HTMLCanvasElement>("apres"), w, h),
+    dx = w - n * c;
+  const pose = (ox: number, i: number, col: string, vide = false) => {
+    const X = ox + (i % n) * c,
+      Y = h - (Math.floor((i - bas) / n) + 1) * c;
+    if (vide) {
+      x.strokeStyle = col;
+      x.lineWidth = 1;
+      x.strokeRect(X + 0.5, Y + 0.5, c - 2, c - 2);
+    } else {
+      x.fillStyle = col;
+      x.fillRect(X, Y, c - 1, c - 1);
+    }
+  };
+  const E = Math.round(entre),
+    S = Math.round(sort);
+  for (let i = bas; i < Math.max(E, S); i++)
+    i < E - Math.round(plus) ? pose(0, i, css("--gris")) : i < E ? pose(0, i, teintes.rp[0]) : pose(0, i, css("--doux"), true);
+  for (let i = bas; i < S + Math.round(moins); i++)
+    i < S - Math.round(cs) ? pose(dx, i, css("--gris")) : i < S ? pose(dx, i, teintes.dm[0]) : pose(dx, i, css("--dep"), true);
+  $("vdeficit").textContent = (reste < 0 ? "Excédent : " : "Déficit : ") + f(Math.abs(reste)) + " milliards";
+  $("vtexte").textContent = `${f(Math.abs(Math.round((reste / PIB) * 1000) / 10))} % du PIB, contre 5,1 % de déficit en 2025.`;
+  $("ventre").textContent = f(Math.round(entre));
+  $("vsort").textContent = f(Math.round(sort));
+  const ligne = (a: string, b: string, g: Groupe) => `<div class="ligne"><span>${a}</span><b class="${g}">${b}</b></div>`,
+    tous = [...o, ...k].map((i) => P[i]),
+    noms = [...new Set(tous.map((p) => p.qui))];
+  const mot = { rp: "de recettes", rm: "de recettes", dp: "de dépenses", dm: "de dépenses" };
+  $("qui").innerHTML = noms
+    .map((q): [string, [Groupe, number][]] => [
+      q,
+      (["rp", "rm", "dp", "dm"] as Groupe[])
+        .map((g): [Groupe, number] => [g, tous.filter((p) => p.qui === q && p.g === g).reduce((a, p) => a + p.v, 0)])
+        .filter((a) => a[1]),
+    ])
+    .sort((a, b) => b[1].reduce((s, z) => s + z[1], 0) - a[1].reduce((s, z) => s + z[1], 0))
+    .map(
+      ([q, l]) =>
+        `<div class="ligne"><span>${q}</span><span class="valeurs">${l.map(([g, v]) => `<b class="${g}">${g[1] === "p" ? "+" : "−"}${f(v)} ${mot[g]}</b>`).join("")}</span></div>`,
+    )
+    .join("");
+  $("mesures").innerHTML = tous
+    .sort((a, b) => b.v - a.v)
+    .map((p) => ligne(p.nom, signe(p), p.g))
+    .join("");
+}
+function montrer(n: number) {
+  for (const i of [1, 2, 3]) $("vue" + i).hidden = i !== n;
+  document.body.classList.toggle("jeu", n === 2);
+  scrollTo(0, 0);
+  if (n === 1) deux();
+  if (n === 2) {
+    liste();
+    ici = new Map<string, Point>();
+    t0 = 0;
+    peindre();
+    dire();
+  }
+  if (n === 3) apres();
+}
+$("go").onclick = () => montrer(2);
+$("fin").onclick = () => {
+  choisi = null;
+  montrer(3);
+};
+$("reprendre").onclick = () => montrer(2);
+$("zero").onclick = () => {
+  ordre = [];
+  couts = [];
+  choisi = null;
+  tri = "rp";
+  montrer(2);
+};
+const refaire = () => montrer([1, 2, 3].find((i) => !$("vue" + i).hidden)!);
+let lw = innerWidth;
+addEventListener("resize", () => {
+  if (innerWidth !== lw) {
+    lw = innerWidth;
+    const y = scrollY;
+    refaire();
+    scrollTo(0, y);
+  }
+});
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change", refaire);
+deux();

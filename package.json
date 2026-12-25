@@ -1,0 +1,14 @@
+{
+  "name": "budget-2027",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun run types && bun run build.ts",
+    "servir": "bun run build.ts --servir",
+    "types": "tsc"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.14",
+    "typescript": "5.9.3"
+  }
+}

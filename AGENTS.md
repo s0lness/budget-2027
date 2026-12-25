@@ -1,0 +1,28 @@
+# Construire le budget 2027
+
+Jeu : on glisse des mesures débattues dans une boîte et on voit le déficit bouger. En ligne sur https://budget-2027.sylve.org,
+public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budget-2027. Aucun lien avec 2027.sylve.org.
+
+- `src/donnees.ts` : comptes de 2025, dépenses par bloc, mesures (`v` en milliards par an, `src` = page où le montant est lu).
+- `src/app.ts` : la boîte, le glisser-déposer, le bilan. `build.ts` produit `dist/`.
+- Lancer : `bun install`, `bun run servir`, puis http://127.0.0.1:8429. Avant un push : `bun run build` (types compris).
+- Déployer : `git push` sur `main`, Cloudflare Pages construit (`bun install && bun run build`, sortie `dist`).
+
+## Règles
+
+- Uniquement des mesures débattues, avec un montant lu dans la source. Quatre groupes : `rp` et `rm` recettes en plus et en moins,
+  `dp` et `dm` dépenses en plus et en moins (Sylve, 25/12/2026).
+- Neutre : décrire, jamais conseiller. Un montant donné par ceux qui proposent la mesure est signalé sur la carte.
+- Textes courts, mots simples, pas de jargon.
+- 1 carré = 1 milliard. Une pièce pleine réduit le déficit, une pièce en pointillés le creuse.
+- `contre` : mesures incompatibles ou comptées deux fois. L'écrire d'un seul côté suffit, `donnees.ts` complète l'autre.
+
+## Pièges
+
+- La base est 2025, dernière année complète (Insee, mai 2026). Des mesures sont chiffrées pour une autre année : retraite à 65 ans
+  en 2035, grand âge en 2030, surtaxe des grandes entreprises en 2027.
+- Écartées faute de chiffre fiable : multinationales (26, LFI), rachats d'actions (8, RN), cotisations contre salaire net (40, Attal),
+  réformes du chômage (6,5, addition sans proposant). Sans montant trouvé : CSG à +1 point pour tous, taxe foncière, RSA, police.
+- `src/_headers` interdit tout script extérieur, toute connexion et tout attribut `style` dans le HTML : passer par une classe.
+  `no-transform` empêche Cloudflare d'insérer sa mesure d'audience.
+- La sonde flicker ne juge pas les canvas : regarder la boîte sur des captures.
