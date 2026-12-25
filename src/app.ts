@@ -55,7 +55,8 @@ const toile = (c: HTMLCanvasElement, w: number, h: number) => {
   x.scale(d, d);
   return x;
 };
-const W = () => Math.min(480, document.documentElement.clientWidth) - 32,
+const largeur = () => document.documentElement.clientWidth,
+  W = () => Math.min(480, Math.max(280, largeur())) - 32,
   taille = () => W() / LARGE;
 const place = (i: number): Point => {
   const a = i < BASE ? i : i - BASE,
@@ -627,10 +628,10 @@ $("zero").onclick = () => {
   montrer(2);
 };
 const refaire = () => montrer([1, 2, 3].find((i) => !$("vue" + i).hidden)!);
-let lw = innerWidth;
+let lw = largeur();
 addEventListener("resize", () => {
-  if (innerWidth !== lw) {
-    lw = innerWidth;
+  if (largeur() !== lw) {
+    lw = largeur();
     const y = scrollY;
     refaire();
     scrollTo(0, y);
