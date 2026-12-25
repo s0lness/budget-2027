@@ -48,7 +48,7 @@ const TETE = 18,
 let H = 8,
   BOUT = Math.ceil(BASE / H),
   cote = 0;
-const teintes: Record<Groupe, string[]> = { rm: [], dp: [], dm: ["#1f6f8b", "#3c8ba6", "#155468"], rp: ["#d9822b", "#e89a4c", "#b9671a"] };
+const teintes: Record<Groupe, string[]> = { rm: [], dp: [], dm: ["#c4493b", "#d76a5c", "#a3372b"], rp: ["#3a8f5f", "#57a878", "#2a734a"] };
 let remplace: { id: string; texte: string } | null = null,
   ordre: string[] = [],
   couts: string[] = [],
@@ -693,7 +693,7 @@ function deux() {
   maille = { n, c, h, w };
   zones = [];
   const coin = (i: number): Point => [(i % n) * c, h - (Math.floor(i / n) + 1) * c];
-  const orange = css("--rec");
+  const orange = css("--manque");
   for (let i = e; i < fin; i++) {
     const [X, Y] = coin(i);
     jeton(vide, X, Y, c, orange, true, 1.5);

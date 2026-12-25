@@ -4,8 +4,9 @@
   --encre: #1d1c1a;
   --doux: #6b6860;
   --trait: #e4e0d6;
-  --dep: #1f6f8b;
-  --rec: #c9711c;
+  --dep: #b93a2c;
+  --rec: #2b7a4b;
+  --manque: #c9711c;
   --trou: #e9e3d5;
   --gris: #8d8a80;
 }
@@ -16,8 +17,9 @@
     --encre: #f3f0e8;
     --doux: #a5a096;
     --trait: #38352f;
-    --dep: #4fa9c8;
-    --rec: #eb9a4a;
+    --dep: #f27a6c;
+    --rec: #5fc48a;
+    --manque: #eb9a4a;
     --trou: #38342d;
     --gris: #7f7c73;
   }
@@ -427,7 +429,7 @@ button {
   border-radius: 50%;
 }
 span.nom i {
-  border: 2px solid var(--rec);
+  border: 2px solid var(--manque);
 }
 .nom b {
   font-variant-numeric: tabular-nums;
