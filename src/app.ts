@@ -2,7 +2,6 @@ import {
   DEPENSES,
   details,
   entrees,
-  numeros,
   origines,
   P,
   PIB,
@@ -14,6 +13,7 @@ import {
   type Origine,
   type Piece,
 } from "./donnees";
+import { coder, creuse, decoder, nombre as f } from "./lien";
 
 type Point = [number, number];
 type Case = { id: string; cle: string };
@@ -31,17 +31,12 @@ type Geste = {
   vu: boolean;
 };
 
-const creuse = (p: Piece) => p.g === "dp" || p.g === "rm",
-  monte = (p: Piece) => p.g === "dp" || p.g === "rp",
+const monte = (p: Piece) => p.g === "dp" || p.g === "rp",
   nature = (p: Piece) => (p.g[0] === "d" ? "Dépenses" : "Recettes"),
   coul = (p: Piece) => css(p.g[0] === "d" ? "--dep" : "--rec"),
   signe = (p: Piece) => (monte(p) ? "+" : "−") + f(p.v);
 const $ = <E extends HTMLElement = HTMLElement>(i: string) => document.getElementById(i) as E,
   css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const f = (m: number) =>
-  ((n) => n.toLocaleString("fr-FR", { maximumFractionDigits: 1, minimumFractionDigits: n % 1 && Math.abs(n) < 1000 ? 1 : 0 }))(
-    Math.round(m * 10) / 10,
-  );
 const calme = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const TETE = 18,
   BASE = Math.round(TROU),
@@ -1171,37 +1166,14 @@ $("vue1").onclick = (e) => {
 addEventListener("keydown", (e: KeyboardEvent) => {
   if (e.key === "Escape" && ouvert) ouvrir("");
 });
-const LETTRES = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-const coder = () => {
-  let avant = -1;
-  return [...ordre, ...couts]
-    .map((id) => numeros.indexOf(id))
-    .sort((a, b) => a - b)
-    .map((n) => {
-      const saut = n - avant - 1;
-      avant = n;
-      return "-".repeat(Math.floor(saut / 62)) + LETTRES[saut % 62];
-    })
-    .join("");
-};
-function recevoir() {
-  const code = location.hash.slice(1);
-  if (!/^[\w-]+$/.test(code)) return false;
-  ordre = [];
-  couts = [];
-  let n = -1;
-  for (const l of code) {
-    if (l === "-") {
-      n += 62;
-      continue;
-    }
-    n += LETTRES.indexOf(l) + 1;
-    const p = P[numeros[n]!];
-    if (p && !(p.contre || []).some(posee)) (creuse(p) ? couts : ordre).push(p.id);
-  }
-  return (recu = ordre.length + couts.length > 0);
-}
 let recu = false;
+function recevoir() {
+  const pieces = decoder(location.pathname.match(/^\/b\/([^/]+)$/)?.[1] || location.hash.slice(1));
+  if (!pieces.length) return false;
+  ordre = pieces.filter((p) => !creuse(p)).map((p) => p.id);
+  couts = pieces.filter(creuse).map((p) => p.id);
+  return (recu = true);
+}
 function apres() {
   const [o, k] = [ordre, couts],
     { reste, entre, sort } = chiffres(o, k),
@@ -1259,7 +1231,7 @@ function montrer(n: number) {
   document.body.classList.toggle("garde", n === 1);
   document.body.classList.toggle("jeu", n === 2);
   scrollTo(0, 0);
-  history.replaceState(null, "", n === 3 ? "#" + coder() : location.pathname);
+  history.replaceState(null, "", n === 3 ? "/b/" + coder([...ordre, ...couts]) : "/");
   if (n === 2) recu = false;
   if (n === 1) {
     $("go").textContent = ordre.length + couts.length ? "Continuer" : "Commencer";
