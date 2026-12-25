@@ -102,5 +102,6 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
   dans Retraites) et une fois en recettes, sans effet sur le déficit (fiche méthodologique protection sociale, base 2020). Ne pas les
   soustraire de l'école sans changer les totaux.
 - La sonde flicker ne juge pas les canvas : regarder la boîte sur des captures.
-- Essais de la page de garde sur téléphone (25/12/2026) : `?essai=1` (une colonne à la fois) et `?essai=2` (petits postes regroupés). Sylve choisit ;
-  ensuite, la piste retenue devient la page normale sous 960 px, l'autre et le paramètre `essai` se suppriment.
+- Page de garde sous 960 px (choix de Sylve, 25/12/2026) : une colonne à la fois, noms à côté, l'autre en bande fine. Deux colonnes avec les noms posés
+  sur les carrés étaient illisibles sur téléphone.
+- Jeu sous 960 px : l'explication d'une pièce prend la place des deux lignes de chiffres, jamais par-dessus (Sylve : « c'est le bordel »).

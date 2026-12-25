@@ -193,6 +193,44 @@ button {
   display: block;
   font-variant-numeric: tabular-nums;
 }
+#bulle.fixe {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: none;
+  padding: 0 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: var(--fond);
+  box-shadow: none;
+  line-height: 1.25;
+  overflow: hidden;
+}
+#bulle.fixe div {
+  flex: 1;
+}
+#bulle.fixe span,
+#bulle.fixe small {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+#bulle.fixe small {
+  color: var(--manque);
+  font-size: 12px;
+}
+#bulle.fixe small:empty {
+  display: none;
+}
+#bulle.fixe span:has(+ small:not(:empty)) {
+  -webkit-line-clamp: 1;
+}
+#bulle.fixe b {
+  margin-right: 40px;
+  font-size: 18px;
+}
 #cadre {
   position: relative;
 }
@@ -258,6 +296,7 @@ button {
   background: var(--carte);
   font-size: 14px;
   text-align: left;
+  text-wrap: balance;
 }
 #filtrage svg,
 .tri svg {
@@ -437,6 +476,14 @@ button {
   font-weight: 700;
   margin: 4px 0 2px;
   font-variant-numeric: tabular-nums;
+}
+@media (max-width: 959px) {
+  .piece {
+    grid-template-columns: minmax(56px, auto) 1fr auto;
+  }
+  .prise {
+    min-height: 56px;
+  }
 }
 @media (min-width: 960px) {
   body:not(.jeu) {
@@ -647,29 +694,28 @@ dialog::backdrop {
     border-radius: 16px;
   }
 }
-[data-piste="1"] .cols {
-  gap: 8px;
-  margin: 12px 72px 12px 0;
-}
-[data-piste="1"] .cols > div {
-  padding: 5px 10px;
-  border: 1px solid var(--trait);
-  border-radius: 10px;
-  cursor: pointer;
-}
-[data-piste="1"] [data-actif="entre"] .cols > div:first-child,
-[data-piste="1"] [data-actif="sort"] .cols > div:last-child {
-  border-color: var(--encre);
-}
-[data-piste="1"] .nom {
-  height: 19px;
-  margin-top: 2.5px;
-  flex-direction: row-reverse;
-  justify-content: space-between;
-  font-size: 14px;
-  font-weight: 400;
-  white-space: nowrap;
-}
-[data-piste="1"] .nom i {
-  display: none;
+@media (max-width: 959px) {
+  #garde .cols {
+    gap: 8px;
+    margin: 12px 72px 12px 0;
+  }
+  #garde .cols > div {
+    padding: 5px 10px;
+    border: 1px solid var(--trait);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  #garde .cols > div[aria-pressed="true"] {
+    border-color: var(--encre);
+  }
+  .nom {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    height: 19px;
+    margin-top: 2.5px;
+    font-size: 14px;
+  }
+  .nom i {
+    display: none;
+  }
 }

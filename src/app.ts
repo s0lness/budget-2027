@@ -261,7 +261,7 @@ function peindre() {
   croix.hidden = !coin;
   if (vif && coin) {
     croix.setAttribute("aria-label", "Retirer : " + P[vif].nom);
-    if (!doigt) {
+    if (bureau.matches && !doigt) {
       croix.style.left = Math.min(w - 14, coin[0]) + "px";
       croix.style.top = coin[1] + "px";
     }
@@ -291,7 +291,7 @@ function dire() {
     reste <= 0
       ? "Les comptes sont équilibrés"
       : reste <= seuil
-        ? `Sous les 3 % du PIB, à ${f(reste)} milliards de l’équilibre`
+        ? `À ${f(reste)} milliards de l’équilibre`
         : `${f(reste - seuil)} milliards au-dessus de 3 % du PIB`;
   $("entre").textContent = "+" + f(Math.round(entre));
   $("sort").textContent = "−" + f(Math.round(sort));
@@ -307,11 +307,13 @@ function bulle() {
   b.hidden = !vide && (!places.length || (!!tenu && !alerte));
   b.classList.toggle("alerte", !!alerte);
   b.classList.toggle("doigt", doigt && !vide && !tenu);
+  b.classList.toggle("fixe", !bureau.matches && !vide);
   if (b.hidden) return;
   const [w, h] = espace(),
     c = taille();
   if (vide) {
     b.textContent = "Glissez une pièce dans la boîte";
+    b.style.height = "";
     b.style.left = (w - b.offsetWidth) / 2 + "px";
     b.style.top = TETE + (Math.min(h, H * c) - b.offsetHeight) / 2 + "px";
     return;
@@ -322,6 +324,25 @@ function bulle() {
   fort.className = p.g;
   alerte ? b.replaceChildren(alerte) : b.replaceChildren(p.nom, fort);
   if (!alerte && remplace?.id === id) b.append(remplace!.texte);
+  if (!bureau.matches) {
+    const place = $("cadre").offsetTop - $("etat").offsetTop;
+    if (!alerte) {
+      const texte = document.createElement("div"),
+        nom = document.createElement("span"),
+        suite = document.createElement("small");
+      nom.textContent = p.nom;
+      fort.textContent = signe(p);
+      suite.textContent = remplace?.id === id ? remplace!.texte : "";
+      texte.append(nom, suite);
+      b.replaceChildren(texte, fort);
+    }
+    b.style.left = "0";
+    b.style.top = -place + "px";
+    b.style.height = place + "px";
+    $("croix").style.left = w - 14 + "px";
+    $("croix").style.top = -place / 2 - 2 + "px";
+    return;
+  }
   const X = places.map((a) => a[0]),
     Y = places.map((a) => a[1]),
     haut = Math.min(...Y) - b.offsetHeight - (doigt ? 8 : 18),
@@ -389,7 +410,7 @@ function carte(p: Piece) {
   d.className = "piece";
   d.dataset.id = p.id;
   d.innerHTML = `<button class="prise" aria-label="${p.nom}"><canvas></canvas></button><div><strong>${p.nom}</strong><a href="${p.src}" target="_blank" rel="noopener">${p.dit}</a><span class="vire" hidden></span></div><b class="${p.g}">${signe(p)}</b>`;
-  const c = W() / 23,
+  const c = bureau.matches ? W() / 23 : 9,
     [w, h] = boiteDe(p, c);
   dessine(toile(d.querySelector("canvas")!, w + 1, h + 1), p, 0, 0, c);
   return d;
@@ -688,31 +709,9 @@ function jeton(x: CanvasRenderingContext2D, X: number, Y: number, c: number, col
     x.fill();
   }
 }
-type Bloc = [string, number, string];
 type Colonne = { n: number; c: number; X: number };
-const essai = Number(new URLSearchParams(location.search).get("essai")),
-  piste = () => (bureau.matches ? 0 : essai),
-  BANDE = 26,
-  PAR_BANDE = 10,
-  groupes: [string, string, string[]][] = [
-    ["Autres impôts, taxes", "#b48ae0", ["Autres impôts, taxes", "Taxes sur les salaires", "Taxe foncière", "Énergie, carburants"]],
-    ["Aides, chômage", "#8450a8", ["Arrêts maladie, handicap", "Famille", "RSA, aides au loyer", "Chômage"]],
-    ["École, recherche", "#2b5db3", ["École, université", "Recherche"]],
-    ["État, mairies", "#1f7a6d", ["Mairies, régions", "Services de l’État", "Europe, autres pays"]],
-    ["Cadre de vie", "#a5502c", ["Culture, sport, médias", "Construction, éclairage", "Environnement, déchets"]],
-    ["Police, défense", "#e8789f", ["Défense", "Police, justice, pompiers"]],
-  ],
-  membres = (nom: string) => groupes.find((g) => g[0] === nom)?.[2] ?? [],
-  regrouper = (blocs: Bloc[]) =>
-    blocs.flatMap((b): Bloc[] => {
-      const g = groupes.find((g) => g[2].includes(b[0]));
-      if (!g) return [b];
-      return g[2][0] === b[0] ? [[g[0], blocs.filter((x) => g[2].includes(x[0])).reduce((s, x) => s + x[1], 0), g[1]]] : [];
-    }),
-  contenu = (nom: string): (typeof details)[string] =>
-    piste() === 2 && membres(nom).length
-      ? { parts: [...entrees, ...sorties].filter((b) => membres(nom).includes(b[0])).map(([n, v]) => [n, v]), note: "" }
-      : details[nom];
+const BANDE = 26,
+  PAR_BANDE = 10;
 let entreVue = false,
   vu: [number, number] = [0, 0];
 function hautPile() {
@@ -720,13 +719,7 @@ function hautPile() {
   return Math.max(420, Math.min(640, vu[1] - $("pile").offsetTop - 90));
 }
 function grille(): [number, number] {
-  if (piste() === 1) return [16, Math.floor((hautPile() / Math.ceil(DEPENSES / 16)) * 10) / 10];
-  if (piste() === 2) {
-    const large = (W() - 12) / 2,
-      n = Math.round(Math.sqrt((DEPENSES * large) / hautPile()));
-    return [n, Math.floor((large / n) * 10) / 10];
-  }
-  if (!bureau.matches) return [24, Math.floor(((W() - 12) / 2 / 24) * 10) / 10];
+  if (!bureau.matches) return [16, Math.floor((hautPile() / Math.ceil(DEPENSES / 16)) * 10) / 10];
   const large = (Math.min(1500, largeur()) - 540) / 2,
     haut = innerHeight - 206;
   let mieux: [number, number] = [24, 5];
@@ -748,14 +741,14 @@ const part = (v: number, rond: boolean, precis = true) => {
   return p > 0 && p < 0.05 ? "< 0,1\u00a0%" : f(precis ? p : Math.round(p)) + "\u00a0%";
 };
 const etiquette = (nom: string, v: number, rond: boolean) =>
-  nom === MANQUE ? (pourcent ? part(v, false) + " des dépenses" : f(v)) : pourcent ? part(v, rond, bureau.matches) : f(Math.round(v));
+  nom === MANQUE ? (pourcent ? part(v, false) + " des dépenses" : f(v)) : pourcent ? part(v, rond) : f(Math.round(v));
 let zones: Zone[] = [],
   cales: Cale[] = [],
   vise = "",
   ouvert = "",
   vue: Scene | null = null,
   image = 0,
-  maille = { n: 1, c: 1, h: 0, w: 0, marge: 0, corps: 11, coupe: 0, place: 0, propre: 0, autre: 0 },
+  maille = { n: 1, c: 1, h: 0, w: 0, marge: 0, coupe: 0, place: 0, propre: 0, autre: 0 },
   colonnes: Colonne[] = [];
 const zoneOuverte = () => zones.find((z) => z.nom === ouvert),
   coupee = (rond: boolean) => {
@@ -799,13 +792,13 @@ function caler(y: number[], pas: number, h: number) {
   return y;
 }
 function etiquettes(rond: boolean) {
-  if (piste() === 1 && rond !== entreVue) return [];
-  const { h, corps, coupe, place } = maille,
+  if (!bureau.matches && rond !== entreVue) return [];
+  const { h, coupe, place } = maille,
     { n, c } = colonnes[+rond],
     milieu = (z: { a: number; b: number }) => h - ((z.a + z.b) / 2 / n) * c,
     l = zones.filter((z) => z.rond === rond && z.nom !== ouvert).reverse();
   if (rond) l.unshift({ nom: MANQUE, v: TROU, col: "", rond, a: Math.round(RECETTES), b: Math.round(DEPENSES) });
-  const pas = bureau.matches ? Math.min(24, h / (l.length + 1)) : piste() === 1 ? 19 : corps + 3.5,
+  const pas = bureau.matches ? Math.min(24, h / (l.length + 1)) : 19,
     ranger = (l: Zone[], de: number, a: number, plus: number) =>
       caler(
         l.map((z) => milieu(z) + plus - de),
@@ -819,7 +812,7 @@ function etiquettes(rond: boolean) {
   return [...ranger(l.slice(0, k), 0, coupe, 0), ...ranger(l.slice(k), coupe + place, h + plus, plus)];
 }
 function remplir(z: Zone, large: number, c: number) {
-  const { parts, note, src, retraites, autre } = contenu(z.nom);
+  const { parts, note, src, retraites, autre } = details[z.nom];
   $("dnom").textContent = `${z.nom} : ${pourcent ? `${part(z.v, z.rond)} des ${z.rond ? "recettes" : "dépenses"}` : f(z.v) + " milliards"}`;
   $("dnote").textContent = note;
   $("dnote").hidden = !note;
@@ -865,27 +858,29 @@ function remplir(z: Zone, large: number, c: number) {
   }
 }
 function composer(): Scene {
-  document.body.dataset.piste = String(piste());
   const [n, c] = grille(),
     w = bureau.matches ? 2 * n * c + 24 : W(),
     h = Math.ceil(DEPENSES / n) * c,
-    marge = bureau.matches ? Math.max(0, 380 - n * c) : 0,
-    corps = piste() ? 14 : Math.min(16, Math.max(11, Math.floor(((43 / n) * c) / 1.3)));
-  maille = { n, c, h, w, marge, corps, coupe: 0, place: 0, propre: 0, autre: 0 };
+    marge = bureau.matches ? Math.max(0, 380 - n * c) : 0;
+  maille = { n, c, h, w, marge, coupe: 0, place: 0, propre: 0, autre: 0 };
   colonnes = [
     { n, c, X: w - n * c },
     { n, c, X: 0 },
   ];
-  if (piste() === 1) {
+  if (!bureau.matches) {
     const fine = (c * PAR_BANDE) / n;
     colonnes[+entreVue] = { n, c, X: entreVue ? 0 : BANDE + 12 };
     colonnes[+!entreVue] = { n: PAR_BANDE, c: fine, X: entreVue ? w - fine * PAR_BANDE : 0 };
   }
-  $("garde").dataset.actif = entreVue ? "entre" : "sort";
+  document.querySelectorAll("#garde .cols > div").forEach((d, i) => {
+    d.setAttribute("role", bureau.matches ? "group" : "button");
+    if (bureau.matches) d.removeAttribute("aria-pressed");
+    else d.setAttribute("aria-pressed", String(!i === entreVue));
+  });
   zones = [];
   for (const [blocs, total, rond] of [
-    [piste() === 2 ? regrouper(entrees) : entrees, RECETTES, true],
-    [piste() === 2 ? regrouper(sorties) : sorties, DEPENSES, false],
+    [entrees, RECETTES, true],
+    [sorties, DEPENSES, false],
   ] as const) {
     let s = 0,
       a = 0;
@@ -952,8 +947,7 @@ function composer(): Scene {
   return { jetons, noms: new Map([...etiquettes(true), ...etiquettes(false)]), haut: h + Math.max(maille.propre, maille.autre) };
 }
 function tracer({ jetons, noms, haut }: Scene) {
-  const { n, c, w, marge, corps } = maille,
-    cote = piste() === 1,
+  const { n, c, w, marge } = maille,
     fond = $<HTMLCanvasElement>("manque"),
     devant = $<HTMLCanvasElement>("deux"),
     vide = toile(fond, w + 2 * marge, haut),
@@ -968,58 +962,34 @@ function tracer({ jetons, noms, haut }: Scene) {
     if (ou.globalAlpha > 0.01) jeton(ou, j.X, j.Y, j.c, j.col, j.rond, j.trait);
   }
   x.globalAlpha = 1;
-  if (bureau.matches || cote) {
-    if (!$("noms").childElementCount) nommer();
-    for (const b of $("noms").children as Iterable<HTMLElement> & HTMLCollection) {
-      const e = noms.get(b.dataset.nom!);
-      b.style.visibility = e ? "" : "hidden";
-      b.classList.toggle("pale", !!vise && b.dataset.nom !== vise);
-      if (!e) continue;
-      b.style.top = e.y - 12 + "px";
-      if (!cote) {
-        b.style[e.rond ? "right" : "left"] = w + 10 + "px";
-        continue;
-      }
-      const bord = colonnes[+entreVue].X + n * c,
-        z = zones.find((z) => z.nom === b.dataset.nom);
-      b.style.left = bord + 24 + "px";
-      b.style.width = (entreVue ? w - BANDE - 12 : w) - bord - 24 + "px";
-      x.strokeStyle = z?.col ?? css("--manque");
-      x.lineWidth = 1.5;
-      x.globalAlpha = Number($("noms").style.opacity || 1);
-      x.beginPath();
-      x.moveTo(bord + 2, e.m);
-      x.lineTo(bord + 20, e.y);
-      x.stroke();
+  if (!$("noms").childElementCount) nommer();
+  for (const b of $("noms").children as Iterable<HTMLElement> & HTMLCollection) {
+    const e = noms.get(b.dataset.nom!);
+    b.style.visibility = e ? "" : "hidden";
+    b.classList.toggle("pale", !!vise && b.dataset.nom !== vise);
+    if (!e) continue;
+    b.style.top = e.y - 12 + "px";
+    if (bureau.matches) {
+      b.style[e.rond ? "right" : "left"] = w + 10 + "px";
+      continue;
     }
-    return;
-  }
-  $("noms").replaceChildren();
-  x.font = `600 ${corps}px system-ui`;
-  x.textBaseline = "middle";
-  const mot = (t: string, X: number, y: number, max = 999) => {
-    const l = Math.min(max, x.measureText(t).width);
-    x.fillStyle = piste() ? "rgba(20,19,17,.94)" : "rgba(20,19,17,.78)";
+    const bord = colonnes[+entreVue].X + n * c,
+      z = zones.find((z) => z.nom === b.dataset.nom);
+    b.style.left = bord + 24 + "px";
+    b.style.width = (entreVue ? w - BANDE - 12 : w) - bord - 24 + "px";
+    x.strokeStyle = z?.col ?? css("--manque");
+    x.lineWidth = 1.5;
+    x.globalAlpha = Number($("noms").style.opacity || 1);
     x.beginPath();
-    x.roundRect(X, y - corps / 2 - 1.5, l + 8, corps + 3, 4);
-    x.fill();
-    x.fillStyle = "#fff";
-    x.fillText(t, X + 4, y + 0.5, l);
-  };
-  for (const [nom, { y, v, rond }] of noms) {
-    const gauche = colonnes[+rond].X,
-      montant = etiquette(nom, v, rond);
-    if (nom === MANQUE) mot(`${nom} ${montant}`, 3, y, n * c - 14);
-    else {
-      mot(nom, gauche + 3, y, n * c - x.measureText(montant).width - 25);
-      mot(montant, gauche + n * c - x.measureText(montant).width - 12, y);
-    }
+    x.moveTo(bord + 2, e.m);
+    x.lineTo(bord + 20, e.y);
+    x.stroke();
   }
 }
 function nommer() {
   $("noms").replaceChildren(
     ...[{ nom: MANQUE, v: TROU, col: "", rond: true }, ...zones.filter((z) => z.rond).reverse(), ...zones.filter((z) => !z.rond).reverse()]
-      .filter((z) => piste() !== 1 || z.rond === entreVue)
+      .filter((z) => bureau.matches || z.rond === entreVue)
       .map(({ nom, v, col, rond }) => {
         const b = document.createElement(col ? "button" : "span"),
           pion = document.createElement("i"),
@@ -1130,7 +1100,7 @@ $("noms").onpointerleave = () => viser("");
 $("vue1").onclick = (e) => {
   const cible = e.target as Element;
   if (cible.closest("#detail, #go, #unite")) return;
-  if (piste() === 1) {
+  if (!bureau.matches) {
     const tete = cible.closest(".cols > div"),
       X = e.clientX - $("deux").getBoundingClientRect().left,
       bande = colonnes[+!entreVue].X;
