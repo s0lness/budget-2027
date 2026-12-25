@@ -157,26 +157,27 @@ button {
   touch-action: none;
   cursor: grab;
 }
-#nom {
-  display: flex;
-  align-items: center;
-  height: 44px;
-  gap: 12px;
-  font-size: 15px;
-}
-#nom span {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-#nom button {
-  flex: none;
+#bulle {
+  position: absolute;
+  width: max-content;
+  max-width: min(280px, 100%);
+  padding: 7px 11px;
   border: 1px solid var(--trait);
-  border-radius: 9px;
-  background: none;
-  min-height: 36px;
-  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--carte);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
   font-size: 14px;
+  line-height: 1.3;
+  pointer-events: none;
+  z-index: 1;
+}
+#bulle.doigt {
+  padding-right: 24px;
+  pointer-events: auto;
+}
+#bulle b {
+  display: block;
+  font-variant-numeric: tabular-nums;
 }
 #cadre {
   position: relative;
@@ -188,16 +189,19 @@ button {
   width: 28px;
   height: 28px;
   margin: -14px 0 0 -14px;
+  z-index: 2;
   padding: 0;
   border: 2px solid var(--fond);
   border-radius: 50%;
   background: var(--encre);
   color: var(--fond);
 }
-#croix::before {
-  content: "";
-  position: absolute;
-  inset: -8px;
+@media (pointer: coarse) {
+  #croix::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
 }
 #croix svg {
   width: 10px;

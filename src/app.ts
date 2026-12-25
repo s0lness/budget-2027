@@ -54,6 +54,8 @@ let remplace: { id: string; texte: string } | null = null,
   couts: string[] = [],
   choisi: string | null = null,
   pointe: string | null = null,
+  muet: string | null = null,
+  doigt = false,
   tri: Groupe = "rp",
   origine: Origine | "" = "",
   tenu: string | null = null,
@@ -259,8 +261,10 @@ function peindre() {
   croix.hidden = !coin;
   if (vif && coin) {
     croix.setAttribute("aria-label", "Retirer : " + P[vif].nom);
-    croix.style.left = Math.min(w - 14, coin[0]) + "px";
-    croix.style.top = coin[1] + "px";
+    if (!doigt) {
+      croix.style.left = Math.min(w - 14, coin[0]) + "px";
+      croix.style.top = coin[1] + "px";
+    }
   }
   ici = pos;
   if (q < 1) boucle = requestAnimationFrame(peindre);
@@ -276,9 +280,8 @@ function bouger(de?: [string, Point][] | null) {
   t0 = performance.now();
   peindre();
   dire();
+  bulle();
 }
-const nomPose = $("nom").querySelector("span")!,
-  retirer = $("nom").querySelector("button")!;
 function dire() {
   const [o, k] = vus(),
     { reste, entre, sort } = chiffres(o, k),
@@ -292,20 +295,45 @@ function dire() {
         : `${f(reste - seuil)} milliards au-dessus de 3 % du PIB`;
   $("entre").textContent = "+" + f(Math.round(entre));
   $("sort").textContent = "−" + f(Math.round(sort));
-  const p = P[tenu || actif() || ""];
-  nomPose.textContent =
-    remplace && actif() === remplace.id
-      ? remplace.texte
-      : tenu && chasses(tenu).length
-        ? enleve(chasses(tenu))
-        : p
-          ? `${nature(p)} ${signe(p)} · ${p.nom}`
-          : o.length + k.length
-            ? "Touchez une pièce"
-            : "Glissez une pièce dans la boîte";
-  nomPose.classList.toggle("alerte", !!tenu && chasses(tenu).length > 0);
-  retirer.hidden = !choisi || actif() !== choisi;
   $<HTMLButtonElement>("fin").disabled = !(ordre.length + couts.length);
+}
+function bulle() {
+  const b = $("bulle"),
+    id = tenu || actif(),
+    alerte = tenu ? enleve(chasses(tenu)) : "",
+    { cases, couvre, o, k } = plan(),
+    places = [...couvre, ...[...cases].map(([i, z]): [number, string] => [i, z.id])].filter((a) => a[1] === id).map(([i]) => xy(i)),
+    vide = !tenu && !(o.length + k.length);
+  b.hidden = !vide && (!places.length || (!!tenu && !alerte));
+  b.classList.toggle("alerte", !!alerte);
+  b.classList.toggle("doigt", doigt && !vide && !tenu);
+  if (b.hidden) return;
+  const [w, h] = espace(),
+    c = taille();
+  if (vide) {
+    b.textContent = "Glissez une pièce dans la boîte";
+    b.style.left = (w - b.offsetWidth) / 2 + "px";
+    b.style.top = TETE + (Math.min(h, H * c) - b.offsetHeight) / 2 + "px";
+    return;
+  }
+  const p = P[id!],
+    fort = document.createElement("b");
+  fort.textContent = `${nature(p)} ${signe(p)} milliard${p.v < 2 ? "" : "s"}`;
+  fort.className = p.g;
+  alerte ? b.replaceChildren(alerte) : b.replaceChildren(p.nom, fort);
+  if (!alerte && remplace?.id === id) b.append(remplace!.texte);
+  const X = places.map((a) => a[0]),
+    Y = places.map((a) => a[1]),
+    haut = Math.min(...Y) - b.offsetHeight - (doigt ? 8 : 18),
+    dessus = haut + $("cadre").getBoundingClientRect().top >= 4;
+  const gauche = Math.max(0, Math.min(w - b.offsetWidth, (Math.min(...X) + Math.max(...X) + c - b.offsetWidth) / 2)),
+    sommet = dessus ? haut : Math.max(...Y) + c + 10;
+  b.style.left = gauche + "px";
+  b.style.top = sommet + "px";
+  if (doigt) {
+    $("croix").style.left = gauche + b.offsetWidth - 4 + "px";
+    $("croix").style.top = sommet + 4 + "px";
+  }
 }
 const forme = (v: number): Point[] => {
   const n = Math.max(1, Math.round(v)),
@@ -488,7 +516,9 @@ function lacher(e: PointerEvent) {
   geste = null;
   if (!tenu) {
     if (e.type === "pointerup" && g.deBoite) {
-      choisi = choisi === g.id ? null : g.id;
+      muet = choisi === g.id ? g.id : null;
+      choisi = muet ? null : g.id;
+      if (muet) pointe = null;
       bouger();
     }
     return;
@@ -570,13 +600,13 @@ $("liste").onclick = (e) => {
   posees();
 };
 $("liste").ondragstart = (e) => e.preventDefault();
-function trouver(e: PointerEvent) {
+function trouver(e: PointerEvent, marge = 12) {
   const r = $("boite").getBoundingClientRect(),
     X = e.clientX - r.left,
     Y = e.clientY - r.top,
     c = taille(),
     { cases, couvre } = plan();
-  let d = 12,
+  let d = marge,
     id: string | null = null;
   for (const [i, z] of [...cases].map(([i, z]): [number, string] => [i, z.id]).concat([...couvre].filter(([i]) => !cases.has(i)))) {
     const [a, b] = xy(i),
@@ -590,7 +620,7 @@ function trouver(e: PointerEvent) {
 }
 $("boite").onpointerdown = (e) => {
   armee = false;
-  const id = trouver(e);
+  const id = trouver(e, choisi ? 1 : 12);
   if (id) saisir(e, id, true);
   else if (choisi) {
     choisi = null;
@@ -601,15 +631,19 @@ function pointer(id: string | null) {
   if (id === pointe) return;
   pointe = id;
   if (!boucle) peindre();
-  dire();
+  bulle();
 }
 $("boite").onpointermove = (e) => {
   if (e.pointerType !== "mouse" || geste) return;
   const id = trouver(e);
   $("boite").style.cursor = id ? "grab" : "";
-  pointer(id);
+  if (id !== muet) muet = null;
+  pointer(muet ? null : id);
 };
-$("cadre").onpointerleave = () => pointer(null);
+$("cadre").onpointerleave = () => {
+  muet = null;
+  pointer(null);
+};
 $("croix").onpointerdown = () => {
   armee = true;
 };
@@ -626,13 +660,12 @@ $("croix").onclick = (e) => {
 addEventListener("pointermove", suivre);
 addEventListener("pointerup", lacher);
 addEventListener("pointercancel", lacher);
-retirer.onclick = () => {
-  if (!choisi) return;
-  oter(choisi);
+addEventListener("pointerdown", (e) => {
+  if (!choisi || (e.target as Element).closest("#boite, #croix")) return;
   choisi = null;
   bouger();
-  posees();
-};
+});
+addEventListener("pointerdown", (e: PointerEvent) => void (doigt = e.pointerType !== "mouse"), true);
 $("tri").onclick = (e) => {
   const t = (e.target as Element).closest("button")?.dataset.t;
   if (t) {
@@ -912,6 +945,7 @@ function montrer(n: number) {
     t0 = 0;
     dire();
     peindre();
+    bulle();
   }
   if (n === 3) apres();
 }
