@@ -38,41 +38,43 @@
         <div id="nom"><span></span><button hidden>Retirer</button></div>
       </div>
       <div>
-        <div id="filtrage">
-          <button id="filtre">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 4h14M4 8h8M6.5 12h3" /></svg><span>Filtrer</span>
-          </button>
-          <button id="sansfiltre" hidden>
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>Retirer le filtre
-          </button>
+        <div id="outils">
+          <div id="filtrage">
+            <button id="filtre">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 4h14M4 8h8M6.5 12h3" /></svg><span>Filtrer</span>
+            </button>
+            <button id="sansfiltre" hidden>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>Retirer le filtre
+            </button>
+          </div>
+          <div class="tri" id="tri">
+            <button data-t="rp">
+              <svg class="rp" viewBox="0 0 16 16" aria-hidden="true">
+                <circle cx="8" cy="8" r="7" />
+                <path d="M8 5v6M5 8h6" /></svg
+              >Augmenter les recettes</button
+            ><button data-t="dp">
+              <svg class="dp" viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="1" y="1" width="14" height="14" />
+                <path d="M8 5v6M5 8h6" /></svg
+              >Augmenter les dépenses</button
+            ><button data-t="rm">
+              <svg class="rp" viewBox="0 0 16 16" aria-hidden="true">
+                <circle cx="8" cy="8" r="7" />
+                <path d="M5 8h6" /></svg
+              >Baisser les recettes</button
+            ><button data-t="dm">
+              <svg class="dp" viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="1" y="1" width="14" height="14" />
+                <path d="M5 8h6" /></svg
+              >Baisser les dépenses
+            </button>
+          </div>
         </div>
         <div id="lot" hidden>
           <button class="grand sec" id="tout"></button>
           <p class="vire" id="lotvire" hidden></p>
           <p class="doux" id="lotnote"></p>
-        </div>
-        <div class="tri" id="tri">
-          <button data-t="rp">
-            <svg class="rp" viewBox="0 0 16 16" aria-hidden="true">
-              <circle cx="8" cy="8" r="7" />
-              <path d="M8 5v6M5 8h6" /></svg
-            >Augmenter les recettes</button
-          ><button data-t="dp">
-            <svg class="dp" viewBox="0 0 16 16" aria-hidden="true">
-              <rect x="1" y="1" width="14" height="14" />
-              <path d="M8 5v6M5 8h6" /></svg
-            >Augmenter les dépenses</button
-          ><button data-t="rm">
-            <svg class="rp" viewBox="0 0 16 16" aria-hidden="true">
-              <circle cx="8" cy="8" r="7" />
-              <path d="M5 8h6" /></svg
-            >Baisser les recettes</button
-          ><button data-t="dm">
-            <svg class="dp" viewBox="0 0 16 16" aria-hidden="true">
-              <rect x="1" y="1" width="14" height="14" />
-              <path d="M5 8h6" /></svg
-            >Baisser les dépenses
-          </button>
         </div>
         <div id="liste"></div>
       </div>

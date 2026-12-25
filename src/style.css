@@ -212,15 +212,21 @@ button {
 #lot p {
   margin-top: 6px;
 }
+#outils {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  margin: 14px 0 8px;
+}
 #filtrage,
 .tri {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  margin: 8px 0;
 }
-#filtrage {
-  margin-top: 14px;
+#outils:has(#tri[hidden]),
+#filtrage:has(#sansfiltre[hidden]) {
+  grid-template-columns: 1fr;
 }
 #filtrage button,
 .tri button {
@@ -243,6 +249,27 @@ button {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
+}
+@media (max-width: 480px) {
+  #filtrage:has(#sansfiltre[hidden]) button {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+  }
+}
+@media (max-width: 359px) {
+  #outils,
+  #filtrage,
+  .tri {
+    gap: 6px;
+  }
+  #filtrage button,
+  .tri button {
+    gap: 6px;
+    padding: 0 7px;
+    font-size: 13px;
+  }
 }
 #choix button {
   display: flex;

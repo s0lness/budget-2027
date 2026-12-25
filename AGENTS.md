@@ -26,7 +26,7 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - Origine `adopte` : principales mesures du budget 2027 adopté le 18/12/2026 (ids en `27`, plus `def`), montants surtout du Haut Conseil des
   finances publiques. La poser entière ne donne pas les 158 milliards officiels : la base est 2025 et le reste des dépenses augmente.
 - Le filtre par origine est un bouton « Filtrer » qui ouvre un choix (Sylve, 25/12/2026). Jamais de « 3 % » seul : « 3 % du PIB ».
-- Boutons au-dessus des mesures : un seul style, icônes au trait alignées à gauche, couleur gardée quand un bouton est choisi (Sylve, 25/12/2026).
+- Boutons au-dessus des mesures : « Filtrer » à gauche des quatre, sur leurs deux lignes ; un seul style, icônes au trait alignées à gauche, couleur gardée quand un bouton est choisi (Sylve, 25/12/2026).
 - Dans la boîte : survoler une pièce la nomme, sa croix la retire sur place (Sylve, 25/12/2026).
 - Couleurs de la page de garde : deux blocs voisins doivent contraster nettement (Sylve, 25/12/2026).
 - Une mesure qui en chasserait une autre le dit avant d'être posée : sur sa carte, pendant le glisser, et sous « Tout poser » (Sylve, 25/12/2026).
