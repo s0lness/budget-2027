@@ -938,5 +938,9 @@ addEventListener("resize", () => {
   }
 });
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change", refaire);
-if (document.readyState === "complete") deux();
-else addEventListener("load", deux);
+const debut = () => {
+  deux();
+  for (const a of $("manque").getAnimations()) a.currentTime = Date.now() % 1600;
+};
+if (css("--manque")) debut();
+else addEventListener("load", debut);

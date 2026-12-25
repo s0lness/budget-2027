@@ -42,6 +42,7 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - Retraites par tranche : prestations en argent de l'Insee (D62 de vieillesse et survie, 415,9) réparties selon le tableau 5 de la Drees
   (EIR 2020, pension brute totale), montants multipliés par 1 752 / 1 532 (pension moyenne fin 2024 / fin 2020), 5 650 € de moyenne
   au-dessus de 4 500 €. Le reste (31,5) : maisons de retraite, aide, gestion.
+- Rechargement : `app.js` est dans le `head` avec `blocking="render"`, sinon la page s'affiche un instant sans les blocs. `app.js` et `style.css` sont gardés un an (leur adresse change à chaque version).
 - Au toucher, la croix apparaît sous le doigt et recevait le même toucher : elle n'agit que si l'appui a commencé sur elle.
 
 - La base est 2025, dernière année complète (Insee, mai 2026). Des mesures sont chiffrées pour une autre année : retraite à 65 ans
