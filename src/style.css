@@ -306,6 +306,18 @@ button {
   color: var(--doux);
   padding: 4px 0;
 }
+.alerte {
+  color: var(--manque);
+  font-weight: 600;
+}
+.vire {
+  display: block;
+  margin: 0;
+  padding: 4px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--manque);
+}
 .piece b {
   font-size: 18px;
   font-variant-numeric: tabular-nums;

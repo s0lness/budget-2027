@@ -296,11 +296,14 @@ function dire() {
   nomPose.textContent =
     remplace && actif() === remplace.id
       ? remplace.texte
-      : p
-        ? `${nature(p)} ${signe(p)} · ${p.nom}`
-        : o.length + k.length
-          ? "Touchez une pièce"
-          : "Glissez une pièce dans la boîte";
+      : tenu && chasses(tenu).length
+        ? enleve(chasses(tenu))
+        : p
+          ? `${nature(p)} ${signe(p)} · ${p.nom}`
+          : o.length + k.length
+            ? "Touchez une pièce"
+            : "Glissez une pièce dans la boîte";
+  nomPose.classList.toggle("alerte", !!tenu && chasses(tenu).length > 0);
   retirer.hidden = !choisi || actif() !== choisi;
   $<HTMLButtonElement>("fin").disabled = !(ordre.length + couts.length);
 }
@@ -357,7 +360,7 @@ function carte(p: Piece) {
   const d = document.createElement("div");
   d.className = "piece";
   d.dataset.id = p.id;
-  d.innerHTML = `<button class="prise" aria-label="${p.nom}"><canvas></canvas></button><div><strong>${p.nom}</strong><a href="${p.src}" target="_blank" rel="noopener">${p.dit}</a></div><b class="${p.g}">${signe(p)}</b>`;
+  d.innerHTML = `<button class="prise" aria-label="${p.nom}"><canvas></canvas></button><div><strong>${p.nom}</strong><a href="${p.src}" target="_blank" rel="noopener">${p.dit}</a><span class="vire" hidden></span></div><b class="${p.g}">${signe(p)}</b>`;
   const c = W() / 23,
     [w, h] = boiteDe(p, c);
   dessine(toile(d.querySelector("canvas")!, w + 1, h + 1), p, 0, 0, c);
@@ -396,12 +399,24 @@ function liste() {
   posees();
 }
 const posee = (id: string) => ordre.includes(id) || couts.includes(id);
+const chasses = (id: string) => (posee(id) ? [] : (P[id].contre || []).filter(posee));
+const enleve = (ids: string[]) => (ids.length ? "Enlèvera : " + ids.map((c) => P[c].nom).join(", ") : "");
 function posees() {
   for (const d of document.querySelectorAll<HTMLElement>("#liste .piece")) {
-    const o = posee(d.dataset.id!);
+    const id = d.dataset.id!,
+      o = posee(id),
+      alerte = enleve(chasses(id)),
+      vire = d.querySelector<HTMLElement>(".vire")!;
+    vire.textContent = alerte;
+    vire.hidden = !alerte;
+    d.querySelector("a")!.hidden = !!alerte;
+    d.querySelector("button")!.setAttribute("aria-label", P[id].nom + (alerte && ". " + alerte));
     d.classList.toggle("posee", o);
     d.querySelector("button")!.setAttribute("aria-pressed", String(o));
   }
+  const partants = enleve([...new Set(lot().flatMap(chasses))]);
+  $("lotvire").textContent = partants;
+  $("lotvire").hidden = !partants;
   $("tout").textContent = lot().every(posee) ? "Tout retirer" : "Tout poser";
 }
 function oter(id: string) {

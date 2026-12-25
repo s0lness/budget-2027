@@ -29,6 +29,7 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - Boutons au-dessus des mesures : un seul style, icônes au trait alignées à gauche, couleur gardée quand un bouton est choisi (Sylve, 25/12/2026).
 - Dans la boîte : survoler une pièce la nomme, sa croix la retire sur place (Sylve, 25/12/2026).
 - Couleurs de la page de garde : deux blocs voisins doivent contraster nettement (Sylve, 25/12/2026).
+- Une mesure qui en chasserait une autre le dit avant d'être posée : sur sa carte, pendant le glisser, et sous « Tout poser » (Sylve, 25/12/2026).
 - `contre` : mesures incompatibles ou comptées deux fois. L'écrire d'un seul côté suffit, `donnees.ts` complète l'autre.
 
 ## Pièges
