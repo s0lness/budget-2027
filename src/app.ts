@@ -485,7 +485,6 @@ $("tri").onclick = (e) => {
     liste();
   }
 };
-let G = { n: 1, c: 1, h: 0, dx: 0, zones: [] as [number, number, string, number][] };
 function deux() {
   const w = W(),
     n = 24,
@@ -494,7 +493,7 @@ function deux() {
     x = toile($<HTMLCanvasElement>("deux"), w, h),
     dx = w - n * c,
     e = Math.round(RECETTES);
-  G = { n, c, h, dx, zones: [] };
+  const zones: [number, number, string, number][] = [];
   const pose = (ox: number, i: number, col: string) => {
     x.fillStyle = col;
     x.fillRect(ox + (i % n) * c, h - (Math.floor(i / n) + 1) * c, c - 1, c - 1);
@@ -509,7 +508,7 @@ function deux() {
     const a = i;
     s += v;
     for (; i < Math.min(1714, Math.round(s)); i++) pose(dx, i, col);
-    G.zones.push([a, i, nom, v]);
+    zones.push([a, i, nom, v]);
   }
   x.font = "600 12px system-ui";
   x.textBaseline = "middle";
@@ -522,20 +521,10 @@ function deux() {
     x.fillStyle = "#fff";
     x.fillText(t, ox + 5, y + 0.5);
   };
-  for (const [a, b, nom, v] of G.zones) if (v >= 140) mot(nom, dx + 5, h - ((a + b) / 2 / n) * c);
+  for (const [a, b, nom, v] of zones) if (v >= 140) mot(nom, dx + 5, h - ((a + b) / 2 / n) * c);
   mot("Impôts, cotisations…", 5, h / 2);
   mot("Il manque 152,5", 5, h - ((e + 76) / n) * c);
 }
-$("deux").onclick = (e) => {
-  const r = $("deux").getBoundingClientRect(),
-    X = e.clientX - r.left,
-    i = Math.floor((G.h - e.clientY + r.top) / G.c) * G.n + Math.floor((X - G.dx) / G.c),
-    z = G.zones.find((z) => i >= z[0] && i < z[1]);
-  if (X < G.n * G.c)
-    $("detail").textContent =
-      e.clientY - r.top < G.h - (RECETTES / G.n) * G.c ? "Le déficit : 152,5 milliards" : "Recettes : 1 562 milliards";
-  else if (z && X >= G.dx) $("detail").textContent = `${z[2]} : ${f(z[3])} milliards`;
-};
 function apres() {
   const [o, k] = [ordre, couts],
     { reste, entre, sort } = chiffres(o, k),
