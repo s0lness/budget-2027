@@ -87,6 +87,9 @@ button {
   color: var(--encre);
   margin-top: 8px;
 }
+#partager {
+  margin-top: 14px;
+}
 .cols {
   display: flex;
   gap: 12px;

@@ -39,6 +39,9 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - Tri des montants, même règle pour tous les partis (Sylve, 25/12/2026) : une mesure reste si son montant vient d'un organisme qui ne la propose pas
   (Cour, Sénat, ministère, IPP, Institut Montaigne…), si une deuxième source le confirme, ou si un calcul simple le retrouve. Un total annoncé par
   son seul auteur sort. Une fourchette large est écrite sur la carte.
+- Budget partagé (Sylve, 25/12/2026) : l'adresse finit par `#` et une lettre par mesure (écart entre deux numéros, `-` vaut 62). Rien n'est enregistré.
+  `numeros` donne le numéro de chaque mesure : ajouter une mesure neuve à la fin, ne jamais retirer ni déplacer un id, même d'une mesure
+  sortie du jeu, sinon les liens déjà envoyés changent de sens. Le lien garde les mesures, pas les montants.
 - `contre` : mesures incompatibles ou comptées deux fois. L'écrire d'un seul côté suffit, `donnees.ts` complète l'autre.
 
 ## Pièges

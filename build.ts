@@ -1,8 +1,11 @@
 import { cp, mkdir, rm } from "node:fs/promises";
+import { numeros, pieces } from "./src/donnees";
 
 const src = `${import.meta.dir}/src`;
 const dist = `${import.meta.dir}/dist`;
 
+const sans = pieces.filter((p) => !numeros.includes(p.id)).map((p) => p.id);
+if (sans.length || new Set(numeros).size !== numeros.length) throw new Error("numeros, à compléter en fin de liste : " + sans.join(" "));
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist);
 const { success } = await Bun.build({ entrypoints: [`${src}/app.ts`], outdir: dist, minify: true });

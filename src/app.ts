@@ -2,6 +2,7 @@ import {
   DEPENSES,
   details,
   entrees,
+  numeros,
   origines,
   P,
   PIB,
@@ -1170,6 +1171,37 @@ $("vue1").onclick = (e) => {
 addEventListener("keydown", (e: KeyboardEvent) => {
   if (e.key === "Escape" && ouvert) ouvrir("");
 });
+const LETTRES = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+const coder = () => {
+  let avant = -1;
+  return [...ordre, ...couts]
+    .map((id) => numeros.indexOf(id))
+    .sort((a, b) => a - b)
+    .map((n) => {
+      const saut = n - avant - 1;
+      avant = n;
+      return "-".repeat(Math.floor(saut / 62)) + LETTRES[saut % 62];
+    })
+    .join("");
+};
+function recevoir() {
+  const code = location.hash.slice(1);
+  if (!/^[\w-]+$/.test(code)) return false;
+  ordre = [];
+  couts = [];
+  let n = -1;
+  for (const l of code) {
+    if (l === "-") {
+      n += 62;
+      continue;
+    }
+    n += LETTRES.indexOf(l) + 1;
+    const p = P[numeros[n]!];
+    if (p && !(p.contre || []).some(posee)) (creuse(p) ? couts : ordre).push(p.id);
+  }
+  return (recu = ordre.length + couts.length > 0);
+}
+let recu = false;
 function apres() {
   const [o, k] = [ordre, couts],
     { reste, entre, sort } = chiffres(o, k),
@@ -1227,6 +1259,8 @@ function montrer(n: number) {
   document.body.classList.toggle("garde", n === 1);
   document.body.classList.toggle("jeu", n === 2);
   scrollTo(0, 0);
+  history.replaceState(null, "", n === 3 ? "#" + coder() : location.pathname);
+  if (n === 2) recu = false;
   if (n === 1) {
     $("go").textContent = ordre.length + couts.length ? "Continuer" : "Commencer";
     deux();
@@ -1239,7 +1273,14 @@ function montrer(n: number) {
     peindre();
     bulle();
   }
-  if (n === 3) apres();
+  if (n === 3) {
+    $("vtitre").textContent = recu ? "Un budget partagé" : "Votre budget";
+    $("vliste").textContent = recu ? "Les mesures" : "Vos mesures";
+    $("reprendre").textContent = recu ? "Modifier ce budget" : "Changer des pièces";
+    $("zero").textContent = recu ? "Faire le mien" : "Recommencer";
+    $("partager").textContent = "Partager";
+    apres();
+  }
 }
 $("accueil").onclick = () => {
   choisi = null;
@@ -1251,13 +1292,30 @@ $("fin").onclick = () => {
   montrer(3);
 };
 $("reprendre").onclick = () => montrer(2);
+$("partager").onclick = async () => {
+  const url = location.href;
+  if (matchMedia("(pointer: coarse)").matches && navigator.share) {
+    await navigator.share({ title: document.title, url }).catch(() => {});
+    return;
+  }
+  $("partager").textContent = await navigator.clipboard.writeText(url).then(
+    () => "Lien copié",
+    () => "Copiez l’adresse de la page",
+  );
+  setTimeout(() => ($("partager").textContent = "Partager"), 2000);
+};
+addEventListener("hashchange", () => {
+  if (recevoir()) montrer(3);
+});
 $("zero").onclick = () => {
+  const vers = recu ? 1 : 2;
   ordre = [];
   couts = [];
   choisi = null;
   tri = "rp";
   origine = "";
-  montrer(2);
+  recu = false;
+  montrer(vers);
 };
 const refaire = () => montrer([1, 2, 3].find((i) => !$("vue" + i).hidden)!);
 const cadre = () => largeur() + (bureau.matches ? "x" + innerHeight : "");
@@ -1273,6 +1331,7 @@ addEventListener("resize", () => {
 });
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change", refaire);
 const debut = () => {
+  if (recevoir()) return montrer(3);
   deux();
   for (const a of $("manque").getAnimations()) a.currentTime = Date.now() % 1600;
 };

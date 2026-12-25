@@ -1339,6 +1339,10 @@ for (const p of pieces)
     const q = P[c]!;
     if (!q.contre?.includes(p.id)) q.contre = [...(q.contre || []), p.id];
   }
+export const numeros =
+  "age etat blanche sante colloc tele tva cot zuc csg fer pfu cir ener r23 isf hold dut gafam ttf tranches assvie conj dom hsup csgcap tvazero cvae surtaxe ifi veufs part don succ notaire prime hsimp def r60 point prof soin ecole creche apl jeunes pens hlm vieux train justice rech gel fonc agences arrets ald franch medic ame etrang appr renov dev tva13 resto20 logt titres avanc cures herit flat sous pointgel territ eleves min50 th th20 csg1 epsal gel4 dot etat30 climat aah ens contrats bio violences prisons surcot jeunes30 medret allocfr ars asile thermal retr27 prime27 smic27 oubli27 route27 ij27 mut27 rupt27 scol27 csg27 tele27 sucre27 loc27 medic27 fam27 form27 hop27 arr27 comp27 sol27 jeun27 pomp27 agri27".split(
+    " ",
+  );
 export const details: Record<
   string,
   {
