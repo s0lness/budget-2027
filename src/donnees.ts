@@ -1306,15 +1306,15 @@ export const details: Record<
   },
   "Impôt sur le revenu": {
     parts: [
-      ["Les 10 % les plus aisés : dès 35 900 €", 68],
-      ["Les 10 % suivants : dès 27 300 €", 14.4],
-      ["Les 10 % suivants : dès 22 800 €", 7.2],
-      ["Les 10 % suivants : dès 19 600 €", 3.7],
-      ["Les 10 % suivants : dès 16 900 €", 1.3],
-      ["Les 50 % restants : moins de 16 900 €", 0],
+      ["Les 10 % les plus aisés : dès 4 050 € brut", 68],
+      ["Les 10 % suivants : dès 3 100 € brut", 14.4],
+      ["Les 10 % suivants : dès 2 550 € brut", 7.2],
+      ["Les 10 % suivants : dès 2 200 € brut", 3.7],
+      ["Les 10 % suivants : dès 1 900 € brut", 1.3],
+      ["Les 50 % restants : moins de 1 900 €", 0],
       ["Crédits d’impôt et différences de comptage", 9],
     ],
-    note: "Revenu par an et par part (personne seule : 1 part, couple : 2), après l’abattement de 10 % sur les salaires. Seul, 35 900 € font environ 3 300 € nets imposables par mois. Seuils : impôts, revenus de 2024. La moitié la moins aisée reçoit même un peu plus de crédits d’impôt qu’elle ne paie.",
+    note: "Salaire brut par mois, pour une personne seule sans autre revenu. C’est un équivalent : le classement compte tous les revenus du foyer, retraites comprises. Seuils de 2024. La moitié la moins aisée reçoit un peu plus de crédits d’impôt qu’elle ne paie.",
     src: ["Impôts, revenus de 2025, cités par Economie Matin", "https://www.economiematin.fr/?p=241233"],
   },
   "Impôt sur les sociétés": {

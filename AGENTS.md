@@ -59,6 +59,8 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
   Les droits de douane versés à l'Europe (2,9) sont hors du total.
 - Ventes de services par vendeur : ligne P11 des tableaux 3.202 à 3.214 de l'Insee (2025).
 - Seuils des dixièmes (revenu fiscal de référence par part) : fichier DGFiP 2024, lu sur fgeerolf.com/data/desf/nid_25518_ir_deciles_rfr_par_part.html.
+  Affichés en brut mensuel (Sylve, 25/12/2026) : 35 900, 27 300, 22 800, 19 600, 16 900 € divisés par 0,9 (abattement) et 12, puis cotisations salariales
+  déductibles 2024 d'un non-cadre du privé, 1 part (4 057, 3 082, 2 574, 2 213, 1 908), arrondis à 50 €.
   L'impôt par dixième est sur les revenus de 2025 : passer aux seuils 2025 quand ils sortent.
 - TVA par achat (25/12/2026) : payeurs selon le Trésor (Trésor-Éco 371, 2022 : ménages 65,1 %, entreprises 19,4, administrations 14,1, associations 1,5) × 208,8.
   Achats : consommation des ménages par fonction (Insee, 2025, T_CONSO_EFF_FONCTION) × taux / (100 + taux). Hors TVA : loyers, soins, assurances, jeux
