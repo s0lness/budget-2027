@@ -40,7 +40,10 @@ export const entrees: [string, number, string][] = [
 ];
 export const sorties: [string, number, string][] = [
   ["Retraites", 447.4, "#c8553d"],
-  ["Autres aides", 267.6, "#de8268"],
+  ["Arrêts maladie, handicap", 90.7, "#de8268"],
+  ["Famille", 67.5, "#e8a48f"],
+  ["RSA, aides au logement", 61.3, "#d08a5e"],
+  ["Chômage", 48.1, "#efbfae"],
   ["Santé", 267.6, "#2f7f79"],
   ["Économie, transports", 168.8, "#8a6bb0"],
   ["École, université", 149.6, "#3f73b5"],
@@ -922,17 +925,20 @@ export const details: Record<string, { parts: [string, number][]; note: string }
     ],
     note: "",
   },
-  "Autres aides": {
+  "Arrêts maladie, handicap": {
+    parts: [["Arrêts maladie, invalidité, handicap", 90.7]],
+    note: "L’Insee ne détaille pas plus dans ce tableau.",
+  },
+  Famille: { parts: [["Famille et enfants", 67.5]], note: "L’Insee ne détaille pas plus dans ce tableau." },
+  "RSA, aides au logement": {
     parts: [
-      ["Arrêts maladie, invalidité, handicap", 90.7],
-      ["Famille", 67.5],
-      ["Chômage", 48.1],
-      ["Pauvreté (RSA…)", 36.0],
+      ["Pauvreté (RSA…)", 36],
       ["Aides au logement", 21.4],
       ["Autres", 3.8],
     ],
     note: "",
   },
+  Chômage: { parts: [["Chômage", 48.1]], note: "L’Insee ne détaille pas plus dans ce tableau." },
   Santé: {
     parts: [
       ["Hôpitaux", 111.8],
