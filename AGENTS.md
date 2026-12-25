@@ -37,4 +37,7 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
   soit là, et tout sortait en noir (vu par Sylve sur iPhone, 25/12/2026).
 - Au chargement, Safari peut annoncer une largeur nulle et `devicePixelRatio` à 1 : sur écran tactile, `toile` dessine toujours en 3x au moins, sinon tout
   est flou (vu par Sylve sur iPhone, 25/12/2026).
+- Retraites des fonctionnaires de l'État : l'Insee les compte deux fois en dépenses (cotisation dans les salaires de chaque fonction, pension
+  dans Retraites) et une fois en recettes, sans effet sur le déficit (fiche méthodologique protection sociale, base 2020). Ne pas les
+  soustraire de l'école sans changer les totaux.
 - La sonde flicker ne juge pas les canvas : regarder la boîte sur des captures.

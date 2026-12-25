@@ -971,7 +971,7 @@ export const details: Record<string, { parts: [string, number][]; note: string }
       ["Formation sans niveau précis", 8.5],
       ["Autres", 0.6],
     ],
-    note: "",
+    note: "Les salaires comprennent les cotisations de l’État pour les retraites de ses agents : 25 milliards sur 90 dans le budget 2026 de l’Éducation nationale (Sénat). L’Insee ne sépare pas cette part ici.",
   },
   Administration: {
     parts: [
