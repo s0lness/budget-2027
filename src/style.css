@@ -109,26 +109,8 @@ button {
   padding: 0 0 0 6px;
   border: 0;
   background: none;
-}
-#unite span {
-  display: inline-block;
-  padding: 3px 7px;
-  border: 1px solid var(--trait);
-  font-size: 13px;
-}
-#unite span:first-child {
-  border-radius: 7px 0 0 7px;
-}
-#unite span:last-child {
-  border-left: 0;
-  border-radius: 0 7px 7px 0;
-}
-#unite[aria-checked="false"] span:first-child,
-#unite[aria-checked="true"] span:last-child {
-  border-color: var(--encre);
-  background: var(--encre);
-  color: var(--fond);
-  font-weight: 600;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
 }
 #pile {
   position: relative;
@@ -705,7 +687,7 @@ dialog::backdrop {
 @media (max-width: 959px) {
   #garde .cols {
     gap: 8px;
-    margin: 12px 78px 12px 0;
+    margin: 12px 72px 12px 0;
   }
   #garde .cols > div {
     padding: 5px 10px;

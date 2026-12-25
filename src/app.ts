@@ -1082,7 +1082,7 @@ function ouvrir(nom: string, bascule = false) {
 $("dfermer").onclick = () => ouvrir("");
 $("unite").onclick = () => {
   pourcent = !pourcent;
-  $("unite").setAttribute("aria-checked", String(pourcent));
+  $("unite").textContent = pourcent ? "En %" : "En Mds";
   $("noms").replaceChildren();
   deux();
 };
