@@ -44,8 +44,10 @@ const f = (m: number) =>
 const calme = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const TETE = 18,
   BASE = Math.round(TROU),
-  bureau = matchMedia("(min-width:960px)");
-let H = 8,
+  bureau = matchMedia("(min-width:960px)"),
+  paysage = matchMedia("(orientation:landscape) and (min-width:560px) and (max-width:959px)");
+let vu: [number, number] = [0, 0],
+  H = 8,
   BOUT = Math.ceil(BASE / H),
   cote = 0;
 const teintes: Record<Groupe, string[]> = { rm: [], dp: [], dm: ["#c4493b", "#d76a5c", "#a3372b"], rp: ["#3a8f5f", "#57a878", "#2a734a"] };
@@ -75,9 +77,18 @@ const toile = (c: HTMLCanvasElement, w: number, h: number) => {
   return x;
 };
 const largeur = () => document.documentElement.clientWidth,
-  W = () => Math.min(480, Math.max(280, largeur())) - 32,
+  W = () => {
+    if (bureau.matches) return 448;
+    const { paddingLeft, paddingRight } = getComputedStyle(document.body);
+    return Math.max(248, document.body.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight));
+  },
+  fenetre = () => {
+    vu = [innerWidth, vu[0] === innerWidth ? Math.min(vu[1], innerHeight) : innerHeight];
+    return vu[1];
+  },
   taille = () => cote,
   espace = (): Point => {
+    if (paysage.matches) return [$("haut").clientWidth, Math.max(110, fenetre() - $("bas").offsetHeight - TETE - 24)];
     if (!bureau.matches) return [W(), (8 * W()) / 23];
     const reste = $("haut").offsetHeight - $("boite").offsetHeight;
     return [$("haut").clientWidth, Math.max(200, innerHeight - $("bas").offsetHeight - reste - TETE - 8)];
@@ -86,7 +97,7 @@ function cadrer(bout: number) {
   const [l, haut] = espace(),
     n = [BASE, 200, 260, 340, 460, 700].find((n) => n >= bout) || bout;
   let mieux: Point = [8, 0];
-  if (bureau.matches)
+  if (bureau.matches || paysage.matches)
     for (let h = 5; h <= 30; h++) {
       const c = Math.min(l / (Math.ceil(BASE / h) + (n > BASE ? 0.6 + Math.ceil((n - BASE) / h) : 0)), haut / h);
       if (c > mieux[1]) mieux = [h, c];
@@ -324,7 +335,8 @@ function bulle() {
   alerte ? b.replaceChildren(alerte) : b.replaceChildren(p.nom, fort);
   if (!alerte && remplace?.id === id) b.append(remplace!.texte);
   if (!bureau.matches) {
-    const sommet = TETE + h + 6;
+    const sommet = paysage.matches ? 0 : TETE + Math.min(h, H * c) + 6,
+      gauche = paysage.matches ? w + 20 : 0;
     if (!alerte) {
       const texte = document.createElement("div"),
         nom = document.createElement("span"),
@@ -335,9 +347,9 @@ function bulle() {
       texte.append(nom, suite);
       b.replaceChildren(texte, fort);
     }
-    b.style.left = "0";
+    b.style.left = gauche + "px";
     b.style.top = sommet + "px";
-    $("croix").style.left = w - 24 + "px";
+    $("croix").style.left = gauche + w - 24 + "px";
     $("croix").style.top = sommet + b.offsetHeight / 2 + "px";
     return;
   }
@@ -708,18 +720,36 @@ function jeton(x: CanvasRenderingContext2D, X: number, Y: number, c: number, col
   }
 }
 type Colonne = { n: number; c: number; X: number };
-const BANDE = 26,
-  PAR_BANDE = 10;
-let entreVue = false,
-  vu: [number, number] = [0, 0];
-function hautPile() {
-  vu = [innerWidth, vu[0] === innerWidth ? Math.min(vu[1], innerHeight) : innerHeight];
-  return Math.max(420, Math.min(640, vu[1] - $("pile").offsetTop - 90));
-}
+const ENTRE = 14,
+  COURTS: Record<string, string> = {
+    "Cotisations sociales": "Cotisations",
+    "Ventes, dividendes…": "Ventes, divers",
+    "Autres impôts, taxes": "Autres taxes",
+    "Impôt sur le revenu": "Impôt revenu",
+    "Impôt sur les sociétés": "Impôt sociétés",
+    "Taxes sur les salaires": "Taxes salaires",
+    "Énergie, carburants": "Énergie",
+    "Arrêts maladie, handicap": "Arrêts, handicap",
+    "RSA, aides au loyer": "RSA, loyers",
+    "Économie, transports": "Économie",
+    "Services de l’État": "Services d’État",
+    "Europe, autres pays": "Europe, monde",
+    "Culture, sport, médias": "Culture, sport",
+    "Construction, éclairage": "Construction",
+    "Environnement, déchets": "Environnement",
+    "Intérêts de la dette": "Dette (intérêts)",
+    "Police, justice, pompiers": "Police, justice",
+  };
+const hautPile = () => {
+  const libre = fenetre() - $("pile").offsetTop;
+  return paysage.matches ? Math.max(345, libre - 12) : Math.max(420, Math.min(640, libre - 90));
+};
 function grille(): [number, number] {
   if (!bureau.matches) {
-    const n = W() < 300 ? 9 : W() < 350 ? 13 : 16;
-    return [n, Math.floor((hautPile() / Math.ceil(DEPENSES / n)) * 10) / 10];
+    const haut = hautPile(),
+      bande = Math.max(18, (W() - ENTRE) / 2 - (paysage.matches ? 225 : 136)),
+      n = Math.round(Math.sqrt((DEPENSES * bande) / haut));
+    return [n, Math.floor(Math.min(bande / n, haut / Math.ceil(DEPENSES / n)) * 20) / 20];
   }
   const large = (Math.min(1500, largeur()) - 540) / 2,
     haut = innerHeight - 206;
@@ -742,7 +772,13 @@ const part = (v: number, rond: boolean, precis = true) => {
   return p > 0 && p < 0.05 ? "< 0,1\u00a0%" : f(precis ? p : Math.round(p)) + "\u00a0%";
 };
 const etiquette = (nom: string, v: number, rond: boolean) =>
-  nom === MANQUE ? (pourcent ? part(v, false) + " des dépenses" : f(v)) : pourcent ? part(v, rond, bureau.matches) : f(Math.round(v));
+  nom === MANQUE
+    ? pourcent
+      ? part(v, false, bureau.matches) + (bureau.matches ? " des dépenses" : "")
+      : f(v)
+    : pourcent
+      ? part(v, rond, bureau.matches)
+      : f(Math.round(v));
 let zones: Zone[] = [],
   cales: Cale[] = [],
   vise = "",
@@ -793,7 +829,6 @@ function caler(y: number[], pas: number, h: number) {
   return y;
 }
 function etiquettes(rond: boolean) {
-  if (!bureau.matches && rond !== entreVue) return [];
   const { h, coupe, place } = maille,
     { n, c } = colonnes[+rond],
     milieu = (z: { a: number; b: number }) => h - ((z.a + z.b) / 2 / n) * c,
@@ -865,19 +900,9 @@ function composer(): Scene {
     marge = bureau.matches ? Math.max(0, 380 - n * c) : 0;
   maille = { n, c, h, w, marge, coupe: 0, place: 0, propre: 0, autre: 0 };
   colonnes = [
-    { n, c, X: w - n * c },
-    { n, c, X: 0 },
+    { n, c, X: bureau.matches ? w - n * c : (w + ENTRE) / 2 - 4 },
+    { n, c, X: bureau.matches ? 0 : (w - ENTRE) / 2 - 4 - n * c },
   ];
-  if (!bureau.matches) {
-    const fine = (c * PAR_BANDE) / n;
-    colonnes[+entreVue] = { n, c, X: entreVue ? 0 : BANDE + 12 };
-    colonnes[+!entreVue] = { n: PAR_BANDE, c: fine, X: entreVue ? w - fine * PAR_BANDE : 0 };
-  }
-  document.querySelectorAll("#garde .cols > div").forEach((d, i) => {
-    d.setAttribute("role", bureau.matches ? "group" : "button");
-    if (bureau.matches) d.removeAttribute("aria-pressed");
-    else d.setAttribute("aria-pressed", String(!i === entreVue));
-  });
   zones = [];
   for (const [blocs, total, rond] of [
     [entrees, RECETTES, true],
@@ -974,34 +999,35 @@ function tracer({ jetons, noms, haut }: Scene) {
       b.style[e.rond ? "right" : "left"] = w + 10 + "px";
       continue;
     }
-    const bord = colonnes[+entreVue].X + n * c,
-      z = zones.find((z) => z.nom === b.dataset.nom);
-    b.style.left = bord + 24 + "px";
-    b.style.width = (entreVue ? w - BANDE - 12 : w) - bord - 24 + "px";
-    x.strokeStyle = z?.col ?? css("--manque");
+    const { X } = colonnes[+e.rond],
+      sens = e.rond ? -1 : 1,
+      bord = e.rond ? X : X + n * c;
+    b.style[e.rond ? "right" : "left"] = (e.rond ? w - bord : bord) + 16 + "px";
+    x.strokeStyle = zones.find((z) => z.nom === b.dataset.nom)?.col ?? css("--manque");
     x.lineWidth = 1.5;
-    x.globalAlpha = Number($("noms").style.opacity || 1);
     x.beginPath();
-    x.moveTo(bord + 2, e.m);
-    x.lineTo(bord + 20, e.y);
+    x.moveTo(bord + 2 * sens, e.m);
+    x.lineTo(bord + 13 * sens, e.y);
     x.stroke();
   }
 }
 function nommer() {
   $("noms").replaceChildren(
-    ...[{ nom: MANQUE, v: TROU, col: "", rond: true }, ...zones.filter((z) => z.rond).reverse(), ...zones.filter((z) => !z.rond).reverse()]
-      .filter((z) => bureau.matches || z.rond === entreVue)
-      .map(({ nom, v, col, rond }) => {
-        const b = document.createElement(col ? "button" : "span"),
-          pion = document.createElement("i"),
-          montant = document.createElement("b");
-        b.className = rond ? "nom gauche" : "nom";
-        b.dataset.nom = nom;
-        montant.textContent = etiquette(nom, v, rond);
-        pion.style.background = col;
-        b.append(pion, montant, nom);
-        return b;
-      }),
+    ...[
+      { nom: MANQUE, v: TROU, col: "", rond: true },
+      ...zones.filter((z) => z.rond).reverse(),
+      ...zones.filter((z) => !z.rond).reverse(),
+    ].map(({ nom, v, col, rond }) => {
+      const b = document.createElement(col ? "button" : "span"),
+        pion = document.createElement("i"),
+        montant = document.createElement("b");
+      b.className = rond ? "nom gauche" : "nom";
+      b.dataset.nom = nom;
+      montant.textContent = etiquette(nom, v, rond);
+      pion.style.background = col;
+      b.append(pion, montant, bureau.matches || paysage.matches ? nom : (COURTS[nom] ?? nom));
+      return b;
+    }),
   );
 }
 function deux() {
@@ -1012,7 +1038,7 @@ function deux() {
   $("noms").style.opacity = "";
   tracer(vue);
 }
-function ouvrir(nom: string, bascule = false) {
+function ouvrir(nom: string) {
   const avant = vue!,
     quitte = ouvert,
     clavier = !!document.activeElement?.matches("button:focus-visible"),
@@ -1023,10 +1049,6 @@ function ouvrir(nom: string, bascule = false) {
   cancelAnimationFrame(image);
   ouvert = nom;
   vise = "";
-  if (bascule) {
-    entreVue = !entreVue;
-    $("noms").replaceChildren();
-  }
   $("deux").classList.remove("vise");
   const but = composer();
   let y1 = y0;
@@ -1072,7 +1094,6 @@ function ouvrir(nom: string, bascule = false) {
               haut: entre(avant.haut, but.haut),
             };
       $("detail").style.opacity = String(Math.max(0, q * 2 - 1));
-      if (bascule) $("noms").style.opacity = String(Math.max(0, q * 2 - 1));
       tracer(vue);
       if (y1 !== y0) scrollTo(0, entre(y0, y1));
       image = q < 1 ? requestAnimationFrame(pas) : 0;
@@ -1101,13 +1122,6 @@ $("noms").onpointerleave = () => viser("");
 $("vue1").onclick = (e) => {
   const cible = e.target as Element;
   if (cible.closest("#detail, #go, #unite")) return;
-  if (!bureau.matches) {
-    const tete = cible.closest(".cols > div"),
-      X = e.clientX - $("deux").getBoundingClientRect().left,
-      bande = colonnes[+!entreVue].X;
-    if (tete ? !!tete.previousElementSibling === entreVue : cible === $("deux") && X > bande - 8 && X < bande + BANDE + 8)
-      return ouvrir("", true);
-  }
   const nom = cible === $("deux") ? sous(e)?.nom || "" : nomme(e);
   if (nom !== ouvert) ouvrir(nom);
 };
@@ -1210,6 +1224,7 @@ addEventListener("resize", () => {
   if (cadre() !== lw) {
     lw = cadre();
     const y = scrollY;
+    $("noms").replaceChildren();
     refaire();
     scrollTo(0, y);
   }

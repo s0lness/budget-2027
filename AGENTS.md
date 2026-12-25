@@ -102,7 +102,8 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
   dans Retraites) et une fois en recettes, sans effet sur le déficit (fiche méthodologique protection sociale, base 2020). Ne pas les
   soustraire de l'école sans changer les totaux.
 - La sonde flicker ne juge pas les canvas : regarder la boîte sur des captures.
-- Page de garde sous 960 px (choix de Sylve, 25/12/2026) : une colonne à la fois, noms à côté, l'autre en bande fine. Deux colonnes avec les noms posés
-  sur les carrés étaient illisibles sur téléphone.
+- Page de garde sous 960 px (choix de Sylve, 25/12/2026) : deux colonnes, noms à l'extérieur comme sur ordinateur, raccourcis en portrait (`COURTS`).
+  Une colonne à la fois a été essayée puis retirée ; les noms posés sur les carrés étaient illisibles.
+- Téléphone en paysage (`paysage`) : noms entiers, « Commencer » en haut à droite, jeu côte à côte, explication d'une pièce à droite de la boîte.
 - Jeu sous 960 px : l'explication d'une pièce s'ouvre sous la boîte quand on touche une pièce posée, pas à la pose, sans place réservée
   (Sylve : « c'est le bordel », puis « pour gagner de la place »). Déficit et totaux y sont cachés à sa demande ; l'ordinateur les garde.

@@ -28,12 +28,14 @@
   box-sizing: border-box;
 }
 html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   background: var(--fond);
 }
 body {
   margin: 0 auto;
   max-width: 480px;
-  padding: 0 16px calc(96px + env(safe-area-inset-bottom));
+  padding: 0 max(16px, env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   font:
     16px/1.4 system-ui,
     -apple-system,
@@ -685,33 +687,96 @@ dialog::backdrop {
   }
 }
 @media (max-width: 959px) {
-  #garde .cols {
-    gap: 8px;
-    margin: 12px 72px 12px 0;
-  }
-  #garde .cols > div {
-    padding: 5px 10px;
-    border: 1px solid var(--trait);
-    border-radius: 10px;
-    cursor: pointer;
-  }
-  #garde .cols > div[aria-pressed="true"] {
-    border-color: var(--encre);
-  }
   .nom {
-    flex-direction: row-reverse;
-    justify-content: space-between;
+    gap: 6px;
     height: 19px;
     margin-top: 2.5px;
-    font-size: 14px;
+    font-size: 13px;
+  }
+  .nom b {
+    min-width: 24px;
+    text-align: right;
   }
   .nom i {
     display: none;
   }
 }
-@media (max-width: 339px) {
+@media (max-width: 379px) {
   .nom {
     gap: 4px;
+    font-size: 12px;
+  }
+}
+@media (orientation: landscape) and (min-width: 560px) and (max-width: 959px) {
+  body.garde,
+  body.jeu {
+    max-width: none;
+  }
+  body.garde {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  h1 {
+    font-size: 20px;
+    margin: 10px 0 0;
+  }
+  #vue1 {
+    position: relative;
+  }
+  #go {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: auto;
+    min-height: 44px;
+    padding: 0 22px;
+  }
+  .cols {
+    margin: 6px 0;
+    gap: 14px;
+  }
+  .cols > div {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  #unite {
+    top: 100%;
+  }
+  #pile {
+    margin-bottom: 0;
+  }
+  .nom {
+    font-size: 14px;
+  }
+  body.jeu #vue2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  #outils {
+    margin-top: 8px;
+    gap: 6px;
+  }
+  .tri {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  #filtrage button,
+  .tri button {
+    gap: 7px;
+    padding: 0 8px;
     font-size: 13px;
+    line-height: 1.25;
+  }
+  #haut {
+    border: 0;
+  }
+  #bas {
+    padding-top: 6px;
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+  #bas button {
+    min-height: 44px;
   }
 }
