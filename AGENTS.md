@@ -54,7 +54,8 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - « Hôpitaux » de l'Insee (07.3) ne contient aucun paiement au privé : les cliniques sont dans 07.2, avec les médecins.
 - Découpages estimés (25/12/2026). Employeurs privés par taille d'établissement : salaire moyen × effectifs × 41 % (taux légal moyen, estimé) moins
   les cotisations exonérées (Urssaf, REPSS 1.6.3, 2025) ; le reste des 303,5 par différence. CSG du travail : moyenne de chaque dixième tirée des
-  déciles de l'Insee (Première 2132, moyenne 2 797 €), soit 32, 43 et 25 % des salaires. Carburants : litres (bilan des transports 2024, G3-5) ×
+  déciles de l'Insee (Première 2132, moyenne 2 797 €), soit 32, 43 et 25 % des salaires. Seuils affichés en brut (Sylve, 25/12/2026) :
+  2 238 et 4 441 € nets × 3 693 / 2 797 (brut et net moyens, même source), arrondis à 50 €. Tout seuil de salaire dit « brut » sur sa ligne. Carburants : litres (bilan des transports 2024, G3-5) ×
   0,67 € l'essence, 0,6075 € le gazole, 0,4519 € pour camions et cars (taux remboursé) ; reste par différence.
 - Impôt sur les sociétés par taille : parts DGFiP Statistiques n° 51 (20,6, 26,9, 23,8, 28,7 %) × 69,5. Taxe foncière : DGFiP Statistiques n° 46
   (55,1 bâti, 2,7 non bâti, taxes annexes comprises) ramené aux 44,2 de l'Insee.

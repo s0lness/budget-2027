@@ -1288,9 +1288,9 @@ export const details: Record<
         "CSG sur les salaires et revenus du travail",
         110.7,
         [
-          ["la moitié la moins payée, sous 2 240 €", 35.1],
-          ["entre 2 240 et 4 440 €", 47.5],
-          ["les 10 % les mieux payés", 28.1],
+          ["salaires de moins de 2 950 € brut", 35.1],
+          ["salaires de 2 950 à 5 850 € brut", 47.5],
+          ["salaires de plus de 5 850 € brut", 28.1],
         ],
       ],
       ["CSG sur les retraites", 25.4],
@@ -1298,7 +1298,7 @@ export const details: Record<
       ["CSG sur l’épargne et le patrimoine", 17.6],
       ["CRDS, pour la dette de la Sécu", 9.3],
     ],
-    note: "Le total vient de l’Insee, la répartition des comptes de la Sécu. Par niveau de salaire, c’est une estimation : on applique à tous la répartition des salaires du privé en 2025 selon l’Insee, en euros nets par mois, ramenés à un temps plein.",
+    note: "Le total vient de l’Insee, la répartition des comptes de la Sécu. Par niveau de salaire, c’est une estimation, par mois et à temps plein : la moitié des salariés du privé gagnent moins de 2 950 €, 10 % plus de 5 850 €.",
     src: [
       "Comptes de la Sécurité sociale, octobre 2026",
       "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS-octobre-2026_assemble_VDEF.pdf",
