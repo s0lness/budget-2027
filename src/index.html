@@ -26,23 +26,50 @@
     </section>
     <section id="vue2" hidden>
       <div id="haut">
-        <div class="score"><b id="deficit"></b><span id="pib" class="doux"></span></div>
+        <div class="score"><b id="deficit"></b></div>
         <p id="etat" class="doux"></p>
         <p id="totaux" class="doux"><b class="rp" id="entre"></b> qui entrent <b class="dp" id="sort"></b> qui sortent</p>
-        <canvas id="boite"></canvas>
+        <div id="cadre">
+          <canvas id="boite"></canvas
+          ><button id="croix" hidden>
+            <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1l-8 8" /></svg>
+          </button>
+        </div>
         <div id="nom"><span></span><button hidden>Retirer</button></div>
       </div>
       <div>
-        <select id="origine" aria-label="Qui propose">
-          <option value="">Toutes les origines</option>
-        </select>
+        <div id="filtrage">
+          <button id="filtre">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2" /></svg><span>Filtrer</span>
+          </button>
+          <button id="sansfiltre" hidden>Retirer le filtre</button>
+        </div>
         <div id="lot" hidden>
           <button class="grand sec" id="tout"></button>
-          <p class="doux">Seulement les mesures de ce jeu, pas tout un programme.</p>
+          <p class="doux" id="lotnote"></p>
         </div>
         <div class="tri" id="tri">
-          <button data-t="rp">Augmenter les recettes</button><button data-t="dp">Augmenter les dépenses</button
-          ><button data-t="rm">Baisser les recettes</button><button data-t="dm">Baisser les dépenses</button>
+          <button data-t="rp">
+            <svg class="signe rp" viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" />
+              <path d="M8 4.5v7M4.5 8h7" /></svg
+            >Augmenter les recettes</button
+          ><button data-t="dp">
+            <svg class="signe dp" viewBox="0 0 16 16" aria-hidden="true">
+              <rect x="1" y="1" width="14" height="14" />
+              <path d="M8 4.5v7M4.5 8h7" /></svg
+            >Augmenter les dépenses</button
+          ><button data-t="rm">
+            <svg class="signe rp" viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" />
+              <path d="M4.5 8h7" /></svg
+            >Baisser les recettes</button
+          ><button data-t="dm">
+            <svg class="signe dp" viewBox="0 0 16 16" aria-hidden="true">
+              <rect x="1" y="1" width="14" height="14" />
+              <path d="M4.5 8h7" /></svg
+            >Baisser les dépenses
+          </button>
         </div>
         <div id="liste"></div>
       </div>
@@ -72,6 +99,11 @@
       <p class="doux" id="dnote"></p>
       <p class="doux"><a id="dsource" target="_blank" rel="noopener">Insee, comptes de 2025</a></p>
       <button class="grand sec" id="dfermer">Fermer</button>
+    </dialog>
+    <dialog id="filtres" aria-labelledby="ftitre">
+      <h2 id="ftitre" tabindex="-1" autofocus>Mesures proposées par</h2>
+      <div id="choix"></div>
+      <button class="grand sec" id="ffermer">Fermer</button>
     </dialog>
     <canvas id="main" hidden></canvas>
     <script type="module" src="app.js"></script>

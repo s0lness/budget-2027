@@ -160,9 +160,8 @@ button {
 #nom {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   height: 44px;
-  gap: 8px;
+  gap: 12px;
   font-size: 15px;
 }
 #nom span {
@@ -171,6 +170,7 @@ button {
   text-overflow: ellipsis;
 }
 #nom button {
+  flex: none;
   border: 1px solid var(--trait);
   border-radius: 9px;
   background: none;
@@ -178,23 +178,33 @@ button {
   padding: 0 12px;
   font-size: 14px;
 }
-#origine {
-  width: 100%;
-  min-height: 44px;
-  margin-top: 14px;
-  padding: 0 36px 0 12px;
-  border: 1px solid var(--trait);
-  border-radius: 10px;
-  color: var(--encre);
-  font: inherit;
-  appearance: none;
-  background: var(--carte)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238d8a80' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E")
-    no-repeat right 14px center;
+#cadre {
+  position: relative;
 }
-#origine option {
-  background: var(--carte);
-  color: var(--encre);
+#croix {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  padding: 0;
+  border: 2px solid var(--fond);
+  border-radius: 50%;
+  background: var(--encre);
+  color: var(--fond);
+}
+#croix::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+#croix svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
 }
 #lot {
   margin-top: 8px;
@@ -218,6 +228,70 @@ button {
   background: var(--fond);
   font-size: 14px;
   padding: 0 4px;
+}
+.tri button,
+#filtre {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.tri svg,
+#filtre svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.signe {
+  fill: currentColor;
+}
+.signe path,
+#filtre path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.signe path {
+  stroke: var(--fond);
+}
+[aria-pressed="true"] .signe {
+  color: var(--fond);
+}
+[aria-pressed="true"] .signe path {
+  stroke: var(--encre);
+}
+#filtrage {
+  display: flex;
+  margin-top: 14px;
+  gap: 8px;
+}
+#filtrage button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+  background: var(--carte);
+}
+#choix button {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  text-align: left;
+}
+#choix button:hover {
+  background: var(--trait);
+}
+#choix button[aria-pressed="true"] {
+  background: var(--encre);
+  color: var(--fond);
+  font-weight: 600;
 }
 .tri button[aria-pressed="true"] {
   background: var(--encre);
@@ -410,7 +484,7 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 30px;
+  height: 24px;
   padding: 0;
   border: 0;
   background: none;

@@ -23,9 +23,21 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - 1 carré = 1 milliard. Une pièce pleine réduit le déficit, une pièce en pointillés le creuse.
 - `de` : qui propose la mesure, jamais qui la chiffre seulement. Les partis sont regroupés par famille. « Tout poser » saute une mesure
   déjà comprise dans une plus grosse de la même origine (demande de Sylve, 25/12/2026).
+- Origine `adopte` : principales mesures du budget 2027 adopté le 18/12/2026 (ids en `27`, plus `def`), montants surtout du Haut Conseil des
+  finances publiques. La poser entière ne donne pas les 158 milliards officiels : la base est 2025 et le reste des dépenses augmente.
+- Le filtre par origine est un bouton « Filtrer » qui ouvre un choix (Sylve, 25/12/2026). Jamais de « 3 % » seul : « 3 % du PIB ».
+- Dans la boîte : survoler une pièce la nomme, sa croix la retire sur place (Sylve, 25/12/2026).
+- Couleurs de la page de garde : deux blocs voisins doivent contraster nettement (Sylve, 25/12/2026).
 - `contre` : mesures incompatibles ou comptées deux fois. L'écrire d'un seul côté suffit, `donnees.ts` complète l'autre.
 
 ## Pièges
+
+- `retr27` vaut 4 : le Haut Conseil parle d'un écart au texte initial (1,4), ce qui ferait 5,4, plus que la suppression totale (5,3, Cour des
+  comptes). La carte dit « au moins 4 ».
+- Hors du jeu, car sans effet sur le déficit public ou non chiffré : 2 pris à l'assurance chômage (transfert), hausse des cotisations de
+  retraite des communes, surtaxe des grandes entreprises (déjà dans la base 2025), dons jusqu'à 70 000 €, prêt à taux zéro.
+- La TVA par taux est calculée : taux × rendement d'un point (Trésor : 8,9, 1,9, 2,4, 0,4), ramené au total de l'Insee.
+- Au toucher, la croix apparaît sous le doigt et recevait le même toucher : elle n'agit que si l'appui a commencé sur elle.
 
 - La base est 2025, dernière année complète (Insee, mai 2026). Des mesures sont chiffrées pour une autre année : retraite à 65 ans
   en 2035, grand âge en 2030, surtaxe des grandes entreprises en 2027.

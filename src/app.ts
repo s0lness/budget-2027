@@ -53,6 +53,7 @@ let remplace: { id: string; texte: string } | null = null,
   ordre: string[] = [],
   couts: string[] = [],
   choisi: string | null = null,
+  pointe: string | null = null,
   tri: Groupe = "rp",
   origine: Origine | "" = "",
   tenu: string | null = null,
@@ -148,6 +149,7 @@ function plan() {
   }
   return { o, k, cases, couvre, fin: Math.round(TROU + somme(k)), total: TROU + somme(k) };
 }
+const actif = () => (tenu ? null : pointe || choisi);
 function peindre() {
   const { o, k, cases, couvre, fin, total } = plan(),
     bout = Math.max(fin, ...[...cases.keys()].map((i) => i + 1));
@@ -221,16 +223,19 @@ function peindre() {
       bord(X, Y, n);
     });
   }
-  if (choisi) {
+  const vif = actif();
+  let coin: Point | null = null;
+  if (vif) {
     x.strokeStyle = encre;
     x.lineWidth = 2.5;
     x.lineCap = "square";
-    const m = creuse(P[choisi]) ? couvre : new Map([...cases].map(([i, z]) => [i, z.id]));
+    const m = creuse(P[vif]) ? couvre : new Map([...cases].map(([i, z]) => [i, z.id]));
     for (const [i, id] of m)
-      if (id === choisi) {
+      if (id === vif) {
         const [X, Y] = m === couvre ? xy(i) : pos.get(cases.get(i)!.cle)!;
+        if (!coin || Y < coin[1] - 1 || (Y < coin[1] + 1 && X + c > coin[0])) coin = [X + c, Y];
         autour(i).forEach((j, n) => {
-          if (j === undefined || m.get(j) !== choisi) bord(X, Y, n, 1);
+          if (j === undefined || m.get(j) !== vif) bord(X, Y, n, 1);
         });
       }
     x.lineCap = "butt";
@@ -247,9 +252,16 @@ function peindre() {
   x.font = "600 12px system-ui";
   x.fillStyle = encre;
   x.textAlign = "center";
-  const mot = (t: string, i: number) => x.fillText(t, Math.min(w - 30, Math.max(30, xy(i)[0] + c / 2)), TETE - 6);
-  mot("3 %", s);
+  const mot = (t: string, i: number) => x.fillText(t, Math.min(w - 36, Math.max(36, xy(i)[0] + c / 2)), TETE - 6);
+  mot("3 % du PIB", s);
   mot("équilibre", fin - 1);
+  const croix = $("croix");
+  croix.hidden = !coin;
+  if (vif && coin) {
+    croix.setAttribute("aria-label", "Retirer : " + P[vif].nom);
+    croix.style.left = Math.min(w - 14, coin[0]) + "px";
+    croix.style.top = coin[1] + "px";
+  }
   ici = pos;
   if (q < 1) boucle = requestAnimationFrame(peindre);
   else {
@@ -272,25 +284,24 @@ function dire() {
     { reste, entre, sort } = chiffres(o, k),
     seuil = PIB * 0.03;
   $("deficit").textContent = (reste < 0 ? "Excédent : " : "Déficit : ") + f(Math.abs(reste)) + " milliards";
-  $("pib").textContent = f(Math.abs(Math.round((reste / PIB) * 1000) / 10)) + " % du PIB";
   $("etat").textContent =
     reste <= 0
       ? "Les comptes sont équilibrés"
       : reste <= seuil
-        ? `Sous les 3 %, à ${f(reste)} milliards de l’équilibre`
-        : `${f(reste - seuil)} milliards au-dessus des 3 %`;
+        ? `Sous les 3 % du PIB, à ${f(reste)} milliards de l’équilibre`
+        : `${f(reste - seuil)} milliards au-dessus de 3 % du PIB`;
   $("entre").textContent = "+" + f(Math.round(entre));
   $("sort").textContent = "−" + f(Math.round(sort));
-  const p = P[tenu || choisi || ""];
+  const p = P[tenu || actif() || ""];
   nomPose.textContent =
-    !tenu && choisi && remplace?.id === choisi
+    remplace && actif() === remplace.id
       ? remplace.texte
       : p
         ? `${nature(p)} ${signe(p)} · ${p.nom}`
         : o.length + k.length
           ? "Touchez une pièce"
           : "Glissez une pièce dans la boîte";
-  retirer.hidden = !choisi || !!tenu;
+  retirer.hidden = !choisi || actif() !== choisi;
   $<HTMLButtonElement>("fin").disabled = !(ordre.length + couts.length);
 }
 const forme = (v: number): Point[] => {
@@ -362,7 +373,13 @@ function lot() {
 function liste() {
   document.querySelectorAll<HTMLElement>("#tri button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === tri)));
   $("tri").hidden = !!origine;
-  $("lot").hidden = !origine;
+  $("lot").hidden = $("sansfiltre").hidden = !origine;
+  $("filtre").querySelector("span")!.textContent = origine ? origines[origine] : "Filtrer";
+  document.querySelectorAll<HTMLElement>("#choix button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.o === origine)));
+  $("lotnote").textContent =
+    origine === "adopte"
+      ? "Seulement les principales mesures. Le vrai budget prévoit 158 milliards de déficit, car d’autres dépenses augmentent, comme les intérêts de la dette et les retraites."
+      : "Seulement les mesures de ce jeu, pas tout un programme.";
   const groupes: Groupe[] = origine ? ["rp", "rm", "dp", "dm"] : [tri];
   $("liste").replaceChildren(
     ...groupes.flatMap((g) => {
@@ -388,6 +405,7 @@ function posees() {
   $("tout").textContent = lot().every(posee) ? "Tout retirer" : "Tout poser";
 }
 function oter(id: string) {
+  if (pointe === id) pointe = null;
   ordre = ordre.filter((i) => i !== id);
   couts = couts.filter((i) => i !== id);
 }
@@ -399,6 +417,7 @@ function poser(id: string, rang = ordre.length) {
   creuse(P[id]) ? couts.push(id) : ordre.splice(rang, 0, id);
   choisi = id;
 }
+let armee = false;
 let geste: Geste | null = null;
 const main = $<HTMLCanvasElement>("main");
 function saisir(e: PointerEvent, id: string, deBoite: boolean) {
@@ -410,7 +429,7 @@ function suivre(e: PointerEvent) {
   if (!tenu) {
     if (Math.hypot(e.clientX - geste.x, e.clientY - geste.y) < 6) return;
     tenu = geste.id;
-    choisi = null;
+    choisi = pointe = null;
     const [w, h] = boiteDe(P[tenu]);
     dessine(toile(main, w + 1, h + 1), P[tenu], 0, 0, taille());
     geste.w = w;
@@ -481,11 +500,32 @@ function lacher(e: PointerEvent) {
   posees();
 }
 let fini = 0;
-const choixOrigine = $<HTMLSelectElement>("origine");
-for (const [o, nom] of Object.entries(origines)) choixOrigine.add(new Option(nom, o));
-choixOrigine.onchange = () => {
-  origine = choixOrigine.value as Origine | "";
+const filtres = $<HTMLDialogElement>("filtres");
+$("choix").append(
+  ...(Object.entries(origines) as [Origine, string][]).map(([o, nom]) => {
+    const b = document.createElement("button"),
+      k = document.createElement("span");
+    b.dataset.o = o;
+    k.className = "doux";
+    k.textContent = String(pieces.filter((p) => p.de.includes(o)).length);
+    b.append(nom, k);
+    return b;
+  }),
+);
+function filtrer(o: Origine | "") {
+  origine = o;
+  filtres.close();
   liste();
+}
+$("filtre").onclick = () => filtres.showModal();
+$("sansfiltre").onclick = () => filtrer("");
+$("choix").onclick = (e) => {
+  const o = (e.target as Element).closest("button")?.dataset.o as Origine | undefined;
+  if (o) filtrer(o === origine ? "" : o);
+};
+$("ffermer").onclick = () => filtres.close();
+filtres.onclick = (e) => {
+  if (e.target === filtres) filtres.close();
 };
 $("tout").onclick = () => {
   const l = lot(),
@@ -515,7 +555,7 @@ $("liste").onclick = (e) => {
   posees();
 };
 $("liste").ondragstart = (e) => e.preventDefault();
-$("boite").onpointerdown = (e) => {
+function trouver(e: PointerEvent) {
   const r = $("boite").getBoundingClientRect(),
     X = e.clientX - r.left,
     Y = e.clientY - r.top,
@@ -531,11 +571,42 @@ $("boite").onpointerdown = (e) => {
       id = z;
     }
   }
+  return id;
+}
+$("boite").onpointerdown = (e) => {
+  armee = false;
+  const id = trouver(e);
   if (id) saisir(e, id, true);
   else if (choisi) {
     choisi = null;
     bouger();
   }
+};
+function pointer(id: string | null) {
+  if (id === pointe) return;
+  pointe = id;
+  if (!boucle) peindre();
+  dire();
+}
+$("boite").onpointermove = (e) => {
+  if (e.pointerType !== "mouse" || geste) return;
+  const id = trouver(e);
+  $("boite").style.cursor = id ? "grab" : "";
+  pointer(id);
+};
+$("cadre").onpointerleave = () => pointer(null);
+$("croix").onpointerdown = () => {
+  armee = true;
+};
+$("croix").onclick = (e) => {
+  const id = actif(),
+    voulu = armee || !e.detail;
+  armee = false;
+  if (!id || !voulu) return;
+  oter(id);
+  if (choisi === id) choisi = null;
+  bouger();
+  posees();
 };
 addEventListener("pointermove", suivre);
 addEventListener("pointerup", lacher);
@@ -548,7 +619,7 @@ retirer.onclick = () => {
   posees();
 };
 $("tri").onclick = (e) => {
-  const t = (e.target as HTMLElement).dataset.t;
+  const t = (e.target as Element).closest("button")?.dataset.t;
   if (t) {
     tri = t as Groupe;
     liste();
@@ -598,19 +669,32 @@ function viser(nom: string) {
   vise = nom;
   deux();
 }
+function caler(y: number[], pas: number, h: number) {
+  const tas: { s: number; n: number }[] = [];
+  y.forEach((v, i) => {
+    tas.push({ s: v - i * pas, n: 1 });
+    for (let k = tas.length - 1; k && tas[k - 1].s / tas[k - 1].n > tas[k].s / tas[k].n; k--) {
+      tas[k - 1].s += tas[k].s;
+      tas[k - 1].n += tas[k].n;
+      tas.pop();
+    }
+  });
+  let i = 0;
+  for (const { s, n } of tas)
+    for (let k = 0; k < n; k++, i++) y[i] = Math.min(h - pas * (y.length - i - 0.5), Math.max(pas * (i + 0.5), s / n + i * pas));
+}
 function noms() {
   const { n, c, h, w } = maille;
   $("noms").replaceChildren(
     ...[true, false].flatMap((rond) => {
       const l = zones.filter((z) => z.rond === rond).reverse(),
-        pas = Math.min(30, h / (l.length + 1)),
+        pas = Math.min(24, h / (l.length + 1)),
         y = l.map((z) => h - ((z.a + z.b) / 2 / n) * c);
       if (rond) {
         l.unshift({ nom: "Il manque", v: TROU, col: "", rond, a: 0, b: 0 });
         y.unshift(h - ((RECETTES + DEPENSES) / 2 / n) * c);
       }
-      y[0] = Math.max(y[0], pas / 2);
-      for (let i = 1; i < y.length; i++) y[i] = Math.max(y[i], y[i - 1] + pas);
+      caler(y, pas, h);
       return l.map((z, i) => {
         const b = document.createElement(z.col ? "button" : "span"),
           pion = document.createElement("i"),
@@ -620,7 +704,7 @@ function noms() {
         montant.textContent = z.col ? f(Math.round(z.v)) : f(z.v);
         pion.style.background = z.col;
         b.append(pion, montant, z.nom);
-        b.style.top = y[i] - 15 + "px";
+        b.style.top = y[i] - 12 + "px";
         b.style[rond ? "right" : "left"] = w + 10 + "px";
         return b;
       });
@@ -629,11 +713,12 @@ function noms() {
 }
 function ouvrir(z: Zone) {
   const d = $<HTMLDialogElement>("detail"),
-    { parts, note } = details[z.nom];
+    { parts, note, src } = details[z.nom];
   $("dnom").textContent = `${z.nom} : ${f(z.v)} milliards`;
   $("dnote").textContent = note;
   $("dnote").hidden = !note;
-  $<HTMLAnchorElement>("dsource").href = "https://www.insee.fr/fr/statistiques/" + (z.rond ? "8988845" : "8988847");
+  $("dsource").textContent = src?.[0] || "Insee, comptes de 2025";
+  $<HTMLAnchorElement>("dsource").href = src?.[1] || "https://www.insee.fr/fr/statistiques/" + (z.rond ? "8988845" : "8988847");
   d.showModal();
   const large = $("dparts").clientWidth,
     c = 9,
@@ -700,8 +785,7 @@ function deux() {
   }
   x.font = `600 ${corps}px system-ui`;
   x.textBaseline = "middle";
-  const mot = (t: string, X: number, i: number) => {
-    const y = h - (i / n) * c;
+  const mot = (t: string, X: number, y: number) => {
     x.fillStyle = "rgba(20,19,17,.78)";
     x.beginPath();
     x.roundRect(X, y - corps / 2 - 1.5, x.measureText(t).width + 8, corps + 3, 4);
@@ -726,14 +810,16 @@ function deux() {
     }
     x.globalAlpha = 1;
     if (bureau.matches) return;
-    for (const [nom, v, m] of noms) {
-      mot(nom, gauche + 3, m);
-      mot(v, gauche + n * c - x.measureText(v).width - 12, m);
-    }
+    const y = noms.map(([, , m]) => h - (m / n) * c).reverse();
+    caler(y, corps + 3.5, h);
+    noms.reverse().forEach(([nom, v], i) => {
+      mot(nom, gauche + 3, y[i]);
+      mot(v, gauche + n * c - x.measureText(v).width - 12, y[i]);
+    });
   };
   colonne(0, entrees, e);
   colonne(w - n * c, sorties, fin);
-  if (!bureau.matches) mot("Il manque 152,5", 3, (e + fin) / 2);
+  if (!bureau.matches) mot("Il manque 152,5", 3, h - ((e + fin) / 2 / n) * c);
   if (bureau.matches ? change || !$("noms").childElementCount : $("noms").childElementCount)
     bureau.matches ? noms() : $("noms").replaceChildren();
   document.querySelectorAll<HTMLElement>(".nom").forEach((b) => b.classList.toggle("pale", !!vise && b.dataset.nom !== vise));
@@ -764,7 +850,7 @@ function apres() {
   for (let i = bas; i < S + Math.round(moins); i++)
     i < S - Math.round(cs) ? pose(dx, i, css("--gris")) : i < S ? pose(dx, i, teintes.dm[0]) : pose(dx, i, css("--dep"), true);
   $("vdeficit").textContent = (reste < 0 ? "Excédent : " : "Déficit : ") + f(Math.abs(reste)) + " milliards";
-  $("vtexte").textContent = `${f(Math.abs(Math.round((reste / PIB) * 1000) / 10))} % du PIB, contre 5,1 % de déficit en 2025.`;
+  $("vtexte").textContent = `${f(Math.abs(Math.round((reste / PIB) * 1000) / 10))} % du PIB.`;
   $("ventre").textContent = "+" + f(Math.round(entre));
   $("vsort").textContent = "−" + f(Math.round(sort));
   const ligne = (a: string, b: string, g: Groupe) => `<div class="ligne"><span>${a}</span><b class="${g}">${b}</b></div>`,
@@ -822,7 +908,7 @@ $("zero").onclick = () => {
   couts = [];
   choisi = null;
   tri = "rp";
-  origine = choixOrigine.value = "";
+  origine = "";
   montrer(2);
 };
 const refaire = () => montrer([1, 2, 3].find((i) => !$("vue" + i).hidden)!);
