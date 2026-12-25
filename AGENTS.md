@@ -55,8 +55,17 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
   0,67 € l'essence, 0,6075 € le gazole, 0,4519 € pour camions et cars (taux remboursé) ; reste par différence.
 - Impôt sur les sociétés par taille : parts DGFiP Statistiques n° 51 (20,6, 26,9, 23,8, 28,7 %) × 69,5. Taxe foncière : DGFiP Statistiques n° 46
   (55,1 bâti, 2,7 non bâti, taxes annexes comprises) ramené aux 44,2 de l'Insee.
-- « Autres petites taxes » 27,2 = 33,9 moins 6,7 jugés non recouvrables (tableau 3.217). Lire la colonne 2025 : la redevance audiovisuelle y est vide.
+- « Autres impôts, taxes » : lignes du tableau 3.217 regroupées, 7,1 par différence (non détaillé), moins 6,7 jugés non recouvrables. Lire la colonne 2025 : la redevance audiovisuelle y est vide.
   Les droits de douane versés à l'Europe (2,9) sont hors du total.
+- Ventes de services par vendeur : ligne P11 des tableaux 3.202 à 3.214 de l'Insee (2025).
+- Seuils des dixièmes (revenu fiscal de référence par part) : fichier DGFiP 2024, lu sur fgeerolf.com/data/desf/nid_25518_ir_deciles_rfr_par_part.html.
+  L'impôt par dixième est sur les revenus de 2025 : passer aux seuils 2025 quand ils sortent.
+- TVA par achat (25/12/2026) : payeurs selon le Trésor (Trésor-Éco 371, 2022 : ménages 65,1 %, entreprises 19,4, administrations 14,1, associations 1,5) × 208,8.
+  Achats : consommation des ménages par fonction (Insee, 2025, T_CONSO_EFF_FONCTION) × taux / (100 + taux). Hors TVA : loyers, soins, assurances, jeux
+  d'argent, école. Électricité 18,3 % et gaz 18,7 % (abonnement à 5,5 % jusqu'en juillet 2025), 60 % des sucreries à 20 %, restaurants 11 %.
+  Total 123,4 ; logements neufs et gros travaux par différence.
+- Mesures partagées avec `~/projects/2027` (Sylve, 25/12/2026) : `pieces` est la référence, l'autre dépôt en garde une copie. Garder `id`, `v`, `g`,
+  `dit`, `src` stables, et relancer le build de `2027` après tout changement de montant. Aucun lien visible entre les deux sites.
 - Marges : 2 points sur les 41 % déplacent chaque taille de 3 à 4 milliards ; sans aucun remboursement, les camions paieraient 5,3 et non 3,9.
 - Au doigt, la croix est au coin de la bulle : sur la pièce, elle recouvrait les petits carrés et retoucher une pièce la supprimait (25/12/2026).
 - Au toucher, la croix apparaît sous le doigt et recevait le même toucher : elle n'agit que si l'appui a commencé sur elle.

@@ -761,7 +761,7 @@ function noms() {
 }
 function ouvrir(z: Zone) {
   const d = $<HTMLDialogElement>("detail"),
-    { parts, note, src, retraites } = details[z.nom];
+    { parts, note, src, retraites, autre } = details[z.nom];
   $("dnom").textContent = `${z.nom} : ${f(z.v)} milliards`;
   $("dnote").textContent = note;
   $("dnote").hidden = !note;
@@ -776,10 +776,10 @@ function ouvrir(z: Zone) {
       titre = document.createElement("span"),
       montant = document.createElement("b"),
       dessin = document.createElement("canvas"),
-      k = v && Math.max(1, Math.round(v)),
+      k = v && Math.max(1, Math.round(Math.abs(v))),
       m = Math.floor((large - retrait) / c),
       x = toile(dessin, large - retrait, Math.ceil(k / m) * c);
-    for (let i = 0; i < k; i++) jeton(x, (i % m) * c, Math.floor(i / m) * c, c, z.col, z.rond, trait);
+    for (let i = 0; i < k; i++) jeton(x, (i % m) * c, Math.floor(i / m) * c, c, z.col, z.rond, v < 0 ? 1.5 : trait);
     titre.textContent = nom;
     montant.textContent = f(v);
     dessin.hidden = !k;
@@ -793,6 +793,11 @@ function ouvrir(z: Zone) {
     return b;
   };
   $("dparts").replaceChildren(...parts.map(([nom, v, sous]) => bloc(nom, v, sous)));
+  if (autre) {
+    const h = document.createElement("h3");
+    h.textContent = autre[0];
+    $("dparts").append(h, ...autre[1].map(([nom, v, sous]) => bloc(nom, v, sous)));
+  }
   if (retraites) {
     const b = bloc("Dont retraites des agents, déjà comptées ci-dessus", retraites[0], [], 1.5),
       a = document.createElement("a");

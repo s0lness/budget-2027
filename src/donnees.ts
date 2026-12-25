@@ -213,21 +213,21 @@ export const pieces: Piece[] = [
     id: "ener",
     de: ["rn"],
     g: "rm",
-    v: 11.3,
+    v: 16.8,
     nom: "TVA à 5,5 % sur l’énergie et les carburants",
     qui: "Tout le monde",
-    dit: "RN, 2024. Montant : Institut Montaigne",
-    src: "https://www.institutmontaigne.org/legislatives-2024/rassemblement-national/baisser-la-tva-de-20-a-55-pour-les-carburants-lelectricite-le-gaz-et-le-fioul-domestique",
+    dit: "RN, 2024. Montant : ministère de l’Économie",
+    src: "https://www.publicsenat.fr/actualites/politique/baisse-de-la-tva-sur-lenergie-proposee-par-le-rn-une-mesure-chiffree-a-17-milliards",
   },
   {
     id: "r23",
     de: ["rn", "gauche"],
     g: "dp",
-    v: 6.2,
+    v: 10.4,
     nom: "Abroger la réforme des retraites de 2023",
     qui: "Actifs",
-    dit: "RN et NFP, 2024. Montant : Institut Montaigne",
-    src: "https://www.institutmontaigne.org/legislatives-2024/rassemblement-national/abroger-la-reforme-des-retraites-et-pour-ceux-ayant-commence-a-travailler-avant-20-ans-partir-a-40-annuites-de-cotisations",
+    dit: "RN et NFP, 2024. Coût en 2035 : Cour des comptes",
+    src: "https://www.publicsenat.fr/actualites/emploi/retraites-si-vous-abrogez-la-reforme-de-2023-cest-10-milliards-deuros-de-plus-quil-faut-trouver-souligne-pierre-moscovici",
     contre: ["age"],
   },
   {
@@ -740,11 +740,11 @@ export const pieces: Piece[] = [
     id: "ame",
     de: ["rn", "droite"],
     g: "dm",
-    v: 0.7,
+    v: 0.4,
     nom: "Limiter l’aide médicale d’État aux urgences",
     qui: "Étrangers",
-    dit: "RN et LR, 2024. Montant : Institut Montaigne",
-    src: "https://www.institutmontaigne.org/legislatives-2024/rassemblement-national/suppression-de-laide-medicale-detat-ame-et-remplacement-par-laide-durgence-vitale/",
+    dit: "RN et LR, 2024. Au moins 0,4 : amendement au budget",
+    src: "https://www.assemblee-nationale.fr/dyn/17/amendements/2247/CION_FIN/CF1816.pdf",
   },
   {
     id: "etrang",
@@ -1082,7 +1082,13 @@ for (const p of pieces)
   }
 export const details: Record<
   string,
-  { parts: [string, number, [string, number][]?][]; note: string; src?: [string, string]; retraites?: [number, string, string] }
+  {
+    parts: [string, number, [string, number][]?][];
+    note: string;
+    src?: [string, string];
+    retraites?: [number, string, string];
+    autre?: [string, [string, number, [string, number][]?][]];
+  }
 > = {
   "Cotisations sociales": {
     parts: [
@@ -1110,12 +1116,52 @@ export const details: Record<
       ["Taux de 5,5 % : alimentation, livres", 13.1],
       ["Taux de 2,1 % : médicaments remboursés, presse", 0.8],
     ],
-    note: "Le total vient de l’Insee. La répartition est une estimation, d’après ce que rapporte 1 point de chaque taux selon le Trésor.",
+    note: "Le total vient de l’Insee. Le partage par taux est une estimation, d’après ce que rapporte 1 point de chaque taux selon le Trésor. Ménages, entreprises, administrations : parts du Trésor pour 2022. Le détail par achat est notre estimation : dépenses de 2025 selon l’Insee, multipliées par le taux de TVA. Ce sont des ordres de grandeur, à 1 ou 2 milliards près. Les logements sont calculés par différence, à 5 milliards près.",
+    autre: [
+      "La même TVA, par type d’achat",
+      [
+        [
+          "Achats des ménages",
+          135.9,
+          [
+            ["voitures, réparations, péages", 17.5],
+            ["logements neufs et gros travaux", 12.5],
+            ["restaurants et hôtels", 12.1],
+            ["coiffeur, hygiène, bijoux, services", 11.4],
+            ["alimentation", 11.1],
+            ["loisirs, culture, animaux", 11],
+            ["électricité, gaz, chauffage", 9.8],
+            ["téléphone, internet, ordinateurs", 9],
+            ["meubles, appareils, produits ménagers", 8.9],
+            ["carburants", 8.2],
+            ["alcool et tabac", 7.4],
+            ["vêtements et chaussures", 7.3],
+            ["eau, petits travaux, charges", 5.4],
+            ["trains, bus, médicaments, reste", 4.3],
+          ],
+        ],
+        ["Achats des entreprises et associations qui ne récupèrent pas la TVA", 43.5],
+        ["Achats de l’État, des communes, des hôpitaux", 29.4],
+      ],
+    ],
     src: ["FIPECO, d’après le Trésor, 2025", "https://www.fipeco.fr/fiche/La-taxe-sur-la-valeur-ajout%C3%A9e"],
   },
   "Ventes, dividendes…": {
     parts: [
-      ["Ventes de services", 82.6],
+      [
+        "Ventes de services : eau, déchets, loyers, parkings…",
+        82.6,
+        [
+          ["les communes et leurs groupements", 29.1],
+          ["les hôpitaux publics", 17.6],
+          ["les universités, agences et musées de l’État", 10.8],
+          ["les organismes locaux : transports, chambres de commerce…", 8.6],
+          ["l’État", 7.2],
+          ["les syndicats de communes", 4.7],
+          ["la Sécurité sociale", 2.6],
+          ["les départements et les régions", 2],
+        ],
+      ],
       ["Autres versements reçus", 34.5],
       ["Ce que l’État produit pour lui-même (logiciels, recherche…)", 32.8],
       ["Dividendes et revenus proches", 19.5],
@@ -1123,24 +1169,118 @@ export const details: Record<
       ["Intérêts reçus", 3.5],
       ["Subventions reçues", 0.9],
     ],
-    note: "Total de l’Insee : 188,5. Le jeu en compte 1 de moins pour coller au déficit de 152,5.",
+    note: "Ventes de services : ce que le public fait payer à ses clients, ce n’est pas un impôt. Total de l’Insee : 188,5. Le jeu en compte 1 de moins pour coller au déficit de 152,5.",
   },
   "Autres impôts, taxes": {
     parts: [
-      ["Successions et dons", 21.1],
-      ["Assurances et mutuelles", 20.6],
-      ["Achats immobiliers et enregistrements", 20.2],
-      ["Impôts des entreprises (CFE, C3S, CVAE, réseaux)", 19.5],
-      ["Tabac et alcool", 18.7],
-      ["Prélèvement de solidarité", 14.4],
-      ["Remises des laboratoires", 11.6],
-      ["Jeux et paris", 7.4],
-      ["Revenus du capital", 5.3],
-      ["Taxe d’habitation", 2.9],
-      ["Impôt sur la fortune immobilière", 2.7],
-      ["Autres petites taxes", 27.2],
+      [
+        "Épargne et fortune",
+        25.4,
+        [
+          ["prélèvement de solidarité", 14.4],
+          ["prélèvement sur les dividendes et intérêts", 5.3],
+          ["impôt sur la fortune immobilière", 2.7],
+          ["taxe sur les transactions financières", 2.6],
+          ["contribution des hauts revenus", 0.4],
+        ],
+      ],
+      [
+        "Impôts des entreprises",
+        24.2,
+        [
+          ["cotisation foncière", 8.1],
+          ["taxe sur le chiffre d’affaires (C3S)", 5.3],
+          ["cotisation sur la valeur ajoutée", 3.8],
+          ["réseaux d’énergie et de télécoms", 2.3],
+          ["grandes surfaces et bureaux", 2.2],
+          ["chambres de commerce et de métiers", 1.3],
+          ["services numériques et télécoms", 1.1],
+        ],
+      ],
+      [
+        "Héritages et donations",
+        21.1,
+        [
+          ["héritages", 16.1],
+          ["donations", 5],
+        ],
+      ],
+      [
+        "Contrats d’assurance",
+        20.6,
+        [
+          ["assurances auto, habitation…", 12.2],
+          ["mutuelles", 6.6],
+          ["autres contrats", 1.8],
+        ],
+      ],
+      [
+        "Achats immobiliers et actes",
+        20.2,
+        [
+          ["« frais de notaire » versés aux collectivités", 17.7],
+          ["autres droits", 2.5],
+        ],
+      ],
+      [
+        "Tabac et alcool",
+        18.7,
+        [
+          ["tabac", 13.6],
+          ["alcool et autres boissons", 5.1],
+        ],
+      ],
+      [
+        "Laboratoires pharmaceutiques",
+        12.4,
+        [
+          ["remises sur le prix des médicaments", 11.6],
+          ["taxe sur les ventes", 0.8],
+        ],
+      ],
+      [
+        "Jeux et spectacles",
+        8.2,
+        [
+          ["jeux, casinos, paris", 7.4],
+          ["spectacles", 0.8],
+        ],
+      ],
+      [
+        "Véhicules et voyages",
+        7.2,
+        [
+          ["cartes grises", 2.6],
+          ["billets d’avion et autres transports", 2.5],
+          ["véhicules des entreprises", 1.2],
+          ["malus auto", 0.9],
+        ],
+      ],
+      [
+        "Taxes locales",
+        6.1,
+        [
+          ["taxe d’habitation, surtout résidences secondaires", 2.9],
+          ["taxe de séjour", 1.3],
+          ["logement et construction", 1.2],
+          ["équipement local", 0.7],
+        ],
+      ],
+      [
+        "Eau, pollution, climat",
+        5.5,
+        [
+          ["agences de l’eau", 2.2],
+          ["quotas de CO2", 1.5],
+          ["activités polluantes", 1.2],
+          ["protection contre les inondations", 0.6],
+        ],
+      ],
+      ["Octroi de mer, en outre-mer", 1.6],
+      ["Taxes que l’Insee ne détaille pas", 7.1],
+      ["À retirer : impôts sans doute jamais encaissés", -6.7],
     ],
-    note: "Autres petites taxes : véhicules, eau, transactions financières… Elles font 33,9 milliards. L’Insee en retire 6,7 milliards d’impôts et de cotisations qui ne seront sans doute jamais encaissés.",
+    note: "La dernière ligne couvre tous les impôts et les cotisations, pas seulement ceux-ci.",
   },
   "CSG et CRDS": {
     parts: [
@@ -1166,15 +1306,15 @@ export const details: Record<
   },
   "Impôt sur le revenu": {
     parts: [
-      ["Les 10 % les plus aisés", 68],
-      ["Les 10 % suivants (de 10 à 20 %)", 14.4],
-      ["Les 10 % suivants (de 20 à 30 %)", 7.2],
-      ["Les 10 % suivants (de 30 à 40 %)", 3.7],
-      ["Les 10 % suivants (de 40 à 50 %)", 1.3],
-      ["Les 50 % restants, les moins aisés", 0],
+      ["Les 10 % les plus aisés : dès 35 900 €", 68],
+      ["Les 10 % suivants : dès 27 300 €", 14.4],
+      ["Les 10 % suivants : dès 22 800 €", 7.2],
+      ["Les 10 % suivants : dès 19 600 €", 3.7],
+      ["Les 10 % suivants : dès 16 900 €", 1.3],
+      ["Les 50 % restants : moins de 16 900 €", 0],
       ["Crédits d’impôt et différences de comptage", 9],
     ],
-    note: "Les foyers sont classés selon leur revenu par part. La moitié la moins aisée ne paie rien au total : elle reçoit même un peu plus de crédits d’impôt qu’elle ne paie. Calcul : impôt moyen de chaque groupe, multiplié par 4,2 millions de foyers.",
+    note: "Revenu par an et par part (personne seule : 1 part, couple : 2), après l’abattement de 10 % sur les salaires. Seul, 35 900 € font environ 3 300 € nets imposables par mois. Seuils : impôts, revenus de 2024. La moitié la moins aisée reçoit même un peu plus de crédits d’impôt qu’elle ne paie.",
     src: ["Impôts, revenus de 2025, cités par Economie Matin", "https://www.economiematin.fr/?p=241233"],
   },
   "Impôt sur les sociétés": {
@@ -1206,7 +1346,7 @@ export const details: Record<
       ["Garantie des salaires", 1.7],
       ["Autres", 2.9],
     ],
-    note: "",
+    note: "Payées par les employeurs, en plus des cotisations.",
   },
   "Taxe foncière": {
     parts: [
@@ -1237,7 +1377,7 @@ export const details: Record<
       ["Gaz", 3.4],
       ["Autres", 1.0],
     ],
-    note: "Le total vient de l’Insee. Le partage par véhicule est une estimation : litres consommés en 2024, multipliés par la taxe au litre. Pas de chiffre fiable trouvé pour séparer particuliers et professionnels.",
+    note: "Le total vient de l’Insee. Le partage par véhicule est une estimation : litres consommés en 2024, multipliés par la taxe au litre.",
     src: ["Ministère des Transports, 2024", "https://www.statistiques.developpement-durable.gouv.fr/bilan-annuel-des-transports-en-2024"],
   },
   Retraites: {

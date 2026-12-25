@@ -570,6 +570,12 @@ dialog::backdrop {
   margin: 16px 0 4px;
   font-size: 20px;
 }
+#dparts h3 {
+  margin: 16px 0 4px;
+  border-top: 1px solid var(--trait);
+  padding-top: 16px;
+  font-size: 17px;
+}
 #dparts > div {
   padding: 10px 0;
 }
