@@ -21,6 +21,7 @@
           <div><span class="doux">Ce qui sort</span><b class="dp">−1 714</b></div>
         </div>
         <div id="pile"><canvas id="manque"></canvas><canvas id="deux"></canvas></div>
+        <div id="noms"></div>
       </div>
       <button class="grand" id="go">Commencer</button>
     </section>
@@ -66,6 +67,13 @@
       </p>
       <button class="grand" id="reprendre">Changer des pièces</button><button class="grand sec" id="zero">Recommencer</button>
     </section>
+    <dialog id="detail">
+      <h2 id="dnom" tabindex="-1" autofocus></h2>
+      <div id="dparts"></div>
+      <p class="doux" id="dnote"></p>
+      <p class="doux"><a id="dsource" target="_blank" rel="noopener">Insee, comptes de 2025</a></p>
+      <button class="grand sec" id="dfermer">Fermer</button>
+    </dialog>
     <canvas id="main" hidden></canvas>
     <script type="module" src="app.js"></script>
   </body>

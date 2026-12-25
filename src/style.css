@@ -353,15 +353,14 @@ button {
   }
   #garde .cols > div {
     position: absolute;
-    top: 0;
-    right: 100%;
-    margin: 0 24px;
+    bottom: calc(100% + 8px);
+    right: calc(100% + 10px);
     white-space: nowrap;
     text-align: right;
   }
   #garde .cols > div:last-child {
     right: auto;
-    left: 100%;
+    left: calc(100% + 10px);
     text-align: left;
   }
   #garde .cols b {
@@ -401,4 +400,84 @@ button {
 }
 .valeurs b {
   display: block;
+}
+#deux.vise {
+  cursor: pointer;
+}
+.nom {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.nom.gauche {
+  flex-direction: row-reverse;
+}
+.nom i {
+  width: 12px;
+  height: 12px;
+}
+.nom.gauche i {
+  border-radius: 50%;
+}
+span.nom i {
+  border: 2px solid var(--rec);
+}
+.nom b {
+  font-variant-numeric: tabular-nums;
+}
+.nom.pale {
+  opacity: 0.4;
+}
+button.nom:hover {
+  text-decoration: underline;
+}
+dialog {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  max-height: 85dvh;
+  margin: auto auto 0;
+  padding: 4px 20px calc(16px + env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: 16px 16px 0 0;
+  background: var(--carte);
+  color: var(--encre);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+#dsource {
+  color: inherit;
+}
+#detail h2 {
+  outline: none;
+  margin: 16px 0 4px;
+  font-size: 20px;
+}
+#dparts > div {
+  padding: 10px 0;
+}
+#dparts > div > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+#dparts b {
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 960px) {
+  dialog {
+    margin: auto;
+    border-radius: 16px;
+  }
 }

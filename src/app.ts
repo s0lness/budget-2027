@@ -1,4 +1,18 @@
-import { DEPENSES, entrees, origines, P, PIB, pieces, RECETTES, sorties, TROU, type Groupe, type Origine, type Piece } from "./donnees";
+import {
+  DEPENSES,
+  details,
+  entrees,
+  origines,
+  P,
+  PIB,
+  pieces,
+  RECETTES,
+  sorties,
+  TROU,
+  type Groupe,
+  type Origine,
+  type Piece,
+} from "./donnees";
 
 type Point = [number, number];
 type Case = { id: string; cle: string };
@@ -557,15 +571,114 @@ function jeton(x: CanvasRenderingContext2D, X: number, Y: number, c: number, col
 }
 function grille(): [number, number] {
   if (!bureau.matches) return [24, Math.floor(((W() - 12) / 2 / 24) * 10) / 10];
-  const large = (Math.min(1500, largeur()) - 360) / 2,
+  const large = (Math.min(1500, largeur()) - 540) / 2,
     haut = innerHeight - 256;
-  let mieux: [number, number] = [24, 6];
+  let mieux: [number, number] = [24, 5];
   for (let n = 24; n <= 80; n++) {
     const c = Math.floor(Math.min(large / n, haut / Math.ceil(DEPENSES / n)) * 10) / 10;
     if (c > mieux[1]) mieux = [n, c];
   }
   return mieux;
 }
+type Zone = { nom: string; v: number; col: string; rond: boolean; a: number; b: number };
+let zones: Zone[] = [],
+  vise = "",
+  maille = { n: 1, c: 1, h: 0, w: 0 };
+function sous(e: MouseEvent) {
+  const r = $("deux").getBoundingClientRect(),
+    { n, c, h, w } = maille,
+    X = e.clientX - r.left,
+    droite = X >= w - n * c,
+    col = Math.floor((X - (droite ? w - n * c : 0)) / c),
+    i = Math.floor((h - (e.clientY - r.top)) / c) * n + col;
+  return col < 0 || col >= n ? undefined : zones.find((z) => z.rond !== droite && i >= z.a && i < z.b);
+}
+function viser(nom: string) {
+  if (nom === vise) return;
+  vise = nom;
+  deux();
+}
+function noms() {
+  const { n, c, h, w } = maille;
+  $("noms").replaceChildren(
+    ...[true, false].flatMap((rond) => {
+      const l = zones.filter((z) => z.rond === rond).reverse(),
+        pas = Math.min(30, h / (l.length + 1)),
+        y = l.map((z) => h - ((z.a + z.b) / 2 / n) * c);
+      if (rond) {
+        l.unshift({ nom: "Il manque", v: TROU, col: "", rond, a: 0, b: 0 });
+        y.unshift(h - ((RECETTES + DEPENSES) / 2 / n) * c);
+      }
+      y[0] = Math.max(y[0], pas / 2);
+      for (let i = 1; i < y.length; i++) y[i] = Math.max(y[i], y[i - 1] + pas);
+      return l.map((z, i) => {
+        const b = document.createElement(z.col ? "button" : "span"),
+          pion = document.createElement("i"),
+          montant = document.createElement("b");
+        b.className = rond ? "nom gauche" : "nom";
+        b.dataset.nom = z.nom;
+        montant.textContent = z.col ? f(Math.round(z.v)) : f(z.v);
+        pion.style.background = z.col;
+        b.append(pion, montant, z.nom);
+        b.style.top = y[i] - 15 + "px";
+        b.style[rond ? "right" : "left"] = w + 10 + "px";
+        return b;
+      });
+    }),
+  );
+}
+function ouvrir(z: Zone) {
+  const d = $<HTMLDialogElement>("detail"),
+    { parts, note } = details[z.nom];
+  $("dnom").textContent = `${z.nom} : ${f(z.v)} milliards`;
+  $("dnote").textContent = note;
+  $("dnote").hidden = !note;
+  $<HTMLAnchorElement>("dsource").href = "https://www.insee.fr/fr/statistiques/" + (z.rond ? "8988845" : "8988847");
+  d.showModal();
+  const large = $("dparts").clientWidth,
+    c = 9,
+    n = Math.floor(large / c);
+  $("dparts").replaceChildren(
+    ...parts.map(([nom, v]) => {
+      const bloc = document.createElement("div"),
+        tete = document.createElement("div"),
+        titre = document.createElement("span"),
+        montant = document.createElement("b"),
+        dessin = document.createElement("canvas"),
+        k = Math.max(1, Math.round(v)),
+        x = toile(dessin, large, Math.ceil(k / n) * c);
+      for (let i = 0; i < k; i++) jeton(x, (i % n) * c, Math.floor(i / n) * c, c, z.col, z.rond);
+      titre.textContent = nom;
+      montant.textContent = f(v);
+      tete.append(titre, montant);
+      bloc.append(tete, dessin);
+      return bloc;
+    }),
+  );
+  d.scrollTop = 0;
+}
+$("dfermer").onclick = () => $<HTMLDialogElement>("detail").close();
+$("detail").onclick = (e) => {
+  if (e.target === $("detail")) $<HTMLDialogElement>("detail").close();
+};
+$("deux").onpointermove = (e) => {
+  if (e.pointerType !== "mouse") return;
+  const z = sous(e);
+  $("deux").classList.toggle("vise", !!z);
+  viser(z?.nom || "");
+};
+$("deux").onpointerleave = () => viser("");
+$("deux").onclick = (e) => {
+  const z = sous(e);
+  if (z) ouvrir(z);
+};
+const nomme = (e: Event) => (e.target as Element).closest<HTMLElement>("button.nom")?.dataset.nom || "";
+$("noms").onpointerover = (e) => viser(nomme(e));
+$("noms").onpointerleave = () => viser("");
+$("noms").onclick = (e) => {
+  const z = zones.find((z) => z.nom === nomme(e));
+  if (z) ouvrir(z);
+};
 function deux() {
   const [n, c] = grille(),
     rangs = Math.ceil(DEPENSES / n),
@@ -576,6 +689,9 @@ function deux() {
     x = toile($<HTMLCanvasElement>("deux"), w, h),
     e = Math.round(RECETTES),
     fin = Math.round(DEPENSES);
+  const change = maille.w !== w || maille.h !== h || !zones.length;
+  maille = { n, c, h, w };
+  zones = [];
   const coin = (i: number): Point => [(i % n) * c, h - (Math.floor(i / n) + 1) * c];
   const orange = css("--rec");
   for (let i = e; i < fin; i++) {
@@ -600,12 +716,16 @@ function deux() {
     for (const [nom, v, col] of blocs) {
       const a = i;
       s += v;
+      x.globalAlpha = vise && vise !== nom ? 0.25 : 1;
       for (; i < Math.min(total, Math.round(s)); i++) {
         const [X, Y] = coin(i);
         jeton(x, gauche + X, Y, c, col, !gauche);
       }
       noms.push([nom, f(Math.round(v)), (a + i) / 2]);
+      zones.push({ nom, v, col, rond: !gauche, a, b: i });
     }
+    x.globalAlpha = 1;
+    if (bureau.matches) return;
     for (const [nom, v, m] of noms) {
       mot(nom, gauche + 3, m);
       mot(v, gauche + n * c - x.measureText(v).width - 12, m);
@@ -613,7 +733,10 @@ function deux() {
   };
   colonne(0, entrees, e);
   colonne(w - n * c, sorties, fin);
-  mot("Il manque 152,5", 3, (e + fin) / 2);
+  if (!bureau.matches) mot("Il manque 152,5", 3, (e + fin) / 2);
+  if (bureau.matches ? change || !$("noms").childElementCount : $("noms").childElementCount)
+    bureau.matches ? noms() : $("noms").replaceChildren();
+  document.querySelectorAll<HTMLElement>(".nom").forEach((b) => b.classList.toggle("pale", !!vise && b.dataset.nom !== vise));
 }
 function apres() {
   const [o, k] = [ordre, couts],

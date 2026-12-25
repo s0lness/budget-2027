@@ -827,3 +827,189 @@ for (const p of pieces)
     const q = P[c]!;
     if (!q.contre?.includes(p.id)) q.contre = [...(q.contre || []), p.id];
   }
+export const details: Record<string, { parts: [string, number][]; note: string }> = {
+  "Cotisations sociales": {
+    parts: [
+      ["Cotisations versées", 446.3],
+      ["Retraites et aides payées directement par l’employeur public", 52.4],
+    ],
+    note: "",
+  },
+  TVA: { parts: [["TVA", 208.8]], note: "L’Insee ne la détaille pas dans ce tableau." },
+  "Ventes, dividendes…": {
+    parts: [
+      ["Ventes de services", 82.6],
+      ["Autres versements reçus", 34.5],
+      ["Ce que l’État produit pour lui-même (logiciels, recherche…)", 32.8],
+      ["Dividendes et revenus proches", 19.5],
+      ["Part payée par les usagers", 14.7],
+      ["Intérêts reçus", 3.5],
+      ["Subventions reçues", 0.9],
+    ],
+    note: "Total de l’Insee : 188,5. Le jeu en compte 1 de moins pour coller au déficit de 152,5.",
+  },
+  "Autres impôts, taxes": {
+    parts: [
+      ["Successions et dons", 21.1],
+      ["Assurances et mutuelles", 20.6],
+      ["Achats immobiliers et enregistrements", 20.2],
+      ["Impôts des entreprises (CFE, C3S, CVAE, réseaux)", 19.5],
+      ["Tabac et alcool", 18.7],
+      ["Prélèvement de solidarité", 14.4],
+      ["Remises des laboratoires", 11.6],
+      ["Jeux et paris", 7.4],
+      ["Revenus du capital", 5.3],
+      ["Droits de douane", 3.6],
+      ["Audiovisuel public", 3.1],
+      ["Taxe d’habitation", 2.9],
+      ["Impôt sur la fortune immobilière", 2.7],
+      ["Autres, moins les impôts jamais payés", 20.6],
+    ],
+    note: "",
+  },
+  "CSG et CRDS": {
+    parts: [
+      ["CSG", 156.6],
+      ["CRDS", 9.3],
+    ],
+    note: "",
+  },
+  "Impôt sur le revenu": {
+    parts: [["Impôt sur le revenu", 103.6]],
+    note: "Avant crédits d’impôt : 9,3 milliards sont ensuite déduits ou rendus.",
+  },
+  "Impôt sur les sociétés": {
+    parts: [
+      ["Impôt sur les sociétés", 69.5],
+      ["Surtaxe des grandes entreprises", 7.5],
+      ["Contribution sociale sur les bénéfices", 1.2],
+    ],
+    note: "Avant crédits d’impôt : 10,1 milliards sont ensuite déduits ou rendus.",
+  },
+  "Taxes sur les salaires": {
+    parts: [
+      ["Taxe sur les salaires", 17.6],
+      ["Transports en commun (versement mobilité)", 12.8],
+      ["Formation et apprentissage", 11.6],
+      ["Forfait social", 6.6],
+      ["Logement", 4.5],
+      ["Autonomie", 2.5],
+      ["Garantie des salaires", 1.7],
+      ["Autres", 2.9],
+    ],
+    note: "",
+  },
+  "Taxe foncière": {
+    parts: [
+      ["Payée par les ménages", 27.0],
+      ["Payée par les autres propriétaires", 17.2],
+    ],
+    note: "",
+  },
+  "Énergie, carburants": {
+    parts: [
+      ["Carburants et produits pétroliers", 30.5],
+      ["Électricité", 8.3],
+      ["Gaz", 3.4],
+      ["Autres", 1.0],
+    ],
+    note: "",
+  },
+  Retraites: {
+    parts: [
+      ["Retraites et aide aux personnes âgées", 405.9],
+      ["Réversion et veuvage", 41.5],
+    ],
+    note: "",
+  },
+  "Autres aides": {
+    parts: [
+      ["Arrêts maladie, invalidité, handicap", 90.7],
+      ["Famille", 67.5],
+      ["Chômage", 48.1],
+      ["Pauvreté (RSA…)", 36.0],
+      ["Aides au logement", 21.4],
+      ["Autres", 3.8],
+    ],
+    note: "",
+  },
+  Santé: {
+    parts: [
+      ["Hôpitaux", 111.8],
+      ["Soins de ville", 94.3],
+      ["Médicaments et matériel", 45.5],
+      ["Santé publique", 7.9],
+      ["Recherche", 6.8],
+      ["Autres", 1.3],
+    ],
+    note: "",
+  },
+  "Économie, transports": {
+    parts: [
+      ["Transports", 64.7],
+      ["Aide à l’économie et à l’emploi", 41.5],
+      ["Recherche", 22.1],
+      ["Énergie", 18.5],
+      ["Commerce, tourisme et autres activités", 10.8],
+      ["Agriculture, forêt, pêche", 5.6],
+      ["Autres", 5.5],
+    ],
+    note: "",
+  },
+  "École, université": {
+    parts: [
+      ["Collège et lycée", 62.8],
+      ["Maternelle et primaire", 42.8],
+      ["Services autour de l’école", 20.8],
+      ["Enseignement supérieur", 14.0],
+      ["Formation sans niveau précis", 8.5],
+      ["Autres", 0.6],
+    ],
+    note: "",
+  },
+  Administration: {
+    parts: [
+      ["Services généraux", 54.2],
+      ["Pouvoirs publics, impôts, diplomatie", 42.2],
+      ["Recherche fondamentale", 20.6],
+      ["Aide aux autres pays", 5.3],
+      ["Autres", 0.7],
+    ],
+    note: "",
+  },
+  "Logement, culture…": {
+    parts: [
+      ["Équipements collectifs", 26.4],
+      ["Culture", 19.3],
+      ["Déchets", 16.4],
+      ["Sport et loisirs", 15.7],
+      ["Logement", 9.5],
+      ["Pollution, nature et autre environnement", 7.6],
+      ["Télévision, radio, édition", 7.5],
+      ["Eaux usées", 5.3],
+      ["Eau potable", 3.0],
+      ["Autres", 4.6],
+    ],
+    note: "",
+  },
+  "Intérêts de la dette": { parts: [["Intérêts de la dette", 65.1]], note: "L’Insee ne les détaille pas dans ce tableau." },
+  Défense: {
+    parts: [
+      ["Armées", 50.0],
+      ["Aide militaire à l’étranger", 1.8],
+      ["Recherche", 1.7],
+      ["Autres", 3.1],
+    ],
+    note: "",
+  },
+  "Police, justice, pompiers": {
+    parts: [
+      ["Police", 28.8],
+      ["Tribunaux", 8.7],
+      ["Pompiers et secours", 8.1],
+      ["Prisons", 5.3],
+      ["Autres", 2.2],
+    ],
+    note: "",
+  },
+};
