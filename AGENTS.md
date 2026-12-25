@@ -65,7 +65,7 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
   d'argent, école. Électricité 18,3 % et gaz 18,7 % (abonnement à 5,5 % jusqu'en juillet 2025), 60 % des sucreries à 20 %, restaurants 11 %.
   Total 123,4 ; logements neufs et gros travaux par différence.
 - Mesures partagées avec `~/projects/2027` (Sylve, 25/12/2026) : `pieces` est la référence, l'autre dépôt en garde une copie. Garder `id`, `v`, `g`,
-  `dit`, `src` stables, et relancer le build de `2027` après tout changement de montant. Aucun lien visible entre les deux sites.
+  `dit`, `src` stables, et lancer `bun mesures.ts` dans `2027` après tout changement de montant. Aucun lien visible entre les deux sites.
 - Marges : 2 points sur les 41 % déplacent chaque taille de 3 à 4 milliards ; sans aucun remboursement, les camions paieraient 5,3 et non 3,9.
 - Au doigt, la croix est au coin de la bulle : sur la pièce, elle recouvrait les petits carrés et retoucher une pièce la supprimait (25/12/2026).
 - Au toucher, la croix apparaît sous le doigt et recevait le même toucher : elle n'agit que si l'appui a commencé sur elle.
