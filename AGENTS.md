@@ -30,4 +30,6 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
   `no-transform` empêche Cloudflare d'insérer sa mesure d'audience.
 - Les couleurs des canvas viennent du CSS : premier dessin à `load`, jamais avant. Safari lance le script avant que la feuille de style
   soit là, et tout sortait en noir (vu par Sylve sur iPhone, 25/12/2026).
+- Au chargement, Safari peut annoncer une largeur nulle et `devicePixelRatio` à 1 : sur écran tactile, `toile` dessine toujours en 3x au moins, sinon tout
+  est flou (vu par Sylve sur iPhone, 25/12/2026).
 - La sonde flicker ne juge pas les canvas : regarder la boîte sur des captures.

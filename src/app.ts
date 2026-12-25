@@ -47,7 +47,7 @@ let remplace: { id: string; texte: string } | null = null,
   t0 = 0,
   boucle = 0;
 const toile = (c: HTMLCanvasElement, w: number, h: number) => {
-  const d = devicePixelRatio || 1;
+  const d = Math.max(matchMedia("(pointer:coarse)").matches ? 3 : 1, devicePixelRatio);
   c.width = Math.round(w * d);
   c.height = Math.round(h * d);
   c.style.width = w + "px";
