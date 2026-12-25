@@ -688,7 +688,44 @@ function jeton(x: CanvasRenderingContext2D, X: number, Y: number, c: number, col
     x.fill();
   }
 }
+type Bloc = [string, number, string];
+type Colonne = { n: number; c: number; X: number };
+const essai = Number(new URLSearchParams(location.search).get("essai")),
+  piste = () => (bureau.matches ? 0 : essai),
+  BANDE = 26,
+  PAR_BANDE = 10,
+  groupes: [string, string, string[]][] = [
+    ["Autres impôts, taxes", "#b48ae0", ["Autres impôts, taxes", "Taxes sur les salaires", "Taxe foncière", "Énergie, carburants"]],
+    ["Aides, chômage", "#8450a8", ["Arrêts maladie, handicap", "Famille", "RSA, aides au loyer", "Chômage"]],
+    ["École, recherche", "#2b5db3", ["École, université", "Recherche"]],
+    ["État, mairies", "#1f7a6d", ["Mairies, régions", "Services de l’État", "Europe, autres pays"]],
+    ["Cadre de vie", "#a5502c", ["Culture, sport, médias", "Construction, éclairage", "Environnement, déchets"]],
+    ["Police, défense", "#e8789f", ["Défense", "Police, justice, pompiers"]],
+  ],
+  membres = (nom: string) => groupes.find((g) => g[0] === nom)?.[2] ?? [],
+  regrouper = (blocs: Bloc[]) =>
+    blocs.flatMap((b): Bloc[] => {
+      const g = groupes.find((g) => g[2].includes(b[0]));
+      if (!g) return [b];
+      return g[2][0] === b[0] ? [[g[0], blocs.filter((x) => g[2].includes(x[0])).reduce((s, x) => s + x[1], 0), g[1]]] : [];
+    }),
+  contenu = (nom: string): (typeof details)[string] =>
+    piste() === 2 && membres(nom).length
+      ? { parts: [...entrees, ...sorties].filter((b) => membres(nom).includes(b[0])).map(([n, v]) => [n, v]), note: "" }
+      : details[nom];
+let entreVue = false,
+  vu: [number, number] = [0, 0];
+function hautPile() {
+  vu = [innerWidth, vu[0] === innerWidth ? Math.min(vu[1], innerHeight) : innerHeight];
+  return Math.max(420, Math.min(640, vu[1] - $("pile").offsetTop - 90));
+}
 function grille(): [number, number] {
+  if (piste() === 1) return [16, Math.floor((hautPile() / Math.ceil(DEPENSES / 16)) * 10) / 10];
+  if (piste() === 2) {
+    const large = (W() - 12) / 2,
+      n = Math.round(Math.sqrt((DEPENSES * large) / hautPile()));
+    return [n, Math.floor((large / n) * 10) / 10];
+  }
   if (!bureau.matches) return [24, Math.floor(((W() - 12) / 2 / 24) * 10) / 10];
   const large = (Math.min(1500, largeur()) - 540) / 2,
     haut = innerHeight - 206;
@@ -701,7 +738,7 @@ function grille(): [number, number] {
 }
 type Zone = { nom: string; v: number; col: string; rond: boolean; a: number; b: number };
 type Jeton = { X: number; Y: number; c: number; a: number; col: string; rond: boolean; trait: number; zone: string };
-type Etiquette = { y: number; v: number; rond: boolean };
+type Etiquette = { y: number; m: number; v: number; rond: boolean };
 type Scene = { jetons: Map<string, Jeton>; noms: Map<string, Etiquette>; haut: number };
 type Cale = { el: HTMLElement; k: number; m: number; trait: number; dont: boolean };
 const MANQUE = "Il manque";
@@ -718,7 +755,8 @@ let zones: Zone[] = [],
   ouvert = "",
   vue: Scene | null = null,
   image = 0,
-  maille = { n: 1, c: 1, h: 0, w: 0, marge: 0, corps: 11, coupe: 0, place: 0, propre: 0, autre: 0 };
+  maille = { n: 1, c: 1, h: 0, w: 0, marge: 0, corps: 11, coupe: 0, place: 0, propre: 0, autre: 0 },
+  colonnes: Colonne[] = [];
 const zoneOuverte = () => zones.find((z) => z.nom === ouvert),
   coupee = (rond: boolean) => {
     const z = zoneOuverte();
@@ -727,10 +765,11 @@ const zoneOuverte = () => zones.find((z) => z.nom === ouvert),
   decalage = (rond: boolean) => (zoneOuverte()?.rond === rond ? maille.propre : maille.autre);
 function sous(e: MouseEvent) {
   const r = $("deux").getBoundingClientRect(),
-    { n, c, h, w, marge, coupe, place } = maille,
+    { h, marge, coupe, place } = maille,
     X = e.clientX - r.left - marge,
-    droite = X >= w - n * c,
-    col = Math.floor((X - (droite ? w - n * c : 0)) / c);
+    droite = X >= colonnes[0].X,
+    { n, c, X: gauche } = colonnes[+!droite],
+    col = Math.floor((X - gauche) / c);
   let Y = e.clientY - r.top;
   if (coupee(!droite) && Y >= coupe) {
     if (Y < coupe + place) return;
@@ -760,17 +799,19 @@ function caler(y: number[], pas: number, h: number) {
   return y;
 }
 function etiquettes(rond: boolean) {
-  const { n, c, h, corps, coupe, place } = maille,
+  if (piste() === 1 && rond !== entreVue) return [];
+  const { h, corps, coupe, place } = maille,
+    { n, c } = colonnes[+rond],
     milieu = (z: { a: number; b: number }) => h - ((z.a + z.b) / 2 / n) * c,
     l = zones.filter((z) => z.rond === rond && z.nom !== ouvert).reverse();
   if (rond) l.unshift({ nom: MANQUE, v: TROU, col: "", rond, a: Math.round(RECETTES), b: Math.round(DEPENSES) });
-  const pas = bureau.matches ? Math.min(24, h / (l.length + 1)) : corps + 3.5,
+  const pas = bureau.matches ? Math.min(24, h / (l.length + 1)) : piste() === 1 ? 19 : corps + 3.5,
     ranger = (l: Zone[], de: number, a: number, plus: number) =>
       caler(
         l.map((z) => milieu(z) + plus - de),
         Math.min(pas, (a - de) / Math.max(1, l.length)),
         a - de,
-      ).map((y, i): [string, Etiquette] => [l[i].nom, { y: y + de, v: l[i].v, rond }]);
+      ).map((y, i): [string, Etiquette] => [l[i].nom, { y: y + de, m: milieu(l[i]) + plus, v: l[i].v, rond }]);
   if (!coupee(rond)) return ranger(l, 0, h, 0);
   const plus = decalage(rond),
     dessus = l.filter((z) => milieu(z) < coupe).length,
@@ -778,7 +819,7 @@ function etiquettes(rond: boolean) {
   return [...ranger(l.slice(0, k), 0, coupe, 0), ...ranger(l.slice(k), coupe + place, h + plus, plus)];
 }
 function remplir(z: Zone, large: number, c: number) {
-  const { parts, note, src, retraites, autre } = details[z.nom];
+  const { parts, note, src, retraites, autre } = contenu(z.nom);
   $("dnom").textContent = `${z.nom} : ${pourcent ? `${part(z.v, z.rond)} des ${z.rond ? "recettes" : "dépenses"}` : f(z.v) + " milliards"}`;
   $("dnote").textContent = note;
   $("dnote").hidden = !note;
@@ -824,16 +865,27 @@ function remplir(z: Zone, large: number, c: number) {
   }
 }
 function composer(): Scene {
+  document.body.dataset.piste = String(piste());
   const [n, c] = grille(),
     w = bureau.matches ? 2 * n * c + 24 : W(),
     h = Math.ceil(DEPENSES / n) * c,
     marge = bureau.matches ? Math.max(0, 380 - n * c) : 0,
-    corps = Math.min(16, Math.max(11, Math.floor(((43 / n) * c) / 1.3)));
+    corps = piste() ? 14 : Math.min(16, Math.max(11, Math.floor(((43 / n) * c) / 1.3)));
   maille = { n, c, h, w, marge, corps, coupe: 0, place: 0, propre: 0, autre: 0 };
+  colonnes = [
+    { n, c, X: w - n * c },
+    { n, c, X: 0 },
+  ];
+  if (piste() === 1) {
+    const fine = (c * PAR_BANDE) / n;
+    colonnes[+entreVue] = { n, c, X: entreVue ? 0 : BANDE + 12 };
+    colonnes[+!entreVue] = { n: PAR_BANDE, c: fine, X: entreVue ? w - fine * PAR_BANDE : 0 };
+  }
+  $("garde").dataset.actif = entreVue ? "entre" : "sort";
   zones = [];
   for (const [blocs, total, rond] of [
-    [entrees, RECETTES, true],
-    [sorties, DEPENSES, false],
+    [piste() === 2 ? regrouper(entrees) : entrees, RECETTES, true],
+    [piste() === 2 ? regrouper(sorties) : sorties, DEPENSES, false],
   ] as const) {
     let s = 0,
       a = 0;
@@ -861,18 +913,18 @@ function composer(): Scene {
     maille.autre = bureau.matches ? 0 : maille.place;
   }
   const jetons = new Map<string, Jeton>(),
-    rang = z ? Math.floor(z.b / n) : 0,
     poser = (i: number, col: string, rond: boolean, zone: string, trait = 0) => {
-      const r = Math.floor(i / n),
-        bas = coupee(rond) && (z!.rond === rond ? i < z!.a : r < rang);
+      const { n, c, X } = colonnes[+rond],
+        r = Math.floor(i / n),
+        bas = coupee(rond) && (z!.rond === rond ? i < z!.a : h - (r + 0.5) * c > maille.coupe);
       jetons.set((rond ? "e" : "s") + i, {
-        X: (rond ? 0 : w - n * c) + (i % n) * c,
+        X: X + (i % n) * c,
         Y: h - (r + 1) * c + (bas ? decalage(rond) : 0),
         c,
         a: 1,
         col,
         rond,
-        trait,
+        trait: Math.min(trait, c / 4),
         zone,
       });
     };
@@ -901,6 +953,7 @@ function composer(): Scene {
 }
 function tracer({ jetons, noms, haut }: Scene) {
   const { n, c, w, marge, corps } = maille,
+    cote = piste() === 1,
     fond = $<HTMLCanvasElement>("manque"),
     devant = $<HTMLCanvasElement>("deux"),
     vide = toile(fond, w + 2 * marge, haut),
@@ -915,7 +968,7 @@ function tracer({ jetons, noms, haut }: Scene) {
     if (ou.globalAlpha > 0.01) jeton(ou, j.X, j.Y, j.c, j.col, j.rond, j.trait);
   }
   x.globalAlpha = 1;
-  if (bureau.matches) {
+  if (bureau.matches || cote) {
     if (!$("noms").childElementCount) nommer();
     for (const b of $("noms").children as Iterable<HTMLElement> & HTMLCollection) {
       const e = noms.get(b.dataset.nom!);
@@ -923,7 +976,21 @@ function tracer({ jetons, noms, haut }: Scene) {
       b.classList.toggle("pale", !!vise && b.dataset.nom !== vise);
       if (!e) continue;
       b.style.top = e.y - 12 + "px";
-      b.style[e.rond ? "right" : "left"] = w + 10 + "px";
+      if (!cote) {
+        b.style[e.rond ? "right" : "left"] = w + 10 + "px";
+        continue;
+      }
+      const bord = colonnes[+entreVue].X + n * c,
+        z = zones.find((z) => z.nom === b.dataset.nom);
+      b.style.left = bord + 24 + "px";
+      b.style.width = (entreVue ? w - BANDE - 12 : w) - bord - 24 + "px";
+      x.strokeStyle = z?.col ?? css("--manque");
+      x.lineWidth = 1.5;
+      x.globalAlpha = Number($("noms").style.opacity || 1);
+      x.beginPath();
+      x.moveTo(bord + 2, e.m);
+      x.lineTo(bord + 20, e.y);
+      x.stroke();
     }
     return;
   }
@@ -932,7 +999,7 @@ function tracer({ jetons, noms, haut }: Scene) {
   x.textBaseline = "middle";
   const mot = (t: string, X: number, y: number, max = 999) => {
     const l = Math.min(max, x.measureText(t).width);
-    x.fillStyle = "rgba(20,19,17,.78)";
+    x.fillStyle = piste() ? "rgba(20,19,17,.94)" : "rgba(20,19,17,.78)";
     x.beginPath();
     x.roundRect(X, y - corps / 2 - 1.5, l + 8, corps + 3, 4);
     x.fill();
@@ -940,7 +1007,7 @@ function tracer({ jetons, noms, haut }: Scene) {
     x.fillText(t, X + 4, y + 0.5, l);
   };
   for (const [nom, { y, v, rond }] of noms) {
-    const gauche = rond ? 0 : w - n * c,
+    const gauche = colonnes[+rond].X,
       montant = etiquette(nom, v, rond);
     if (nom === MANQUE) mot(`${nom} ${montant}`, 3, y, n * c - 14);
     else {
@@ -951,21 +1018,19 @@ function tracer({ jetons, noms, haut }: Scene) {
 }
 function nommer() {
   $("noms").replaceChildren(
-    ...[
-      { nom: MANQUE, v: TROU, col: "", rond: true },
-      ...zones.filter((z) => z.rond).reverse(),
-      ...zones.filter((z) => !z.rond).reverse(),
-    ].map(({ nom, v, col, rond }) => {
-      const b = document.createElement(col ? "button" : "span"),
-        pion = document.createElement("i"),
-        montant = document.createElement("b");
-      b.className = rond ? "nom gauche" : "nom";
-      b.dataset.nom = nom;
-      montant.textContent = etiquette(nom, v, rond);
-      pion.style.background = col;
-      b.append(pion, montant, nom);
-      return b;
-    }),
+    ...[{ nom: MANQUE, v: TROU, col: "", rond: true }, ...zones.filter((z) => z.rond).reverse(), ...zones.filter((z) => !z.rond).reverse()]
+      .filter((z) => piste() !== 1 || z.rond === entreVue)
+      .map(({ nom, v, col, rond }) => {
+        const b = document.createElement(col ? "button" : "span"),
+          pion = document.createElement("i"),
+          montant = document.createElement("b");
+        b.className = rond ? "nom gauche" : "nom";
+        b.dataset.nom = nom;
+        montant.textContent = etiquette(nom, v, rond);
+        pion.style.background = col;
+        b.append(pion, montant, nom);
+        return b;
+      }),
   );
 }
 function deux() {
@@ -973,9 +1038,10 @@ function deux() {
   image = 0;
   vue = composer();
   $("detail").style.opacity = "";
+  $("noms").style.opacity = "";
   tracer(vue);
 }
-function ouvrir(nom: string) {
+function ouvrir(nom: string, bascule = false) {
   const avant = vue!,
     quitte = ouvert,
     clavier = !!document.activeElement?.matches("button:focus-visible"),
@@ -986,6 +1052,10 @@ function ouvrir(nom: string) {
   cancelAnimationFrame(image);
   ouvert = nom;
   vise = "";
+  if (bascule) {
+    entreVue = !entreVue;
+    $("noms").replaceChildren();
+  }
   $("deux").classList.remove("vise");
   const but = composer();
   let y1 = y0;
@@ -994,7 +1064,7 @@ function ouvrir(nom: string) {
     y1 = haut < y0 ? haut : y0 + Math.min(haut - y0, Math.max(0, haut + 28 + maille.place - y0 - innerHeight));
     if (clavier) $("dfermer").focus({ preventScroll: true });
   } else {
-    if (ancien < y0) y1 = Math.max(0, ancien - 100);
+    if (quitte && ancien < y0) y1 = Math.max(0, ancien - 100);
     const nom = [...$("noms").children].find((b) => (b as HTMLElement).dataset.nom === quitte) as HTMLElement | undefined;
     if (clavier && nom) {
       nom.style.visibility = "";
@@ -1017,12 +1087,21 @@ function ouvrir(nom: string) {
           ? but
           : {
               jetons: new Map(
-                jetons.map(([k, a, b]) => [k, { ...b, X: entre(a.X, b.X), Y: entre(a.Y, b.Y), c: entre(a.c, b.c), a: entre(a.a, b.a) }]),
+                jetons.map(([k, a, b]) => [
+                  k,
+                  { ...b, X: entre(a.X, b.X), Y: entre(a.Y, b.Y), c: entre(a.c, b.c), a: entre(a.a, b.a), trait: entre(a.trait, b.trait) },
+                ]),
               ),
-              noms: new Map([...but.noms].map(([k, b]) => [k, { ...b, y: entre(avant.noms.get(k)?.y ?? b.y, b.y) }])),
+              noms: new Map(
+                [...but.noms].map(([k, b]) => [
+                  k,
+                  { ...b, y: entre(avant.noms.get(k)?.y ?? b.y, b.y), m: entre(avant.noms.get(k)?.m ?? b.m, b.m) },
+                ]),
+              ),
               haut: entre(avant.haut, but.haut),
             };
       $("detail").style.opacity = String(Math.max(0, q * 2 - 1));
+      if (bascule) $("noms").style.opacity = String(Math.max(0, q * 2 - 1));
       tracer(vue);
       if (y1 !== y0) scrollTo(0, entre(y0, y1));
       image = q < 1 ? requestAnimationFrame(pas) : 0;
@@ -1044,11 +1123,20 @@ $("deux").onpointermove = (e) => {
 };
 $("deux").onpointerleave = () => viser("");
 const nomme = (e: Event) => (e.target as Element).closest<HTMLElement>("button.nom")?.dataset.nom || "";
-$("noms").onpointerover = (e) => viser(nomme(e));
+$("noms").onpointerover = (e) => {
+  if (e.pointerType === "mouse" && !image) viser(nomme(e));
+};
 $("noms").onpointerleave = () => viser("");
 $("vue1").onclick = (e) => {
   const cible = e.target as Element;
   if (cible.closest("#detail, #go, #unite")) return;
+  if (piste() === 1) {
+    const tete = cible.closest(".cols > div"),
+      X = e.clientX - $("deux").getBoundingClientRect().left,
+      bande = colonnes[+!entreVue].X;
+    if (tete ? !!tete.previousElementSibling === entreVue : cible === $("deux") && X > bande - 8 && X < bande + BANDE + 8)
+      return ouvrir("", true);
+  }
   const nom = cible === $("deux") ? sous(e)?.nom || "" : nomme(e);
   if (nom !== ouvert) ouvrir(nom);
 };

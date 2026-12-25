@@ -647,3 +647,29 @@ dialog::backdrop {
     border-radius: 16px;
   }
 }
+[data-piste="1"] .cols {
+  gap: 8px;
+  margin: 12px 72px 12px 0;
+}
+[data-piste="1"] .cols > div {
+  padding: 5px 10px;
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+  cursor: pointer;
+}
+[data-piste="1"] [data-actif="entre"] .cols > div:first-child,
+[data-piste="1"] [data-actif="sort"] .cols > div:last-child {
+  border-color: var(--encre);
+}
+[data-piste="1"] .nom {
+  height: 19px;
+  margin-top: 2.5px;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+[data-piste="1"] .nom i {
+  display: none;
+}

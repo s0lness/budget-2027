@@ -102,3 +102,5 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
   dans Retraites) et une fois en recettes, sans effet sur le déficit (fiche méthodologique protection sociale, base 2020). Ne pas les
   soustraire de l'école sans changer les totaux.
 - La sonde flicker ne juge pas les canvas : regarder la boîte sur des captures.
+- Essais de la page de garde sur téléphone (25/12/2026) : `?essai=1` (une colonne à la fois) et `?essai=2` (petits postes regroupés). Sylve choisit ;
+  ensuite, la piste retenue devient la page normale sous 960 px, l'autre et le paramètre `essai` se suppriment.
