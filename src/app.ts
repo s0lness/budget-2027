@@ -776,12 +776,13 @@ function ouvrir(z: Zone) {
       titre = document.createElement("span"),
       montant = document.createElement("b"),
       dessin = document.createElement("canvas"),
-      k = Math.max(1, Math.round(v)),
+      k = v && Math.max(1, Math.round(v)),
       m = Math.floor((large - retrait) / c),
       x = toile(dessin, large - retrait, Math.ceil(k / m) * c);
     for (let i = 0; i < k; i++) jeton(x, (i % m) * c, Math.floor(i / m) * c, c, z.col, z.rond, trait);
     titre.textContent = nom;
     montant.textContent = f(v);
+    dessin.hidden = !k;
     tete.append(titre, montant);
     b.append(tete, dessin);
     for (const [nom, v] of sous) {

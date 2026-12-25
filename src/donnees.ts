@@ -1086,11 +1086,21 @@ export const details: Record<
 > = {
   "Cotisations sociales": {
     parts: [
-      ["Employeurs", 303.5],
+      [
+        "Employeurs",
+        303.5,
+        [
+          ["privé, lieux de travail de moins de 10 salariés", 35],
+          ["privé, de 10 à 49 salariés", 58],
+          ["privé, de 50 à 249 salariés", 66],
+          ["privé, 250 salariés et plus", 67],
+          ["employeurs publics, agriculture, particuliers", 77.5],
+        ],
+      ],
       ["Salariés et indépendants", 142.8],
       ["Retraites et aides payées directement par l’employeur public", 52.4],
     ],
-    note: "Le total vient de l’Insee. Le partage est une estimation : 68 % pour les employeurs, 32 % pour les salariés et les indépendants, selon FIPECO.",
+    note: "Le total vient de l’Insee. Hors part payée directement par l’employeur public, le partage est une estimation : 68 % pour les employeurs, 32 % pour les salariés et les indépendants, selon FIPECO. Par taille, c’est aussi une estimation : 41 % des salaires bruts, moins les baisses de cotisations connues par l’Urssaf. Le reste va aux employeurs publics, agricoles et particuliers.",
     src: ["FIPECO, 2025", "https://www.fipeco.fr/fiche/Les-cotisations-sociales"],
   },
   TVA: {
@@ -1126,23 +1136,29 @@ export const details: Record<
       ["Remises des laboratoires", 11.6],
       ["Jeux et paris", 7.4],
       ["Revenus du capital", 5.3],
-      ["Droits de douane", 3.6],
-      ["Audiovisuel public", 3.1],
       ["Taxe d’habitation", 2.9],
       ["Impôt sur la fortune immobilière", 2.7],
-      ["Autres, moins les impôts jamais payés", 20.6],
+      ["Autres petites taxes", 27.2],
     ],
-    note: "",
+    note: "Autres petites taxes : véhicules, eau, transactions financières… Elles font 33,9 milliards. L’Insee en retire 6,7 milliards d’impôts et de cotisations qui ne seront sans doute jamais encaissés.",
   },
   "CSG et CRDS": {
     parts: [
-      ["CSG sur les salaires et revenus du travail", 110.7],
+      [
+        "CSG sur les salaires et revenus du travail",
+        110.7,
+        [
+          ["la moitié la moins payée, sous 2 240 €", 35.1],
+          ["entre 2 240 et 4 440 €", 47.5],
+          ["les 10 % les mieux payés", 28.1],
+        ],
+      ],
       ["CSG sur les retraites", 25.4],
       ["CSG sur le chômage, l’invalidité, les arrêts", 2.8],
       ["CSG sur l’épargne et le patrimoine", 17.6],
       ["CRDS, pour la dette de la Sécu", 9.3],
     ],
-    note: "Le total vient de l’Insee, la répartition des comptes de la Sécu.",
+    note: "Le total vient de l’Insee, la répartition des comptes de la Sécu. Par niveau de salaire, c’est une estimation : on applique à tous la répartition des salaires du privé en 2025 selon l’Insee, en euros nets par mois, ramenés à un temps plein.",
     src: [
       "Comptes de la Sécurité sociale, octobre 2026",
       "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS-octobre-2026_assemble_VDEF.pdf",
@@ -1150,23 +1166,34 @@ export const details: Record<
   },
   "Impôt sur le revenu": {
     parts: [
-      ["Les 10 % de foyers les plus aisés", 68],
-      ["Les 10 % suivants", 14.4],
-      ["Les 10 % suivants", 7.2],
-      ["Les 10 % suivants", 3.7],
-      ["Les 10 % suivants", 1.3],
+      ["Les 10 % les plus aisés", 68],
+      ["Les 10 % suivants (de 10 à 20 %)", 14.4],
+      ["Les 10 % suivants (de 20 à 30 %)", 7.2],
+      ["Les 10 % suivants (de 30 à 40 %)", 3.7],
+      ["Les 10 % suivants (de 40 à 50 %)", 1.3],
+      ["Les 50 % restants, les moins aisés", 0],
       ["Crédits d’impôt et différences de comptage", 9],
     ],
-    note: "Après crédits d’impôt, la moitié la moins aisée ne paie rien au total. Calcul : impôt moyen de chaque groupe, multiplié par 4,2 millions de foyers.",
+    note: "Les foyers sont classés selon leur revenu par part. La moitié la moins aisée ne paie rien au total : elle reçoit même un peu plus de crédits d’impôt qu’elle ne paie. Calcul : impôt moyen de chaque groupe, multiplié par 4,2 millions de foyers.",
     src: ["Impôts, revenus de 2025, cités par Economie Matin", "https://www.economiematin.fr/?p=241233"],
   },
   "Impôt sur les sociétés": {
     parts: [
-      ["Impôt sur les sociétés", 69.5],
+      [
+        "Impôt sur les sociétés",
+        69.5,
+        [
+          ["371 grandes entreprises", 20],
+          ["8 675 entreprises de taille intermédiaire", 16.5],
+          ["220 000 petites et moyennes entreprises", 18.7],
+          ["2,6 millions de très petites entreprises", 14.3],
+        ],
+      ],
       ["Surtaxe des grandes entreprises", 7.5],
       ["Contribution sociale sur les bénéfices", 1.2],
     ],
-    note: "Avant crédits d’impôt : 10,1 milliards sont ensuite déduits ou rendus.",
+    note: "Avant crédits d’impôt : 10,1 milliards sont ensuite déduits ou rendus. Le partage par taille applique les parts publiées par les impôts au total de l’Insee.",
+    src: ["Impôts, 2025, cités par chiffrespublics.fr", "https://chiffrespublics.fr/impots/"],
   },
   "Taxes sur les salaires": {
     parts: [
@@ -1183,19 +1210,35 @@ export const details: Record<
   },
   "Taxe foncière": {
     parts: [
-      ["Payée par les ménages", 27.0],
-      ["Payée par les autres propriétaires", 17.2],
+      ["Maisons", 17.4],
+      ["Appartements", 12.2],
+      ["Garages, caves", 2.0],
+      ["Commerces, bureaux, entrepôts", 8.3],
+      ["Usines", 2.2],
+      ["Terrains", 2.1],
     ],
-    note: "",
+    note: "Les ménages paient 27,0 milliards, les autres propriétaires 17,2. Le partage par type de bien est une estimation : parts publiées par les impôts, appliquées au total de l’Insee.",
+    src: ["Impôts, 2025", "https://www.impots.gouv.fr/dgfip-statistiques-en-2025-la-taxe-fonciere-progresse-de-24"],
   },
   "Énergie, carburants": {
     parts: [
-      ["Carburants et produits pétroliers", 30.5],
+      [
+        "Carburants et produits pétroliers",
+        30.5,
+        [
+          ["voitures et motos", 16.7],
+          ["utilitaires légers", 3.9],
+          ["camions, bus et cars", 3.9],
+          ["véhicules étrangers", 3.0],
+          ["fioul, engins, outre-mer et reste", 3.0],
+        ],
+      ],
       ["Électricité", 8.3],
       ["Gaz", 3.4],
       ["Autres", 1.0],
     ],
-    note: "",
+    note: "Le total vient de l’Insee. Le partage par véhicule est une estimation : litres consommés en 2024, multipliés par la taxe au litre. Pas de chiffre fiable trouvé pour séparer particuliers et professionnels.",
+    src: ["Ministère des Transports, 2024", "https://www.statistiques.developpement-durable.gouv.fr/bilan-annuel-des-transports-en-2024"],
   },
   Retraites: {
     parts: [

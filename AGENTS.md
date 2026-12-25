@@ -49,6 +49,15 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - « Administration » (fonction 01 hors dette, 122,9) est éclatée (Sylve, 25/12/2026) : communes et autres 52,7 (tableau 3.307, S1313, 01.1 et 01.3), recherche 20,6 (01.4),
   Europe 28,3 (versement 23,0, Sénat, plus 01.2), et l'État par différence (21,3 ; détail : missions du budget 2025 exécuté).
 - « Hôpitaux » de l'Insee (07.3) ne contient aucun paiement au privé : les cliniques sont dans 07.2, avec les médecins.
+- Découpages estimés (25/12/2026). Employeurs privés par taille d'établissement : salaire moyen × effectifs × 41 % (taux légal moyen, estimé) moins
+  les cotisations exonérées (Urssaf, REPSS 1.6.3, 2025) ; le reste des 303,5 par différence. CSG du travail : moyenne de chaque dixième tirée des
+  déciles de l'Insee (Première 2132, moyenne 2 797 €), soit 32, 43 et 25 % des salaires. Carburants : litres (bilan des transports 2024, G3-5) ×
+  0,67 € l'essence, 0,6075 € le gazole, 0,4519 € pour camions et cars (taux remboursé) ; reste par différence.
+- Impôt sur les sociétés par taille : parts DGFiP Statistiques n° 51 (20,6, 26,9, 23,8, 28,7 %) × 69,5. Taxe foncière : DGFiP Statistiques n° 46
+  (55,1 bâti, 2,7 non bâti, taxes annexes comprises) ramené aux 44,2 de l'Insee.
+- « Autres petites taxes » 27,2 = 33,9 moins 6,7 jugés non recouvrables (tableau 3.217). Lire la colonne 2025 : la redevance audiovisuelle y est vide.
+  Les droits de douane versés à l'Europe (2,9) sont hors du total.
+- Marges : 2 points sur les 41 % déplacent chaque taille de 3 à 4 milliards ; sans aucun remboursement, les camions paieraient 5,3 et non 3,9.
 - Au doigt, la croix est au coin de la bulle : sur la pièce, elle recouvrait les petits carrés et retoucher une pièce la supprimait (25/12/2026).
 - Au toucher, la croix apparaît sous le doigt et recevait le même toucher : elle n'agit que si l'appui a commencé sur elle.
 
