@@ -382,8 +382,7 @@ button {
   #haut {
     border: 0;
   }
-  .score b,
-  #vue1 .verdict {
+  .score b {
     font-size: clamp(30px, 3vw, 44px);
     line-height: 1.15;
   }

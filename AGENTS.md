@@ -16,7 +16,7 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - Textes courts, mots simples, pas de jargon.
 - Page de garde et bilan : ronds pour les recettes, carrés pour les dépenses, sans compter sur la couleur (Sylve, 25/12/2026).
 - Recettes en vert, dépenses en rouge, partout ; orange pour ce qui manque (Sylve, 25/12/2026).
-- Ce qui entre porte un +, ce qui sort un −, et le déficit est écrit en gros. Sur ordinateur, la boîte remplit la colonne de gauche :
+- Ce qui entre porte un +, ce qui sort un −, et le déficit est écrit en gros dans le jeu, pas sur la page de garde. Sur ordinateur, la boîte remplit la colonne de gauche :
   `cadrer` choisit le nombre de rangs selon la fenêtre (Sylve, 25/12/2026).
 - Page de garde : survoler un bloc le fait ressortir, cliquer ouvre son détail (`details`, mêmes tableaux de l'Insee, 2025). Sur ordinateur
   les noms sont dans les marges, sur téléphone dans le dessin (Sylve, 25/12/2026).

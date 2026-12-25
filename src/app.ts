@@ -572,7 +572,7 @@ function jeton(x: CanvasRenderingContext2D, X: number, Y: number, c: number, col
 function grille(): [number, number] {
   if (!bureau.matches) return [24, Math.floor(((W() - 12) / 2 / 24) * 10) / 10];
   const large = (Math.min(1500, largeur()) - 540) / 2,
-    haut = innerHeight - 256;
+    haut = innerHeight - 206;
   let mieux: [number, number] = [24, 5];
   for (let n = 24; n <= 80; n++) {
     const c = Math.floor(Math.min(large / n, haut / Math.ceil(DEPENSES / n)) * 10) / 10;
