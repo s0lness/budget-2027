@@ -1,50 +1,48 @@
-import { PIB, TROU, type Piece } from "./donnees";
+import { TROU, type Piece } from "./donnees";
 import { deficit, nombre, total } from "./lien";
 
-const CASES = 10;
-const signe = (v: number) => (v > 0 ? "+" : v < 0 ? "−" : "") + nombre(Math.abs(v));
+const CUBE = 5;
+const RANG = 8;
+const milliards = (v: number) => `${nombre(v)} milliard${v < 2 ? "" : "s"}`;
+
+function repartir(parts: number[]) {
+  const cubes = parts.map((v) => Math.floor(v / CUBE)),
+    restes = parts.map((v, i) => v / CUBE - cubes[i]!);
+  for (let n = Math.round(total(parts) / CUBE) - cubes.reduce((a, b) => a + b, 0); n > 0; n--) {
+    const i = restes.indexOf(Math.max(...restes));
+    cubes[i]!++;
+    restes[i] = -1;
+  }
+  const manque = parts.length - 1;
+  if (parts[manque]! > 0 && !cubes[manque]) {
+    cubes[cubes.indexOf(Math.max(...cubes))]!--;
+    cubes[manque] = 1;
+  }
+  return cubes;
+}
 
 export function resultat(pieces: Piece[], adresse: string, recu: boolean) {
   const somme = (g: Piece["g"]) => total(pieces.filter((p) => p.g === g).map((p) => p.v)),
-    recettes = total([somme("rp"), -somme("rm")]),
-    depenses = total([somme("dp"), -somme("dm")]),
-    reste = deficit(pieces),
-    trouve = Math.round((TROU - reste) * 10) / 10,
-    part = Math.abs(trouve) / TROU,
-    cases = Math.floor(part * CASES + 1e-9),
-    pleines = trouve > 0 ? Math.min(CASES, cases) : 0,
-    aide = [Math.max(0, recettes), Math.max(0, -depenses)] as const,
-    rondes = pleines && Math.round((pleines * aide[0]) / (aide[0] + aide[1])),
-    carrees = pleines - rondes,
-    plus = trouve > 0 ? cases - pleines : cases,
-    trop = trouve > 0 ? "🟦" : "🟧",
-    rangs = ["🟢".repeat(rondes) + "🟩".repeat(carrees) + "⬜".repeat(CASES - pleines)];
-  for (let n = plus; n > 0; n -= CASES) rangs.push(trop.repeat(Math.min(n, CASES)));
-  const pour = part > 0 && part < 0.01 ? "moins de 1 %" : Math.floor(part * 100 + 1e-9) + " %",
-    [m, t] = [nombre(Math.abs(trouve)), nombre(TROU)],
-    unite = Math.abs(trouve) < 2 ? "milliard" : "milliards",
-    phrase =
-      trouve > 0
-        ? `${recu ? "Ce budget trouve" : "J’ai trouvé"} ${m} ${unite} ${trouve > TROU ? "pour" : "sur"} les ${t} qui manquent`
-        : trouve < 0
-          ? `${recu ? "Ce budget ajoute" : "J’ai ajouté"} ${m} ${unite} aux ${t} qui manquent`
-          : `${recu ? "Ce budget ne change rien" : "Je n’ai rien changé"} aux ${t} milliards qui manquent`,
-    coche = (oui: boolean) => (oui ? "✅" : "❌"),
-    legende = [
-      rondes && "🟢 recettes",
-      carrees && "🟩 dépenses",
-      pleines < CASES && "⬜ ce qui manque",
-      plus && `${trop} ${trouve > 0 ? "excédent" : "déficit ajouté"}`,
-    ].filter(Boolean);
+    [plus, moins, perdu, ajoute] = [somme("rp"), somme("dm"), somme("rm"), somme("dp")],
+    reste = Math.round(deficit(pieces) * 10) / 10,
+    [vert, rouge, blanc] = repartir([plus, moins, Math.max(0, reste)]) as [number, number, number],
+    cubes = [..."🟩".repeat(vert) + "🟥".repeat(rouge) + "⬜".repeat(blanc)],
+    rangs = Array.from({ length: Math.ceil(cubes.length / RANG) }, (_, i) => cubes.slice(i * RANG, (i + 1) * RANG).join("")),
+    inverse = [perdu && `−${nombre(perdu)} de recettes`, ajoute && `+${nombre(ajoute)} de dépenses`].filter(Boolean).join(", ");
   return {
     texte: [
-      "🏛️ Budget 2027",
-      phrase,
-      `${rangs.join("\n")} ${trouve < 0 && part >= 0.01 ? "+" : ""}${pour}`,
-      `${rondes ? "🟢 " : ""}Recettes : ${signe(recettes)}  ${carrees ? "🟩 " : ""}Dépenses : ${signe(depenses)}`,
-      `Sous 3 % du PIB ${coche(reste <= PIB * 0.03)}  Équilibre ${coche(trouve >= TROU)}`,
+      `🏛️ ${recu ? "Budget" : "Mon budget"} 2027`,
+      ...rangs,
+      plus && `🟩 +${milliards(plus)} de recettes`,
+      moins && `🟥 −${milliards(moins)} de dépenses`,
+      inverse && `Creuse le déficit : ${inverse}`,
+      reste > 0
+        ? `⬜ ${milliards(reste)} de déficit${reste > TROU ? `, au lieu de ${nombre(TROU)}` : ""}`
+        : `✅ Équilibre${reste < 0 ? `, ${milliards(-reste)} d’excédent` : ""}`,
       adresse,
-    ].join("\n"),
-    note: `1 case = 10 % du déficit de 2025, environ ${Math.round(TROU / CASES)} milliards, arrondi en dessous. ${legende.join(", ")}.`,
+    ]
+      .filter(Boolean)
+      .join("\n"),
+    note: `1 cube = ${CUBE} milliards, arrondi. Au départ, il manque ${nombre(TROU)} milliards.`,
   };
 }
