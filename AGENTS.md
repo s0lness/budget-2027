@@ -26,7 +26,8 @@ public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
 - Toujours en clair, jamais de mode sombre, avec le thème du jeu de budget de 2027.sylve.org : fond blanc, cartes `#f4f4f2` sans bord,
   texte `#17181b`, rouge `#b93a2c`, vert `#2b7a4b`, cases vides `#e9e3d5` (26/12/2026).
 - Menu des quatre catégories ouvert (téléphone) : le premier toucher dehors le ferme et ne fait rien d'autre (26/12/2026).
-- Sur ordinateur, pas de barre en bas : « Voir mon budget », « Recommencer » et « Accueil » sont petits, en haut à droite du déficit (26/12/2026).
+- Haut du jeu (26/12/2026) : une rangée de boutons, « Accueil » et « Recommencer » à gauche, « Voir mon budget » à droite, en haut sur ordinateur, en bas au téléphone. Un seul
+  style de bouton : fond gris clair, sans contour ; le noir est réservé à « Voir mon budget » et à la liste choisie. La bulle d'une pièce reste dans la boîte.
 - 1 carré = 1 milliard. Une pièce pleine réduit le déficit, une pièce en pointillés le creuse.
 - `de` : qui propose la mesure, jamais qui la chiffre seulement. Les partis sont regroupés par famille. « Tout poser » saute une mesure
   déjà comprise dans une plus grosse de la même origine (25/12/2026).

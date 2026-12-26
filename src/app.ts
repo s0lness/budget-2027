@@ -376,9 +376,12 @@ function bulle() {
   const X = places.map((a) => a[0]),
     Y = places.map((a) => a[1]),
     haut = Math.min(...Y) - b.offsetHeight - (doigt ? 8 : 18),
-    dessus = haut + $("cadre").getBoundingClientRect().top >= 4;
-  const gauche = Math.max(0, Math.min(w - b.offsetWidth, (Math.min(...X) + Math.max(...X) + c - b.offsetWidth) / 2)),
-    sommet = dessus ? haut : Math.max(...Y) + c + 10;
+    dessus = haut >= 0,
+    droite = Math.max(...X) + c + 22,
+    cote = droite + b.offsetWidth <= w ? droite : Math.min(...X) - b.offsetWidth - 10,
+    centre = (Math.min(...X) + Math.max(...X) + c - b.offsetWidth) / 2,
+    gauche = Math.max(0, Math.min(w - b.offsetWidth, dessus ? centre : cote)),
+    sommet = dessus ? haut : Math.min(...Y);
   b.style.left = gauche + "px";
   b.style.top = sommet + "px";
   if (doigt) {
@@ -615,7 +618,7 @@ function lacher(e: PointerEvent) {
   bouger(de);
   posees();
 }
-let fini = 0;
+let fini = -1000;
 const filtres = $<HTMLDialogElement>("filtres");
 $("choix").append(
   ...(Object.entries(origines) as [Origine, string][]).map(([o, nom]) => {
