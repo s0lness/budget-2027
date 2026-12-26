@@ -323,7 +323,7 @@ function dire() {
 function bulle() {
   const b = $("bulle"),
     id = tenu || actif(),
-    alerte = tenu ? enleve(chasses(tenu)) : "",
+    alerte = tenu ? echange("Enlèvera", [tenu], chasses(tenu)) : "",
     { cases, couvre, o, k } = plan(),
     places = [...couvre, ...[...cases].map(([i, z]): [number, string] => [i, z.id])].filter((a) => a[1] === id).map(([i]) => xy(i)),
     vide = !tenu && !(o.length + k.length);
@@ -480,12 +480,21 @@ function liste() {
 }
 const posee = (id: string) => ordre.includes(id) || couts.includes(id);
 const chasses = (id: string) => (posee(id) ? [] : (P[id].contre || []).filter(posee));
-const enleve = (ids: string[]) => (ids.length ? "Enlèvera : " + ids.map((c) => P[c].nom).join(", ") : "");
+const effet = (l: string[]) => l.reduce((a, id) => a + (creuse(P[id]) ? -P[id].v : P[id].v), 0);
+const echange = (mot: string, viennent: string[], partent: string[]) => {
+  if (!partent.length) return "";
+  const net = effet(viennent) - effet(partent),
+    bilan =
+      Math.abs(net) < 0.05
+        ? "rien ne change"
+        : `${net > 0 ? "gain" : "perte"} de ${f(Math.abs(net))} milliard${Math.abs(net) < 2 ? "" : "s"}`;
+  return `${mot} : ${partent.map((c) => P[c].nom).join(", ")}\nAu total, ${bilan}`;
+};
 function posees() {
   for (const d of document.querySelectorAll<HTMLElement>("#liste .piece")) {
     const id = d.dataset.id!,
       o = posee(id),
-      alerte = enleve(chasses(id)),
+      alerte = echange("Enlèvera", [id], chasses(id)),
       vire = d.querySelector<HTMLElement>(".vire")!;
     vire.textContent = alerte;
     vire.hidden = !alerte;
@@ -494,7 +503,11 @@ function posees() {
     d.classList.toggle("posee", o);
     d.querySelector("button")!.setAttribute("aria-pressed", String(o));
   }
-  const partants = enleve([...new Set(lot().flatMap(chasses))]);
+  const partants = echange(
+    "Enlèvera",
+    lot().filter((id) => !posee(id)),
+    [...new Set(lot().flatMap(chasses))],
+  );
   $("lotvire").textContent = partants;
   $("lotvire").hidden = !partants;
   $("tout").textContent = lot().every(posee) ? "Tout retirer" : "Tout poser";
@@ -508,7 +521,7 @@ function poser(id: string, rang = ordre.length) {
   oter(id);
   const vires = (P[id].contre || []).filter(posee);
   vires.forEach(oter);
-  remplace = vires.length ? { id, texte: "Remplace : " + vires.map((c) => P[c].nom).join(", ") } : null;
+  remplace = vires.length ? { id, texte: echange("Remplace", [id], vires) } : null;
   creuse(P[id]) ? couts.push(id) : ordre.splice(rang, 0, id);
   choisi = bureau.matches ? id : null;
 }

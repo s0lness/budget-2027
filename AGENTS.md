@@ -33,6 +33,7 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - Dans la boîte : survoler ou toucher une pièce ouvre une bulle à côté d'elle, sa croix la retire sur place, toucher ailleurs referme. Pas de barre sous la boîte (Sylve, 25/12/2026).
 - Couleurs de la page de garde : deux blocs voisins doivent contraster nettement (Sylve, 25/12/2026).
 - Une mesure qui en chasserait une autre le dit avant d'être posée : sur sa carte, pendant le glisser, et sous « Tout poser » (Sylve, 25/12/2026).
+  Elle donne aussi le gain ou la perte de l'échange pour le budget, avant et après la pose (Sylve, 26/12/2026).
 - Pas de dosage (« 2 points de TVA ») : une pièce n'existe que si quelqu'un l'a proposée à ce niveau, avec un montant publié (Sylve, 25/12/2026).
 - Équilibre possible en 8 mesures au moins, recettes et dépenses mêlées (tri du 25/12/2026). La Cour additionne elle-même la pause des
   avancements et l'effort des communes : pas de `contre`.
