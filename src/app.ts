@@ -886,7 +886,7 @@ addEventListener("pointerup", lacher);
 addEventListener("pointercancel", lacher);
 addEventListener("pointerdown", (e: PointerEvent) => {
   const cible = e.target as Element;
-  if (!choisi || cible.closest("#boite, #croix, #vider, #mesures, #pas") || (e.pointerType === "mouse" && cible.closest(".piece") && !cible.closest(".source")))
+  if (!choisi || cible.closest("#boite, #croix, #vider, #mesures, #pas, #actions") || (e.pointerType === "mouse" && cible.closest(".piece") && !cible.closest(".source")))
     return;
   choisi = null;
   bouger();
@@ -1464,6 +1464,8 @@ function montrer(n: number) {
     $("vtitre").textContent = vote ? "Le budget voté" : recu ? "Un budget partagé" : "Votre budget";
     $("zero").lastElementChild!.textContent = recu ? "Faire le mien" : "Recommencer";
     remplace = null;
+    const tous = [...ordre, ...couts];
+    if (!choisi || !tous.includes(choisi)) choisi = tous[0];
     apres();
     t0 = 0;
     peindre();
@@ -1511,7 +1513,10 @@ $("fin").onclick = () => {
   choisi = null;
   aller(3);
 };
-$("reprendre").onclick = () => aller(2);
+$("reprendre").onclick = () => {
+  choisi = null;
+  aller(2);
+};
 const partage = $<HTMLDialogElement>("partage"),
   parTelephone = matchMedia("(pointer: coarse)").matches && !!navigator.share;
 function partager() {

@@ -32,7 +32,7 @@ public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
   carré y est une tranche de carré (`miettes`). Sur ordinateur tout tient sur un écran : boîte à gauche, opération et liste d'une ligne par mesure à droite, dans l'ordre et les teintes de
   la boîte, reliées au survol. Titre, opération et boutons restent fixes, seule la liste défile . Une accolade relie la partie manquante de la barre au déficit. La barre la plus longue, d'où sort l'accolade, est toujours en bas : dépenses en déficit, recettes en excédent (demande de Sylve, 26/12/2026) ; à l'équilibre exact, recettes en haut et pas d'accolade. Des blocs reliés par des rubans ont été essayés puis retirés : trop long.
 - Pièces et mesures du bilan (26/12/2026, demande de Sylve) : le lien marche dans les deux sens. Survoler ou choisir une pièce encadre sa ligne et l'amène à l'écran, et l'inverse ; les
-  autres pièces pâlissent. Un clic garde le choix, un clic dehors l'enlève. Au téléphone, pas de liste : les cubes et la seule mesure touchée, à une place réservée (les cartes sont
+  autres pièces pâlissent. Un clic garde le choix, un clic dehors l'enlève. La première mesure est choisie dès l'ouverture. Au téléphone, pas de liste : les cubes et la seule mesure touchée, à une place réservée (les cartes sont
   empilées, une seule visible) ; `‹ 3 / 24 ›` atteint les pièces trop petites ou cachées. L'opération y tient en trois nombres, sans barres ni accolade.
 - Haut du bilan (26/12/2026) : une soustraction posée, ce qui entre − ce qui sort = déficit, avec trois barres à la même échelle. Pas de déficit en titre. Les trois nombres affichés
   tombent toujours juste. Aucune note sous le bilan, ni effets sur l'économie ni 158 milliards (demande de Sylve, 26/12/2026).
