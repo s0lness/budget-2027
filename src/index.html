@@ -72,7 +72,7 @@
           <p id="reste" hidden></p>
           <p id="bulle" role="status" hidden></p>
         </div>
-        <div id="bas"><button class="grand sec" id="accueil">Accueil</button><button class="grand sec" id="vider">Recommencer</button><button class="grand" id="fin">Voir mon budget</button></div>
+        <div id="bas"><button class="grand sec" id="accueil"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5L8 2l6 5.5M3.5 6.5V14h9V6.5" /></svg><span>Accueil</span></button><button class="grand sec" id="vider"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v4h4M3.3 6A5.5 5.5 0 1 1 2.5 8.5" /></svg><span>Recommencer</span></button><button class="grand sec" id="envoi">Partager<span> mon budget</span></button><button class="grand" id="fin"><span>Voir </span>mon budget</button></div>
       </div>
       <div>
         <div id="outils">
@@ -121,7 +121,7 @@
       <h1 id="vtitre">Votre budget</h1>
       <p class="verdict" id="vdeficit"></p>
       <p id="vtexte"></p>
-      <button class="grand" id="partager">Partager</button>
+      <button class="grand" id="partager">Partager mon budget</button>
       <div class="cols">
         <div><span class="doux">Ce qui entre</span><b id="ventre" class="rp"></b></div>
         <div><span class="doux">Ce qui sort</span><b id="vsort" class="dp"></b></div>
@@ -140,6 +140,15 @@
       <h2 id="ftitre" tabindex="-1" autofocus>Montrer les mesures</h2>
       <div id="choix"></div>
       <button class="grand sec" id="ffermer">Fermer</button>
+    </dialog>
+    <dialog id="partage" aria-labelledby="ptitre">
+      <h2 id="ptitre" tabindex="-1" autofocus>Partager mon budget</h2>
+      <p id="ptexte"></p>
+      <p class="doux" id="pnote"></p>
+      <p class="doux">Le lien montre les mesures choisies.</p>
+      <button class="grand" id="penvoyer" hidden>Partager</button>
+      <button class="grand" id="pcopier">Copier</button>
+      <button class="grand sec" id="pfermer">Fermer</button>
     </dialog>
     <canvas id="main" hidden></canvas>
   </body>

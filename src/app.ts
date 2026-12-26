@@ -16,6 +16,7 @@ import {
   type Piece,
 } from "./donnees";
 import { coder, creuse, decoder, deficit, nombre as f, total } from "./lien";
+import { resultat } from "./partage";
 
 type Filtre = Origine | "debat";
 const noms: Record<Filtre, string> = { debat: "Débat 2027 (tous les partis)", ...origines };
@@ -310,10 +311,11 @@ function dire() {
   $("entre").textContent = "+" + f(Math.round(entre));
   $("sort").textContent = "−" + f(Math.round(sort));
   const pleine = ordre.length + couts.length > 0;
-  $<HTMLButtonElement>("fin").disabled = !pleine;
+  $<HTMLButtonElement>("fin").disabled = $<HTMLButtonElement>("envoi").disabled = !pleine;
   if (pleine) efface = null;
   $<HTMLButtonElement>("vider").disabled = !pleine && !efface;
-  $("vider").textContent = efface ? "Annuler" : "Recommencer";
+  $("vider").lastElementChild!.textContent = efface ? "Annuler" : "Recommencer";
+  $("vider").classList.toggle("annule", !!efface);
   const r = $("reste"),
     ajoute = somme(k);
   r.hidden = bureau.matches || !(o.length + k.length);
@@ -1390,7 +1392,7 @@ function montrer(n: number) {
     $("vliste").textContent = recu ? "Les mesures" : "Vos mesures";
     $("reprendre").textContent = recu ? "Modifier ce budget" : "Changer des pièces";
     $("zero").textContent = recu ? "Faire le mien" : "Recommencer";
-    $("partager").textContent = "Partager";
+    $("partager").textContent = recu ? "Partager ce budget" : "Partager mon budget";
     apres();
   }
 }
@@ -1404,17 +1406,36 @@ $("fin").onclick = () => {
   aller(3);
 };
 $("reprendre").onclick = () => aller(2);
-$("partager").onclick = async () => {
-  const url = location.href;
-  if (matchMedia("(pointer: coarse)").matches && navigator.share) {
-    await navigator.share({ title: document.title, url }).catch(() => {});
-    return;
-  }
-  $("partager").textContent = await navigator.clipboard.writeText(url).then(
-    () => "Lien copié",
-    () => "Copiez l’adresse de la page",
+const partage = $<HTMLDialogElement>("partage"),
+  parTelephone = matchMedia("(pointer: coarse)").matches && !!navigator.share;
+function partager() {
+  const { texte, note } = resultat([...ordre, ...couts].map((id) => P[id]), location.origin + "/b/" + coder([...ordre, ...couts]), recu);
+  $("ptitre").textContent = recu ? "Partager ce budget" : "Partager mon budget";
+  $("ptexte").textContent = texte;
+  $("pnote").textContent = note;
+  $("penvoyer").hidden = !parTelephone;
+  $("pcopier").className = parTelephone ? "grand sec" : "grand";
+  $("pcopier").textContent = "Copier";
+  partage.showModal();
+}
+async function copier() {
+  $("pcopier").textContent = await navigator.clipboard.writeText($("ptexte").textContent!).then(
+    () => "Copié",
+    () => {
+      getSelection()!.selectAllChildren($("ptexte"));
+      return "Texte sélectionné, copiez-le";
+    },
   );
-  setTimeout(() => ($("partager").textContent = "Partager"), 2000);
+}
+$("envoi").onclick = $("partager").onclick = partager;
+$("penvoyer").onclick = () =>
+  navigator.share({ text: $("ptexte").textContent! }).catch((e: Error) => {
+    if (!["AbortError", "InvalidStateError"].includes(e.name)) $("pcopier").textContent = "Le partage n’a pas marché. Copier";
+  });
+$("pcopier").onclick = copier;
+$("pfermer").onclick = () => partage.close();
+partage.onclick = (e) => {
+  if (e.target === partage) partage.close();
 };
 addEventListener("popstate", () => {
   const e = history.state as Etape | null;

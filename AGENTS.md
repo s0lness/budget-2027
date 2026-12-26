@@ -66,6 +66,11 @@ public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
   sans dépendance (PNG à palette) : déficit et % du PIB en grand, pièces posées en vert et rouge, reste à trouver en orange. Le calcul doit rester
   sous 10 ms, limite du compte gratuit. Lettres : `src/glyphes.ts`, produit par `CHROME=/chemin/vers/chrome bun outils/glyphes.ts`,
   à relancer pour un nouveau mot, sur une machine qui a la police Segoe UI.
+- Partager (26/12/2026) : un seul panneau, `partager()`, ouvert depuis le jeu et le bilan. Texte à emojis (`src/partage.ts`) écrit en entier à l'écran, lien compris, envoyé
+  tel quel. Dix cases = le déficit de 2025, arrondi en dessous : la rangée n'est pleine qu'à l'équilibre. Rond : recettes, carré : dépenses, au prorata de ce que chacun
+  apporte. Bleu : excédent, orange : déficit ajouté, sur les rangées suivantes. « Ce budget » et non « J'ai » pour un budget reçu. Ni parti ni jugement.
+  `navigator.share` part directement du toucher, sans attente avant, sinon iOS refuse.
+- Barre du jeu en portrait (26/12/2026) : « Accueil » et « Recommencer » en icônes pour laisser la place à « Partager ». Tester avec une police plus large de 10 %.
 - `contre` : mesures incompatibles ou comptées deux fois. L'écrire d'un seul côté suffit, `donnees.ts` complète l'autre.
 
 ## Pièges
