@@ -26,7 +26,7 @@ public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
 - Toujours en clair, jamais de mode sombre, avec le thème du jeu de budget de 2027.sylve.org : fond blanc, cartes `#f4f4f2` sans bord,
   texte `#17181b`, rouge `#b93a2c`, vert `#2b7a4b`, cases vides `#e9e3d5` (26/12/2026).
 - Menu des quatre catégories ouvert (téléphone) : le premier toucher dehors le ferme et ne fait rien d'autre (26/12/2026).
-- Sur ordinateur, pas de barre en bas : « Accueil » et « Voir mon budget » sont petits, en haut à droite du déficit (26/12/2026).
+- Sur ordinateur, pas de barre en bas : « Voir mon budget », « Recommencer » et « Accueil » sont petits, en haut à droite du déficit (26/12/2026).
 - 1 carré = 1 milliard. Une pièce pleine réduit le déficit, une pièce en pointillés le creuse.
 - `de` : qui propose la mesure, jamais qui la chiffre seulement. Les partis sont regroupés par famille. « Tout poser » saute une mesure
   déjà comprise dans une plus grosse de la même origine (25/12/2026).
@@ -34,6 +34,7 @@ public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
   finances publiques. La poser entière ne donne pas les 158 milliards officiels : la base est 2025 et le reste des dépenses augmente.
 - Le filtre par origine est un bouton « Filtrer » qui ouvre un choix (25/12/2026). Jamais de « 3 % » seul : « 3 % du PIB ».
 - Boutons au-dessus des mesures : « Filtrer » à gauche des quatre, sur leurs deux lignes ; un seul style, icônes au trait alignées à gauche, couleur gardée quand un bouton est choisi (25/12/2026).
+- « Recommencer » dans le jeu enlève toutes les pièces et garde la liste et le filtre ; il devient « Annuler » tant que rien n'est reposé (26/12/2026).
 - Dans la boîte : survoler ou toucher une pièce ouvre une bulle à côté d'elle, sa croix la retire sur place, toucher ailleurs referme. Pas de barre sous la boîte (25/12/2026).
 - Couleurs de la page de garde : deux blocs voisins doivent contraster nettement (25/12/2026).
 - Une mesure qui en chasserait une autre le dit avant d'être posée : sur sa carte, pendant le glisser, et sous « Tout poser » (25/12/2026).

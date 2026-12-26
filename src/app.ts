@@ -288,6 +288,7 @@ function bouger(de?: [string, Point][] | null) {
   dire();
   bulle();
 }
+let efface: [string[], string[]] | null = null;
 function dire() {
   const [o, k] = vus(),
     { reste, entre, sort } = chiffres(o, k),
@@ -301,7 +302,11 @@ function dire() {
         : `${f(reste - seuil)} milliards au-dessus de 3 % du PIB`;
   $("entre").textContent = "+" + f(Math.round(entre));
   $("sort").textContent = "−" + f(Math.round(sort));
-  $<HTMLButtonElement>("fin").disabled = !(ordre.length + couts.length);
+  const pleine = ordre.length + couts.length > 0;
+  $<HTMLButtonElement>("fin").disabled = !pleine;
+  if (pleine) efface = null;
+  $<HTMLButtonElement>("vider").disabled = !pleine && !efface;
+  $("vider").textContent = efface ? "Annuler" : "Recommencer";
   const r = $("reste"),
     ajoute = somme(k);
   r.hidden = bureau.matches || !(o.length + k.length);
@@ -641,6 +646,14 @@ $("tout").onclick = () => {
   const l = lot(),
     pleins = l.every(posee);
   l.filter((id) => pleins || !posee(id)).forEach((id) => (pleins ? oter(id) : poser(id)));
+  choisi = null;
+  bouger();
+  posees();
+};
+$("vider").onclick = () => {
+  const avant: [string[], string[]] = [ordre, couts];
+  [ordre, couts] = efface ?? [[], []];
+  efface = efface ? null : avant;
   choisi = null;
   bouger();
   posees();
@@ -1232,7 +1245,7 @@ function reprendre(e: Etape, pieces: boolean) {
   }
   chemin = e.chemin;
   recu = e.recu;
-  choisi = null;
+  choisi = efface = null;
 }
 function recevoir() {
   const pieces = decoder(location.pathname.match(/^\/b\/([^/]+)$/)?.[1] || location.hash.slice(1));

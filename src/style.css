@@ -416,7 +416,7 @@ button {
   max-width: 448px;
   margin: 0;
 }
-#bas #accueil {
+#bas .sec {
   width: auto;
   padding: 0 18px;
 }
@@ -449,13 +449,6 @@ button {
   font-weight: 700;
   margin: 4px 0 2px;
   font-variant-numeric: tabular-nums;
-}
-@media (min-width: 960px) and (max-width: 1299px) {
-  #bas {
-    flex-direction: column-reverse;
-    align-items: flex-end;
-    gap: 0;
-  }
 }
 @media (max-width: 959px) {
   .score,
@@ -505,7 +498,7 @@ button {
     border-radius: 10px;
     font-size: 15px;
   }
-  #bas #accueil {
+  #bas .sec {
     padding: 0 8px 0 0;
     border: 0;
   }
@@ -674,9 +667,21 @@ button {
     left: auto;
     bottom: auto;
     top: 12px;
+    display: grid;
+    justify-items: end;
+    gap: 0;
     padding: 0;
     border: 0;
     z-index: auto;
+  }
+  #fin {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  #accueil {
+    grid-area: 2 / 2;
+  }
+  #vider {
+    grid-area: 2 / 1;
   }
   #bas button {
     width: auto;
@@ -685,12 +690,12 @@ button {
     border-radius: 10px;
     font-size: 14px;
   }
-  #bas #accueil {
+  #bas .sec {
     padding: 0 10px;
     border: 0;
   }
   .score b {
-    font-size: clamp(26px, 3vw, 44px);
+    font-size: clamp(24px, 4.7vw - 21px, 44px);
     line-height: 1.15;
   }
   #totaux b {
@@ -941,5 +946,13 @@ dialog::backdrop {
   #menu {
     gap: 8px;
     font-size: 14px;
+  }
+  #bas button {
+    padding-right: 6px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  #bas #fin {
+    padding: 0 10px;
   }
 }
