@@ -873,7 +873,7 @@ function grille(): [number, number] {
     return [n, Math.floor(Math.min(bande / n, haut / Math.ceil(DEPENSES / n)) * 20) / 20];
   }
   const large = (Math.min(1500, largeur()) - 540) / 2,
-    haut = innerHeight - 242;
+    haut = innerHeight - 206;
   let mieux: [number, number] = [24, 5];
   for (let n = 24; n <= 80; n++) {
     const c = Math.floor(Math.min(large / n, haut / Math.ceil(DEPENSES / n)) * 10) / 10;

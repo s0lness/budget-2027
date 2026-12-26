@@ -963,10 +963,6 @@ dialog::backdrop {
   padding: 0 8px;
   line-height: 1.2;
 }
-.base {
-  max-width: 620px;
-  margin: 0 auto 16px;
-}
 @media (max-width: 429px) {
   #suite button {
     font-size: 14px;
@@ -984,11 +980,6 @@ dialog::backdrop {
     padding: 0 12px;
     font-size: 13px;
     white-space: nowrap;
-  }
-}
-@media (max-width: 959px) {
-  .base {
-    margin-inline: 0;
   }
 }
 @media (orientation: landscape) and (min-width: 560px) and (max-width: 659px) {
