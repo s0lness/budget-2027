@@ -1096,3 +1096,28 @@ dialog::backdrop {
 #vreel a {
   color: inherit;
 }
+#vue3 #boite {
+  touch-action: auto;
+  cursor: default;
+}
+#vue3 #bulle.fixe b {
+  margin-right: 0;
+}
+@media (min-width: 960px) {
+  body.bilan {
+    max-width: 1400px;
+  }
+  body.bilan #vue3 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  #recap {
+    position: sticky;
+    top: 0;
+  }
+  #mesures .ligne:hover {
+    background: var(--carte);
+  }
+}
