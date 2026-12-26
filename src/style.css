@@ -446,13 +446,6 @@ button {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.verdict {
-  font-size: 26px;
-  line-height: 1.15;
-  font-weight: 700;
-  margin: 4px 0 2px;
-  font-variant-numeric: tabular-nums;
-}
 @media (max-width: 959px) {
   .score,
   #etat,
@@ -1096,49 +1089,63 @@ dialog::backdrop {
 #vreel a {
   color: inherit;
 }
-#barre {
-  display: flex;
-  gap: 2px;
-  height: 28px;
-  margin-top: 20px;
-  border-radius: 6px;
-  overflow: hidden;
+#operation {
+  margin: 16px 0 20px;
 }
-#barre i {
-  flex: 1 1 0;
-  min-width: 3px;
+.terme {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 7px 0;
 }
-i.rp {
-  background: var(--rec);
+.terme b {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
-i.dm {
-  background: var(--dep);
+.terme i {
+  grid-column: 1 / 3;
+  height: 22px;
 }
-i.trou {
+.terme:not(.ecart) i {
+  border-radius: 3px;
   background: var(--trou);
 }
-#legende {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 18px;
-  margin: 8px 0 2px;
-  font-size: 14px;
+.terme u {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: currentColor;
 }
-#legende i {
-  display: inline-block;
-  width: 11px;
-  height: 11px;
-  margin-right: 6px;
+.terme span {
+  color: var(--encre);
 }
-.sens {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-top: 26px;
+.ecart {
+  margin-top: 5px;
+  padding-top: 11px;
+  border-top: 2px solid var(--encre);
+  color: var(--manque);
 }
-.sens b {
-  font-size: 24px;
-  font-variant-numeric: tabular-nums;
+.positif .ecart {
+  color: var(--rec);
+}
+.ecart b {
+  font-size: 30px;
+}
+.ecart strong {
+  font-size: 20px;
+}
+.ecart small {
+  display: block;
+  color: var(--doux);
+  font-size: 13px;
+}
+.ecart u {
+  margin-left: auto;
+}
+#vliste::first-letter {
+  text-transform: uppercase;
 }
 .groupe h2 {
   display: flex;
@@ -1197,6 +1204,21 @@ i.trou {
 @media (min-width: 960px) {
   body.bilan {
     max-width: 1200px;
+  }
+  .terme {
+    grid-template-columns: 270px 1fr 130px;
+    align-items: center;
+  }
+  .terme i {
+    grid-area: 1 / 2;
+    height: 30px;
+  }
+  .terme b {
+    grid-column: 3;
+    font-size: 26px;
+  }
+  .ecart b {
+    font-size: 34px;
   }
   #comptes {
     display: grid;

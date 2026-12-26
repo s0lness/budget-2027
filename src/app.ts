@@ -1302,30 +1302,24 @@ const trace = (nom: string, attributs: Record<string, string | number>) => {
   return e;
 };
 function apres() {
-  const { reste, entre, sort } = chiffres(ordre, couts),
+  const { reste, entre } = chiffres(ordre, couts),
     tous = [...ordre, ...couts].map((i) => P[i]).sort((a, b) => b.v - a.v),
     de = (g: Groupe) => tous.filter((p) => p.g === g),
-    ajoute = somme(couts);
-  $("vdeficit").textContent = (reste < 0 ? "Excédent : " : "Déficit : ") + f(Math.abs(reste)) + " milliards";
-  $("vtexte").textContent = `${f(Math.abs(Math.round((reste / PIB) * 1000) / 10))} % du PIB, avec ${recu && estVote([...ordre, ...couts]) ? "ses " + tous.length + " principales mesures" : compte(tous.length)}.`;
-  $("ventre").textContent = "+" + f(Math.round(entre));
-  $("vsort").textContent = "−" + f(Math.round(sort));
-  const parts: [string, string, number][] = [
-    ["rp", titres.rp, total(de("rp").map((p) => p.v))],
-    ["dm", titres.dm, total(de("dm").map((p) => p.v))],
-    ["trou", "Il manque", Math.max(0, reste)],
-  ];
-  $("barre").replaceChildren(
-    ...parts
-      .filter((a) => a[2])
-      .map(([g, , v]) => {
-        const e = el("i", g);
-        e.style.flexGrow = String(v);
-        return e;
-      }),
-  );
-  $("legende").replaceChildren(...parts.filter((a) => a[2]).map(([g, nom, v]) => el("span", "", el("i", g), nom + " ", el("b", "", f(v)))));
-  $("vdepart").textContent = `Au départ, il manquait ${f(TROU)} milliards.${ajoute ? ` Ces mesures en ajoutent ${f(ajoute)}.` : ""} 1 carré = 1 milliard.`;
+    dixieme = (v: number) => Math.round(v * 10) / 10,
+    ecart = dixieme(reste),
+    recettes = dixieme(entre),
+    depenses = dixieme(recettes + ecart),
+    long = Math.max(recettes, depenses);
+  $("ventre").textContent = f(recettes);
+  $("vsort").textContent = "− " + f(depenses);
+  $("vnom").textContent = ecart > 0 ? "Déficit" : ecart < 0 ? "Excédent" : "Équilibre";
+  $("vdeficit").textContent = "= " + f(Math.abs(ecart));
+  $("vtexte").textContent = `${f(Math.abs(Math.round((reste / PIB) * 1000) / 10))} % du PIB. Au départ, il manquait ${f(TROU)}.`;
+  $("bentre").style.width = (recettes / long) * 100 + "%";
+  $("bsort").style.width = (depenses / long) * 100 + "%";
+  $("becart").style.width = (Math.abs(ecart) / long) * 100 + "%";
+  $("operation").classList.toggle("positif", ecart <= 0);
+  $("vliste").textContent = recu && estVote([...ordre, ...couts]) ? `Ses ${tous.length} principales mesures` : compte(tous.length);
   const blocs: { g: Groupe; l: Piece[]; lignes: HTMLElement }[] = [];
   for (const [lieu, groupes] of [
     ["gauche", ["rp", "rm"]],
@@ -1349,6 +1343,7 @@ function apres() {
         return [el("section", "groupe", el("h2", "", titres[g], el("b", g, (g[1] === "p" ? "+" : "−") + f(total(l.map((p) => p.v))))), lignes)];
       }),
     );
+  for (const c of ["gauche", "droite"]) $(c).hidden = !$(c).children.length;
   relier(blocs);
 }
 function relier(blocs: { g: Groupe; l: Piece[]; lignes: HTMLElement }[]) {

@@ -30,6 +30,8 @@ public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
   style de bouton : fond gris clair, sans contour ; le noir est réservé à « Voir mon budget » et à la liste choisie. La bulle d'une pièce reste dans la boîte.
 - Bilan (26/12/2026) : chaque mesure est un bloc à sa vraie taille, relié par un ruban à son nom, à qui elle touche et à son montant (`relier`) ; recettes à gauche, dépenses à droite
   comme sur la page de garde, une seule échelle pour tout l'écran. Tout se lit sans survol. La boîte du jeu y a été essayée puis retirée : presque vide, noms cachés.
+- Haut du bilan (26/12/2026) : une soustraction posée, ce qui entre − ce qui sort = déficit, avec trois barres à la même échelle. Pas de déficit en titre. Les trois nombres affichés
+  tombent toujours juste. Budget voté : la note sur les 158 milliards est en petit, tout en bas.
 - « Voir le budget voté » (26/12/2026) ouvre le bilan du jeu avec les mesures `adopte`, comme si un joueur l'avait construit, même écran et même lien `/b/`, jamais une vue à
   part. Le déficit du jeu n'est pas le déficit officiel (158, `PREVU`) : toujours écrire les deux, bilan, partage et aperçu du lien compris. « Voté » partout, à la demande de Sylve.
   Le budget commencé par le joueur est retrouvé au retour (historique).
