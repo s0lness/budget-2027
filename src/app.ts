@@ -1,21 +1,22 @@
 import {
-  C25,
-  C27,
   DEPENSES,
+  details,
+  entrees,
   debat,
   origines,
   sorts,
   P,
   PIB,
   pieces,
+  PREVU,
   RECETTES,
+  sorties,
   TROU,
-  type Comptes,
   type Groupe,
   type Origine,
   type Piece,
 } from "./donnees";
-import { coder, creuse, decoder, deficit, nombre as f, total } from "./lien";
+import { coder, creuse, decoder, deficit, nombre as f, total, VOTE, estVote } from "./lien";
 import { resultat } from "./partage";
 
 type Filtre = Origine | "debat";
@@ -859,15 +860,6 @@ const ENTRE = 14,
     "Environnement, déchets": "Environnement",
     "Intérêts de la dette": "Dette (intérêts)",
     "Police, justice, pompiers": "Police, justice",
-    "Toutes les recettes": "Recettes",
-    "Retraites, hors État": "Retraites",
-    "Collectivités locales": "Collectivités",
-    "Santé, part de la Sécu": "Santé (Sécu)",
-    "Dette : intérêts payés": "Dette",
-    "État et ses agences": "État",
-    "Autres dépenses": "Autres",
-    "Contribution à l’Europe": "Europe",
-    "Mesures d’après octobre": "Mesures après",
   };
 const hautPile = () => {
   const libre = fenetre() - $("pile").offsetTop;
@@ -877,14 +869,14 @@ function grille(): [number, number] {
   if (!bureau.matches) {
     const haut = hautPile(),
       bande = Math.max(18, (W() - ENTRE) / 2 - (paysage.matches ? 225 : 136)),
-      n = Math.round(Math.sqrt((comptes.depenses * bande) / haut));
-    return [n, Math.floor(Math.min(bande / n, haut / Math.ceil(C27.depenses / n)) * 20) / 20];
+      n = Math.round(Math.sqrt((DEPENSES * bande) / haut));
+    return [n, Math.floor(Math.min(bande / n, haut / Math.ceil(DEPENSES / n)) * 20) / 20];
   }
   const large = (Math.min(1500, largeur()) - 540) / 2,
-    haut = innerHeight - 262;
+    haut = innerHeight - 242;
   let mieux: [number, number] = [24, 5];
   for (let n = 24; n <= 80; n++) {
-    const c = Math.floor(Math.min(large / n, haut / Math.ceil(C27.depenses / n)) * 10) / 10;
+    const c = Math.floor(Math.min(large / n, haut / Math.ceil(DEPENSES / n)) * 10) / 10;
     if (c > mieux[1]) mieux = [n, c];
   }
   return mieux;
@@ -895,10 +887,9 @@ type Etiquette = { y: number; m: number; v: number; rond: boolean };
 type Scene = { jetons: Map<string, Jeton>; noms: Map<string, Etiquette>; haut: number };
 type Cale = { el: HTMLElement; k: number; m: number; trait: number; dont: boolean };
 const MANQUE = "Il manque";
-let pourcent = false,
-  comptes: Comptes = C25;
+let pourcent = false;
 const part = (v: number, rond: boolean, precis = true) => {
-  const p = (v / (rond ? comptes.recettes : comptes.depenses)) * 100;
+  const p = (v / (rond ? RECETTES : DEPENSES)) * 100;
   return p > 0 && p < 0.05 ? "< 0,1\u00a0%" : f(precis ? p : Math.round(p)) + "\u00a0%";
 };
 const etiquette = (nom: string, v: number, rond: boolean) =>
@@ -963,7 +954,7 @@ function etiquettes(rond: boolean) {
     { n, c } = colonnes[+rond],
     milieu = (z: { a: number; b: number }) => h - ((z.a + z.b) / 2 / n) * c,
     l = zones.filter((z) => z.rond === rond && z.nom !== ouvert).reverse();
-  if (rond) l.unshift({ nom: MANQUE, v: comptes.depenses - comptes.recettes, col: "", rond, a: Math.round(comptes.recettes), b: Math.round(comptes.depenses) });
+  if (rond) l.unshift({ nom: MANQUE, v: TROU, col: "", rond, a: Math.round(RECETTES), b: Math.round(DEPENSES) });
   const pas = bureau.matches ? Math.min(20, h / (l.length + 1)) : 19,
     ranger = (l: Zone[], de: number, a: number, plus: number) =>
       caler(
@@ -979,7 +970,7 @@ function etiquettes(rond: boolean) {
   return [...ranger(l.slice(k - tient, k), 0, coupe, 0), ...ranger(l.slice(k), coupe + place, h + plus, plus)];
 }
 function remplir(z: Zone, large: number, c: number) {
-  const { parts, note, src, retraites, autre } = comptes.details[z.nom];
+  const { parts, note, src, retraites, autre } = details[z.nom];
   $("dnom").textContent = `${z.nom} : ${pourcent ? `${part(z.v, z.rond)} des ${z.rond ? "recettes" : "dépenses"}` : f(z.v) + " milliards"}`;
   $("dnote").textContent = note;
   $("dnote").hidden = !note;
@@ -1027,7 +1018,7 @@ function remplir(z: Zone, large: number, c: number) {
 function composer(): Scene {
   const [n, c] = grille(),
     w = bureau.matches ? 2 * n * c + 24 : W(),
-    h = Math.ceil(C27.depenses / n) * c,
+    h = Math.ceil(DEPENSES / n) * c,
     marge = bureau.matches ? Math.max(0, 380 - n * c) : 0;
   maille = { n, c, h, w, marge, coupe: 0, place: 0, propre: 0, autre: 0 };
   colonnes = [
@@ -1036,8 +1027,8 @@ function composer(): Scene {
   ];
   zones = [];
   for (const [blocs, total, rond] of [
-    [comptes.entrees, comptes.recettes, true],
-    [comptes.sorties, comptes.depenses, false],
+    [entrees, RECETTES, true],
+    [sorties, DEPENSES, false],
   ] as const) {
     let s = 0,
       a = 0;
@@ -1081,7 +1072,7 @@ function composer(): Scene {
       });
     };
   for (const y of zones) if (y !== z) for (let i = y.a; i < y.b; i++) poser(i, y.col, y.rond, y.nom);
-  for (let i = Math.round(comptes.recettes); i < Math.round(comptes.depenses); i++) poser(i, css("--manque"), true, MANQUE, 1.5);
+  for (let i = Math.round(RECETTES); i < Math.round(DEPENSES); i++) poser(i, css("--manque"), true, MANQUE, 1.5);
   if (z) {
     const r = $("pile").getBoundingClientRect(),
       base = { c: gros, a: 1, col: z.col, rond: z.rond, zone: z.nom };
@@ -1145,7 +1136,7 @@ function tracer({ jetons, noms, haut }: Scene) {
 function nommer() {
   $("noms").replaceChildren(
     ...[
-      { nom: MANQUE, v: comptes.depenses - comptes.recettes, col: "", rond: true },
+      { nom: MANQUE, v: TROU, col: "", rond: true },
       ...zones.filter((z) => z.rond).reverse(),
       ...zones.filter((z) => !z.rond).reverse(),
     ].map(({ nom, v, col, rond }) => {
@@ -1157,12 +1148,6 @@ function nommer() {
       montant.textContent = etiquette(nom, v, rond);
       pion.style.background = col;
       b.append(pion, montant, bureau.matches || paysage.matches ? nom : (COURTS[nom] ?? nom));
-      const avant = comptes.avant?.[nom];
-      if (avant && !pourcent) {
-        const plus = document.createElement("small");
-        plus.textContent = "+" + f(v - avant);
-        b.append(plus);
-      }
       return b;
     }),
   );
@@ -1238,19 +1223,6 @@ function ouvrir(nom: string) {
   pas();
 }
 $("dfermer").onclick = () => ouvrir("");
-$("vote").onclick = () => {
-  const vote = comptes === C25,
-    an = vote ? "2027" : "2025";
-  comptes = vote ? C27 : C25;
-  ouvert = vise = "";
-  $("vote").textContent = vote ? "Revenir à 2025" : "Voir le budget voté";
-  $("gentre").textContent = "+" + f(Math.round(comptes.recettes));
-  $("gsort").textContent = "−" + f(Math.round(comptes.depenses));
-  for (const e of document.querySelectorAll(".an")) e.textContent = an;
-  for (const e of document.querySelectorAll<HTMLElement>("[data-pour]")) e.hidden = e.dataset.pour !== an;
-  $("noms").replaceChildren();
-  deux();
-};
 $("unite").onclick = () => {
   pourcent = !pourcent;
   $("unite").textContent = pourcent ? "En %" : "En Mds";
@@ -1310,8 +1282,7 @@ function reprendre(e: Etape, pieces: boolean) {
   recu = e.recu;
   choisi = efface = null;
 }
-function recevoir() {
-  const pieces = decoder(location.pathname.match(/^\/b\/([^/]+)$/)?.[1] || location.hash.slice(1));
+function recevoir(pieces = decoder(location.pathname.match(/^\/b\/([^/]+)$/)?.[1] || location.hash.slice(1))) {
   if (!pieces.length) return false;
   ordre = pieces.filter((p) => !creuse(p)).map((p) => p.id);
   couts = pieces.filter(creuse).map((p) => p.id);
@@ -1390,8 +1361,11 @@ function montrer(n: number) {
     bulle();
   }
   if (n === 3) {
-    $("vtitre").textContent = recu ? "Un budget partagé" : "Votre budget";
-    $("vliste").textContent = recu ? "Les mesures" : "Vos mesures";
+    const vote = recu && estVote([...ordre, ...couts]);
+    $("vreel").hidden = !vote;
+    $("vprevu").textContent = f(PREVU) + " milliards";
+    $("vtitre").textContent = vote ? "Le budget voté" : recu ? "Un budget partagé" : "Votre budget";
+    $("vliste").textContent = vote ? "Les principales mesures" : recu ? "Les mesures" : "Vos mesures";
     $("reprendre").textContent = recu ? "Modifier ce budget" : "Changer des pièces";
     $("zero").textContent = recu ? "Faire le mien" : "Recommencer";
     $("partager").textContent = recu ? "Partager ce budget" : "Partager mon budget";
@@ -1403,6 +1377,13 @@ $("accueil").onclick = () => {
   aller(1);
 };
 $("go").onclick = () => aller(2);
+$("vote").onclick = () => {
+  recevoir(VOTE.map((id) => P[id]));
+  chemin = [1, 3];
+  ecran = 3;
+  history.pushState(etape(), "", adresse());
+  montrer(3);
+};
 $("fin").onclick = () => {
   choisi = null;
   aller(3);
@@ -1447,6 +1428,7 @@ addEventListener("popstate", () => {
   } else if (recevoir()) montrer(3);
 });
 $("zero").onclick = () => {
+  if (recu && chemin.length > 1) return history.back();
   const vers = recu ? 1 : 2;
   ordre = [];
   couts = [];

@@ -4,7 +4,6 @@ Jeu : on glisse des mesures débattues dans une boîte et on voit le déficit bo
 public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
 
 - `src/donnees.ts` : comptes de 2025, recettes (`entrees`, Insee, tableau 3.217) et dépenses (`sorties`, tableau 3.301) par bloc, mesures (`v` en milliards par an, `src` = page où le montant est lu).
-- `C25` et `C27` (`src/donnees.ts`) : les deux vues de la page de garde, 2025 à l'ouverture et le budget 2027 voté. Le jeu reste calculé sur 2025.
 - `src/app.ts` : la boîte, le glisser-déposer, le bilan. `outils/build.ts` produit `dist/`.
 - Lancer : `bun install`, `bun run servir`, puis http://127.0.0.1:8429. Avant un push : `bun run build` (types compris).
 - Déployer : `git push` sur `main`, Cloudflare Pages construit (`bun install && bun run build`, sortie `dist`).
@@ -29,16 +28,15 @@ public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
 - Menu des quatre catégories ouvert (téléphone) : le premier toucher dehors le ferme et ne fait rien d'autre (26/12/2026).
 - Haut du jeu (26/12/2026) : une rangée de boutons, « Accueil » et « Recommencer » à gauche, « Voir mon budget » à droite, en haut sur ordinateur, en bas au téléphone. Un seul
   style de bouton : fond gris clair, sans contour ; le noir est réservé à « Voir mon budget » et à la liste choisie. La bulle d'une pièce reste dans la boîte.
-- Vue du budget 2027 voté (26/12/2026), par le bouton « Voir le budget voté » en bas, à côté de « Construire mon budget », sans sélecteur d'année en haut : toutes les administrations, sans les crédits d'impôt (2025 sur la même base : 1 542 et 1 694). Dépenses : article
-  liminaire de la loi de finances. Recettes : calcul, dépenses moins déficit prévu par le Haut Conseil (158,0), sans détail par impôt. Blocs : tableau 10 de
-  l'avis 2026-5, répartition schématique du projet d'octobre, plus les mesures ajoutées ensuite (tableau 5 de l'avis 2026-7). Aucune répartition trouvée
-  pour le texte adopté : ne pas en inventer, et ne pas comparer ces blocs à ceux de 2025, découpés autrement. « Voté » sur la page de garde, à la demande de Sylve.
+- « Voir le budget voté » (26/12/2026) ouvre le bilan du jeu avec les mesures `adopte`, comme si un joueur l'avait construit, même écran et même lien `/b/`, jamais une vue à
+  part. Le déficit du jeu n'est pas le déficit officiel (158, `PREVU`) : toujours écrire les deux, bilan, partage et aperçu du lien compris. « Voté » partout, à la demande de Sylve.
+  Le budget commencé par le joueur est retrouvé au retour (historique).
 - Filtre « Débat 2027 » (26/12/2026) : mesures discutées au Parlement pour le budget 2027, État et Sécu, quel que soit leur sort. `debat` donne le sort et le
   lien ; seulement si l'amendement propose la même mesure au même niveau. Le meilleur total compatible est calculé (`mieux`), jamais écrit à la main.
 - 1 carré = 1 milliard. Une pièce pleine réduit le déficit, une pièce en pointillés le creuse.
 - `de` : qui propose la mesure, jamais qui la chiffre seulement. Les partis sont regroupés par famille. « Tout poser » saute une mesure
   déjà comprise dans une plus grosse de la même origine (25/12/2026).
-- Origine `adopte` : principales mesures du budget 2027 adopté le 18/12/2026 (ids en `27`, plus `def`), montants surtout du Haut Conseil des
+- Origine `adopte` : principales mesures du budget 2027 voté le 18/12/2026 (ids en `27`, plus `def`), montants surtout du Haut Conseil des
   finances publiques. La poser entière ne donne pas les 158 milliards officiels : la base est 2025 et le reste des dépenses augmente.
 - Le filtre par origine est un bouton « Filtrer » qui ouvre un choix (25/12/2026). Jamais de « 3 % » seul : « 3 % du PIB ».
 - Boutons au-dessus des mesures : « Filtrer » à gauche des quatre, sur leurs deux lignes ; un seul style, icônes au trait alignées à gauche, couleur gardée quand un bouton est choisi (25/12/2026).

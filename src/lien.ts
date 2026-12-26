@@ -1,4 +1,4 @@
-import { numeros, P, TROU, type Piece } from "./donnees";
+import { numeros, P, pieces as toutes, TROU, type Piece } from "./donnees";
 
 const LETTRES = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 export const creuse = (p: Piece) => p.g === "dp" || p.g === "rm";
@@ -20,6 +20,8 @@ export const coder = (ids: string[]) => {
     })
     .join("");
 };
+export const VOTE = toutes.filter((p) => p.de.includes("adopte")).map((p) => p.id);
+export const estVote = (ids: string[]) => coder(ids) === coder(VOTE);
 export function decoder(code: string) {
   const pieces: Piece[] = [];
   if (!/^[0-9A-Za-z-]{1,200}$/.test(code)) return pieces;

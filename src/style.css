@@ -624,7 +624,7 @@ button {
   #garde {
     position: relative;
     width: fit-content;
-    margin: 40px auto 0;
+    margin: 16px auto 0;
   }
   #garde .cols {
     display: contents;
@@ -963,22 +963,9 @@ dialog::backdrop {
   padding: 0 8px;
   line-height: 1.2;
 }
-.nom small {
-  color: var(--doux);
-  font-size: 12px;
-}
 .base {
   max-width: 620px;
   margin: 0 auto 16px;
-}
-.avant {
-  display: block;
-}
-@media (max-width: 959px) {
-  .nom small {
-    margin-left: -2px;
-    font-size: 11px;
-  }
 }
 @media (max-width: 429px) {
   #suite button {
@@ -1002,11 +989,6 @@ dialog::backdrop {
 @media (max-width: 959px) {
   .base {
     margin-inline: 0;
-  }
-}
-@media (orientation: landscape) and (min-width: 560px) and (max-width: 799px) {
-  .avant {
-    display: none;
   }
 }
 @media (orientation: landscape) and (min-width: 560px) and (max-width: 659px) {
@@ -1119,4 +1101,7 @@ dialog::backdrop {
   #ptexte {
     grid-row: 2 / 7;
   }
+}
+#vreel a {
+  color: inherit;
 }

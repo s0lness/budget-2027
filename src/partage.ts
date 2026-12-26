@@ -1,5 +1,5 @@
-import { TROU, type Piece } from "./donnees";
-import { deficit, nombre, total } from "./lien";
+import { PREVU, TROU, type Piece } from "./donnees";
+import { deficit, estVote, nombre, total } from "./lien";
 
 const CUBE = 5;
 const RANG = 8;
@@ -28,16 +28,17 @@ export function resultat(pieces: Piece[], adresse: string, recu: boolean) {
     [vert, rouge, blanc] = repartir([plus, moins, Math.max(0, reste)]) as [number, number, number],
     cubes = [..."🟩".repeat(vert) + "🟥".repeat(rouge) + "⬜".repeat(blanc)],
     rangs = Array.from({ length: Math.ceil(cubes.length / RANG) }, (_, i) => cubes.slice(i * RANG, (i + 1) * RANG).join("")),
+    vote = recu && estVote(pieces.map((p) => p.id)),
     inverse = [perdu && `−${nombre(perdu)} de recettes`, ajoute && `+${nombre(ajoute)} de dépenses`].filter(Boolean).join(", ");
   return {
     texte: [
-      `🏛️ ${recu ? "Budget" : "Mon budget"} 2027`,
+      `🏛️ ${recu ? "Budget" : "Mon budget"} 2027${vote ? " voté" : ""}`,
       ...rangs,
       plus && `🟩 +${milliards(plus)} de recettes`,
       moins && `🟥 −${milliards(moins)} de dépenses`,
       inverse && `Creuse le déficit : ${inverse}`,
       reste > 0
-        ? `⬜ ${milliards(reste)} de déficit${reste > TROU ? `, au lieu de ${nombre(TROU)}` : ""}`
+        ? `⬜ ${milliards(reste)} de déficit${vote ? ` dans le jeu, ${nombre(PREVU)} prévus en vrai` : reste > TROU ? `, au lieu de ${nombre(TROU)}` : ""}`
         : `✅ Équilibre${reste < 0 ? `, ${milliards(-reste)} d’excédent` : ""}`,
       adresse,
     ]
