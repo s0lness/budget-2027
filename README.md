@@ -1,3 +1,5 @@
+[![Construire le budget 2027](.github/entete.png)](https://budget-2027.sylve.org)
+
 # budget-2027
 
 **Un jeu pour construire le budget 2027 de la France : on pose des mesures
