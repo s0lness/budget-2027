@@ -1867,3 +1867,75 @@ export const details: Record<
     ],
   },
 };
+export type Comptes = {
+  entrees: [string, number, string][];
+  sorties: [string, number, string][];
+  recettes: number;
+  depenses: number;
+  details: typeof details;
+  avant?: Record<string, number>;
+};
+const H27: [string, string] = ["Haut Conseil des finances publiques, octobre 2026", HCFP5],
+  suite = (avant: number, plus: number, note: string): (typeof details)[string] => ({
+    parts: [
+      ["Comme en 2025", avant],
+      ["En plus en 2027", plus],
+    ],
+    note,
+    src: H27,
+  });
+export const C25: Comptes = { entrees, sorties, recettes: RECETTES, depenses: DEPENSES, details };
+export const C27: Comptes = {
+  recettes: 1629,
+  depenses: 1787,
+  entrees: [["Toutes les recettes", 1629, "#3f5f94"]],
+  sorties: [
+    ["État et ses agences", 464, "#2b5db3"],
+    ["Retraites, hors État", 363, "#b9432f"],
+    ["Collectivités locales", 306, "#9c4f86"],
+    ["Santé, part de la Sécu", 279, "#35a58c"],
+    ["Autres dépenses", 185, "#f0c869"],
+    ["Dette : intérêts payés", 91, "#7a7468"],
+    ["Armées", 63, "#8d6b1d"],
+    ["Contribution à l’Europe", 31, "#1f7a6d"],
+    ["Mesures d’après octobre", 5, "#e8789f"],
+  ],
+  avant: {
+    "Toutes les recettes": 1542,
+    "État et ses agences": 455,
+    "Retraites, hors État": 346,
+    "Collectivités locales": 304,
+    "Santé, part de la Sécu": 265,
+    "Autres dépenses": 183,
+    "Dette : intérêts payés": 66,
+    Armées: 51,
+    "Contribution à l’Europe": 23,
+  },
+  details: {
+    "Toutes les recettes": {
+      ...suite(1542, 87, "Notre calcul : dépenses de la loi de finances moins déficit prévu par le Haut Conseil. Pas de détail complet par impôt trouvé."),
+      src: ["Haut Conseil des finances publiques, décembre 2026", HCFP],
+    },
+    "État et ses agences": suite(455, 9, "Ministères et agences, sans l’argent versé aux collectivités et à la Sécu, ni les armées, la dette et l’Europe. Projet d’octobre."),
+    "Retraites, hors État": suite(346, 17, "Sans les retraites des agents de l’État, en principe comptées avec l’État. Projet d’octobre."),
+    "Collectivités locales": suite(304, 2, "Mairies, départements, régions, toutes leurs dépenses : écoles, routes, aides… Projet d’octobre, abaissé d’environ 2 en décembre."),
+    "Santé, part de la Sécu": suite(265, 14, "Soins, hôpitaux, arrêts maladie, et part de la Sécu dans les maisons de retraite et le handicap. Projet d’octobre."),
+    "Autres dépenses": suite(183, 2, "Le reste, que le Haut Conseil ne détaille pas. Projet d’octobre."),
+    "Dette : intérêts payés": suite(66, 25, "Projet d’octobre, relevé de 2,6 en décembre."),
+    Armées: suite(51, 12, "Projet d’octobre."),
+    "Contribution à l’Europe": suite(23, 8, "Projet d’octobre."),
+    "Mesures d’après octobre": {
+      parts: [
+        ["Retraites de base augmentées comme les prix", 4.3],
+        ["Autres ajouts, dont débats au Parlement", 1.4],
+        ["Jeunes, agriculteurs, outre-mer", 0.8],
+        ["Effort réduit pour les mairies et régions", 0.4],
+        ["Moins d’économies sur les arrêts maladie", 0.3],
+        ["État : contrats d’électricité et crédits", -1.9],
+        ["État et taxes affectées", -0.5],
+      ],
+      note: "Mesures décidées entre le projet et le texte adopté. Les prévisions ont aussi été refaites (intérêts +2,6, fonctionnement +1,7, énergie −3,1, collectivités −2,3) : presque zéro au total, donc pas réparti dans les blocs.",
+      src: ["Haut Conseil des finances publiques, décembre 2026", HCFP],
+    },
+  },
+};

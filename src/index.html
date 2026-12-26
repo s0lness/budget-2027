@@ -26,14 +26,17 @@
   <body class="garde">
     <section id="vue1">
       <h1>Construire le budget 2027</h1>
+      <div id="annees">
+        <button data-an="2025" aria-pressed="true">2025</button><button data-an="2027" aria-pressed="false">2027 adopté</button>
+      </div>
       <p class="doux">
-        En 2025. 1 rond ou 1 carré = 1 milliard d’euros
+        1 rond ou 1 carré = 1 milliard d’euros
         <button id="unite">En Mds</button>
       </p>
       <div id="garde">
         <div class="cols">
-          <div><span class="doux">Ce qui entre</span><b class="rp">+1 562</b></div>
-          <div><span class="doux">Ce qui sort</span><b class="dp">−1 714</b></div>
+          <div><span class="doux">Ce qui entre</span><b class="rp" id="gentre">+1 562</b><small class="doux avant" data-pour="2025">&nbsp;</small><small class="doux avant" data-pour="2027" hidden>1 542 en 2025</small></div>
+          <div><span class="doux">Ce qui sort</span><b class="dp" id="gsort">−1 714</b><small class="doux avant" data-pour="2025">&nbsp;</small><small class="doux avant" data-pour="2027" hidden>1 694 en 2025</small></div>
         </div>
         <div id="pile">
           <canvas id="manque"></canvas><canvas id="deux"></canvas>
@@ -49,6 +52,11 @@
           <div id="noms"></div>
         </div>
       </div>
+      <p class="doux base" data-pour="2025">Comptes de l’Insee, crédits d’impôt compris.</p>
+      <p class="doux base" data-pour="2027" hidden>
+        Total : prévision du budget adopté, crédits d’impôt non comptés. Blocs : répartition schématique du Haut Conseil sur le projet d’octobre, découpée
+        autrement qu’en 2025. En petit, la hausse depuis 2025.
+      </p>
       <button class="grand" id="go">Commencer</button>
     </section>
     <section id="vue2" hidden>

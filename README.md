@@ -8,13 +8,14 @@ vraiment débattues, et on voit le déficit bouger.**
 https://budget-2027.sylve.org
 
 Un carré vaut un milliard d'euros. La page d'accueil montre ce qui entre et ce
-qui sort (chiffres de 2025). Dans le jeu, chaque pièce est une mesure : une
+qui sort, en 2025 ou dans le budget 2027 adopté. Dans le jeu, chaque pièce est une mesure : une
 hausse ou une baisse de recettes ou de dépenses. À la fin, le budget se partage
 par une adresse courte. Rien n'est enregistré.
 
 ## D'où viennent les montants
 
 - Recettes et dépenses de départ : Insee, comptes de la Nation, année 2025.
+- Vue « 2027 adopté » de la page de garde : loi de finances pour 2027 et avis du Haut Conseil des finances publiques.
 - Mesures : Cour des comptes, Haut Conseil des finances publiques, Sénat,
   ministères, Institut des politiques publiques, Institut Montaigne, FIPECO,
   programmes et amendements des partis.

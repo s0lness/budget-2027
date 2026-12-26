@@ -962,3 +962,43 @@ dialog::backdrop {
     white-space: nowrap;
   }
 }
+#annees {
+  display: inline-flex;
+  gap: 6px;
+  margin: 8px 0;
+}
+#annees button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--carte);
+  font-size: 14px;
+  font-weight: 600;
+}
+#annees button[aria-pressed="true"] {
+  background: var(--encre);
+  color: var(--fond);
+}
+.nom small {
+  color: var(--doux);
+  font-size: 12px;
+}
+.base {
+  max-width: 620px;
+  margin: 0 auto 16px;
+}
+.avant {
+  display: block;
+}
+@media (max-width: 959px) {
+  .nom small {
+    margin-left: -2px;
+    font-size: 11px;
+  }
+}
+@media (orientation: landscape) and (min-width: 560px) and (max-width: 959px) {
+  #annees {
+    margin: 4px 0 0;
+  }
+}
