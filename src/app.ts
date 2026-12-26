@@ -1361,7 +1361,9 @@ function apres() {
     recettes = dixieme(entre),
     depenses = dixieme(recettes + ecart),
     long = Math.max(recettes, depenses);
-  $("ventre").textContent = f(recettes);
+  const [ligneEntre, ligneSort] = ["ventre", "vsort"].map((i) => $(i).parentElement!);
+  ecart < 0 ? ligneEntre.before(ligneSort) : ligneSort.before(ligneEntre);
+  $("ventre").textContent = (ecart < 0 ? "+ " : "") + f(recettes);
   $("vsort").textContent = "− " + f(depenses);
   $("vnom").textContent = ecart > 0 ? "Déficit" : ecart < 0 ? "Excédent" : "Équilibre";
   $("vdeficit").textContent = "= " + f(Math.abs(ecart));
