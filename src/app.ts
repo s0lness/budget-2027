@@ -2,7 +2,9 @@ import {
   C25,
   C27,
   DEPENSES,
+  debat,
   origines,
+  sorts,
   P,
   PIB,
   pieces,
@@ -14,6 +16,9 @@ import {
   type Piece,
 } from "./donnees";
 import { coder, creuse, decoder, deficit, nombre as f, total } from "./lien";
+
+type Filtre = Origine | "debat";
+const noms: Record<Filtre, string> = { debat: "Débat 2027 (tous les partis)", ...origines };
 
 type Point = [number, number];
 type Case = { id: string; cle: string };
@@ -55,7 +60,7 @@ let remplace: { id: string; texte: string } | null = null,
   muet: string | null = null,
   doigt = false,
   tri: Groupe = "rp",
-  origine: Origine | "" = "",
+  origine: Filtre | "" = "",
   tenu: string | null = null,
   survol: number | null = null,
   ici = new Map<string, Point>(),
@@ -447,16 +452,34 @@ function carte(p: Piece) {
   const d = document.createElement("div");
   d.className = "piece";
   d.dataset.id = p.id;
-  d.innerHTML = `<button class="prise" aria-label="${p.nom}"><canvas></canvas></button><div><strong>${p.nom}</strong><span class="source"><button class="court" aria-label="Source : ${p.dit}">${court(p.dit)}</button><a href="${p.src}" target="_blank" rel="noopener">${p.dit}</a></span><span class="vire" hidden></span></div><b class="${p.g}">${signe(p)}</b>`;
+  d.innerHTML = `<button class="prise" aria-label="${p.nom}"><canvas></canvas></button><div><strong>${p.nom}</strong><span class="source"><button class="court" aria-label="Source : ${p.dit}">${court(p.dit)}</button><a href="${p.src}" target="_blank" rel="noopener">${p.dit}</a></span>${origine === "debat" ? `<a class="sort" href="${debat[p.id][1]}" target="_blank" rel="noopener">${sorts[debat[p.id][0]]}</a>` : ""}<span class="vire" hidden></span></div><b class="${p.g}">${signe(p)}</b>`;
   const c = bureau.matches ? W() / 23 : 9,
     [w, h] = boiteDe(p, c);
   dessine(toile(d.querySelector("canvas")!, w + 1, h + 1), p, 0, 0, c);
   return d;
 }
+const choisies = (o: Filtre) => pieces.filter((p) => (o === "debat" ? p.id in debat : p.de.includes(o)));
+function mieux(l: Piece[]): number {
+  if (!l.length) return 0;
+  const lies = (p: Piece) => l.filter((a) => p.contre?.includes(a.id)),
+    p = l.reduce((a, b) => (lies(b).length > lies(a).length ? b : a));
+  if (!lies(p).length) return total(l.map((a) => a.v));
+  const reste = l.filter((a) => a !== p);
+  return Math.max(p.v + mieux(reste.filter((a) => !p.contre!.includes(a.id))), mieux(reste));
+}
+function bilanDebat() {
+  const l = choisies("debat"),
+    manque = TROU - mieux(l.filter((p) => !creuse(p)));
+  return `${l.length} mesures. ${
+    manque <= 0
+      ? "Elles suffisent pour l’équilibre."
+      : `Avec elles seules, il manque toujours au moins ${Math.floor(manque)} milliards : l’équilibre est impossible, ${manque > PIB * 0.03 ? "et 3 % du PIB aussi" : "mais 3 % du PIB est possible"}.`
+  }`;
+}
 function lot() {
   const choix: string[] = [];
   if (!origine) return choix;
-  for (const p of pieces.filter((p) => origine && p.de.includes(origine)).sort((a, b) => b.v - a.v))
+  for (const p of choisies(origine).sort((a, b) => b.v - a.v))
     if (!p.contre?.some((c) => choix.includes(c))) choix.push(p.id);
   return choix;
 }
@@ -465,17 +488,19 @@ function liste() {
   $("tri").hidden = $("menu").hidden = !!origine;
   $("menu").replaceChildren(...[...document.querySelector(`#tri [data-t=${tri}]`)!.childNodes].map((n) => n.cloneNode(true)));
   $("lot").hidden = $("sansfiltre").hidden = !origine;
-  $("filtre").querySelector("span")!.textContent = origine ? origines[origine].split(" (")[0] : "Filtrer";
+  $("filtre").querySelector("span")!.textContent = origine ? noms[origine].split(" (")[0] : "Filtrer";
   document.querySelectorAll<HTMLElement>("#choix button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.o === origine)));
   $("lotnote").textContent =
     origine === "adopte"
       ? "Seulement les principales mesures. Le vrai budget prévoit 158 milliards de déficit, car d’autres dépenses augmentent, comme les intérêts de la dette et les retraites."
-      : "Seulement les mesures de ce jeu, pas tout un programme.";
+      : origine === "debat"
+        ? bilanDebat()
+        : "Seulement les mesures de ce jeu, pas tout un programme.";
   const groupes: Groupe[] = origine ? ["rp", "rm", "dp", "dm"] : [tri];
   $("liste").replaceChildren(
     ...groupes.flatMap((g) => {
-      const cartes = pieces
-        .filter((p) => p.g === g && (!origine || p.de.includes(origine)))
+      const cartes = (origine ? choisies(origine) : pieces)
+        .filter((p) => p.g === g)
         .sort((a, b) => b.v - a.v)
         .map(carte);
       if (!origine || !cartes.length) return cartes;
@@ -621,17 +646,17 @@ function lacher(e: PointerEvent) {
 let fini = -1000;
 const filtres = $<HTMLDialogElement>("filtres");
 $("choix").append(
-  ...(Object.entries(origines) as [Origine, string][]).map(([o, nom]) => {
+  ...(Object.entries(noms) as [Filtre, string][]).map(([o, nom]) => {
     const b = document.createElement("button"),
       k = document.createElement("span");
     b.dataset.o = o;
     k.className = "doux";
-    k.textContent = String(pieces.filter((p) => p.de.includes(o)).length);
+    k.textContent = String(choisies(o).length);
     b.append(nom, k);
     return b;
   }),
 );
-function filtrer(o: Origine | "") {
+function filtrer(o: Filtre | "") {
   origine = o;
   filtres.close();
   liste();
@@ -639,7 +664,7 @@ function filtrer(o: Origine | "") {
 $("filtre").onclick = () => filtres.showModal();
 $("sansfiltre").onclick = () => filtrer("");
 $("choix").onclick = (e) => {
-  const o = (e.target as Element).closest("button")?.dataset.o as Origine | undefined;
+  const o = (e.target as Element).closest("button")?.dataset.o as Filtre | undefined;
   if (o) filtrer(o === origine ? "" : o);
 };
 $("ffermer").onclick = () => filtres.close();

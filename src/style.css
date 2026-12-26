@@ -484,7 +484,7 @@ button {
   .piece > div {
     min-width: 0;
   }
-  .piece:not(.ouverte) a {
+  .piece:not(.ouverte) .source a {
     display: none;
   }
   .piece a:focus:not(:focus-visible) {
@@ -1001,4 +1001,8 @@ dialog::backdrop {
   #annees {
     margin: 4px 0 0;
   }
+}
+.piece .sort {
+  display: block;
+  width: fit-content;
 }

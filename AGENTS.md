@@ -33,6 +33,8 @@ public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
   liminaire de la loi de finances. Recettes : calcul, dépenses moins déficit prévu par le Haut Conseil (158,0), sans détail par impôt. Blocs : tableau 10 de
   l'avis 2026-5, répartition schématique du projet d'octobre, plus les mesures ajoutées ensuite (tableau 5 de l'avis 2026-7). Aucune répartition trouvée
   pour le texte adopté : ne pas en inventer, et ne pas comparer ces blocs à ceux de 2025, découpés autrement. « Adopté », pas « voté » (49.3).
+- Filtre « Débat 2027 » (26/12/2026) : mesures discutées au Parlement pour le budget 2027, État et Sécu, quel que soit leur sort. `debat` donne le sort et le
+  lien ; seulement si l'amendement propose la même mesure au même niveau. Le meilleur total compatible est calculé (`mieux`), jamais écrit à la main.
 - 1 carré = 1 milliard. Une pièce pleine réduit le déficit, une pièce en pointillés le creuse.
 - `de` : qui propose la mesure, jamais qui la chiffre seulement. Les partis sont regroupés par famille. « Tout poser » saute une mesure
   déjà comprise dans une plus grosse de la même origine (25/12/2026).
@@ -126,6 +128,11 @@ public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
   17/11/2026, nouveau chiffre du seul RN). Contradictoire : hausses de 10 % sans cotisations (0,8 à 4).
 - Pas entrées : smic à 1 600 € (3,5 à 19), culture et sport 20,2 (10 à 27), prêt au 3e enfant 12,6 (2 à 31), garantie des loyers (0,25 à 3), voitures
   électriques sociales (hors budget), loi immigration de 2024 1,3 (chiffre une règle censurée), transmission d'entreprises 5,3 (déjà exonérée à 75 %).
+- Débat 2027, montants (26/12/2026) : la liste chiffrée du Gouvernement (amendement I-4038) ne donne pour la TVA que la part de l'État ; total = × 304 / 147
+  (télévision, amendement I-1985 du Sénat). `csg12` : la base à 10,6 % est plus étroite que celle de `csgcap`. `vieuxparent` : 0,68 par an, 0,34 la première année.
+- Débat 2027, écartées (26/12/2026) : ce qui annule une hausse du projet (sans effet sur la base 2025), transferts entre l'État et les collectivités, moins de 0,1.
+  Chiffre du seul auteur : APL divisées par deux en HLM (3,1), forfait social (LFI), salariés étrangers (RN), douze petites taxes (Droite républicaine), holdings (PS),
+  complément familial et participation à 5 € (Renaissance). CVAE rétablie : base de 2019 trop ancienne.
 - Recalculés : impôt sur les dividendes à 35 % 1,6 (1,4 à 1,8, le taux est passé de 30 à 31,4 %) ; HLM 0,7 (1 selon la Cour moins 0,3 de location meublée, votée).
 - Grosses mesures : plusieurs gains arrivent en 2030 ou plus tard (gel de l'État, dotations), l'année est sur la carte.
   La synthèse NFP de l'Institut Montaigne colle le mauvais titre au 6,3 : son PDF, p. 15, chiffre l'épargne salariale et les heures supplémentaires, pas la hausse des cotisations retraite.
