@@ -927,7 +927,7 @@ function etiquettes(rond: boolean) {
     milieu = (z: { a: number; b: number }) => h - ((z.a + z.b) / 2 / n) * c,
     l = zones.filter((z) => z.rond === rond && z.nom !== ouvert).reverse();
   if (rond) l.unshift({ nom: MANQUE, v: TROU, col: "", rond, a: Math.round(RECETTES), b: Math.round(DEPENSES) });
-  const pas = bureau.matches ? Math.min(24, h / (l.length + 1)) : 19,
+  const pas = bureau.matches ? Math.min(20, h / (l.length + 1)) : 19,
     ranger = (l: Zone[], de: number, a: number, plus: number) =>
       caler(
         l.map((z) => milieu(z) + plus - de),
