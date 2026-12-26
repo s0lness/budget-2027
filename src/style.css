@@ -450,6 +450,13 @@ button {
   margin: 4px 0 2px;
   font-variant-numeric: tabular-nums;
 }
+@media (min-width: 960px) and (max-width: 1299px) {
+  #bas {
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 0;
+  }
+}
 @media (max-width: 959px) {
   .score,
   #etat,
@@ -608,7 +615,7 @@ button {
   }
 }
 @media (min-width: 960px) {
-  body:not(.jeu) {
+  body {
     padding-bottom: 24px;
   }
   body.garde {
@@ -662,8 +669,28 @@ button {
   #haut {
     border: 0;
   }
+  #bas {
+    position: absolute;
+    left: auto;
+    bottom: auto;
+    top: 12px;
+    padding: 0;
+    border: 0;
+    z-index: auto;
+  }
+  #bas button {
+    width: auto;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+  #bas #accueil {
+    padding: 0 10px;
+    border: 0;
+  }
   .score b {
-    font-size: clamp(30px, 3vw, 44px);
+    font-size: clamp(26px, 3vw, 44px);
     line-height: 1.15;
   }
   #totaux b {

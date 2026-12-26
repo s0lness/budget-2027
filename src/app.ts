@@ -87,7 +87,7 @@ const largeur = () => document.documentElement.clientWidth,
     if (paysage.matches) return [$("haut").clientWidth, Math.max(110, fenetre() - $("bas").offsetHeight - TETE - 24)];
     if (!bureau.matches) return [W(), (8 * W()) / 23];
     const reste = $("haut").offsetHeight - $("boite").offsetHeight;
-    return [$("haut").clientWidth, Math.max(200, innerHeight - $("bas").offsetHeight - reste - TETE - 8)];
+    return [$("haut").clientWidth, Math.max(200, innerHeight - reste - TETE - 16)];
   };
 function cadrer(bout: number) {
   const [l, haut] = espace(),
