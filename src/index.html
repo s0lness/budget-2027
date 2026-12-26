@@ -119,16 +119,13 @@
           <div class="terme dp"><span>Ce qui sort</span><b id="vsort"></b><i><u id="bsort"></u></i></div>
           <div class="terme ecart"><strong id="vnom"></strong><b id="vdeficit"></b><i><u id="becart"></u></i></div>
           <p class="doux" id="vtexte"></p>
+          <div id="accolade" aria-hidden="true"></div>
         </div>
       </div>
       <div id="socle"></div>
       <div id="pied">
-        <button class="grand" id="partager">Partager mon budget</button>
-        <details id="detailmesures">
-          <summary id="vliste"></summary>
-          <div id="mesures"></div>
-        </details>
-        <button class="grand sec" id="reprendre">Changer des pièces</button><button class="grand sec" id="zero">Recommencer</button>
+        <h2 id="vliste"></h2>
+        <div id="mesures"></div>
         <p class="doux note">
           Sans compter les effets sur l’économie : les gens et les entreprises réagissent, les vrais montants seront différents.
         </p>
@@ -140,6 +137,9 @@
           >Haut Conseil des finances publiques</a
         >). Le jeu part des comptes de 2025 et ne compte que ces mesures, pas ce qui augmente à côté, comme les intérêts de la dette.
       </p>
+      </div>
+      <div id="actions">
+        <button class="grand sec" id="zero"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v4h4M3.3 6A5.5 5.5 0 1 1 2.5 8.5" /></svg><span>Recommencer</span></button><button class="grand sec" id="reprendre"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5l.8-3.3 7.6-7.6 2.5 2.5-7.6 7.6zM9.3 4.2l2.5 2.5" /></svg><span>Modifier</span></button><button class="grand" id="partager"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V1.8M4.8 5L8 1.8 11.2 5M3 8.5v5.7h10V8.5" /></svg><span>Partager</span></button>
       </div>
     </section>
     <dialog id="filtres" aria-labelledby="ftitre">

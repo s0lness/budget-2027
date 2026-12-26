@@ -1371,7 +1371,16 @@ function apres() {
   $("becart").style.width = (Math.abs(ecart) / long) * 100 + "%";
   $("operation").classList.toggle("positif", ecart <= 0);
   $("vliste").textContent = recu && estVote(tous) ? `Ses ${tous.length} principales mesures` : compte(tous.length);
-  $<HTMLDetailsElement>("detailmesures").open = bureau.matches;
+  const depuis = $("operation").getBoundingClientRect(),
+    court = $(ecart > 0 ? "bentre" : "bsort").parentElement!.getBoundingClientRect(),
+    bout = $("becart").getBoundingClientRect(),
+    accolade = $("accolade");
+  accolade.hidden = !ecart;
+  accolade.style.left = bout.left - depuis.left - 3 + "px";
+  accolade.style.width = bout.width + 6 + "px";
+  accolade.style.top = court.top - depuis.top - 5 + "px";
+  accolade.style.height = bout.top - court.top + 5 + "px";
+  $("pied").scrollTop = 0;
   $("mesures").innerHTML = tous
     .map((id) => P[id])
     .map((p) => `<div class="mesure" data-id="${p.id}"><i${creuse(p) ? ` class="creuse ${p.g}"` : ""}></i><span>${p.nom}</span><b class="${p.g}">${signe(p)}</b></div>`)
@@ -1410,9 +1419,7 @@ function montrer(n: number) {
     $("vreel").hidden = !vote;
     $("vprevu").textContent = f(PREVU) + " milliards";
     $("vtitre").textContent = vote ? "Le budget voté" : recu ? "Un budget partagé" : "Votre budget";
-    $("reprendre").textContent = recu ? "Modifier ce budget" : "Changer des pièces";
-    $("zero").textContent = recu ? "Faire le mien" : "Recommencer";
-    $("partager").textContent = recu ? "Partager ce budget" : "Partager mon budget";
+    $("zero").lastElementChild!.textContent = recu ? "Faire le mien" : "Recommencer";
     remplace = null;
     apres();
     t0 = 0;

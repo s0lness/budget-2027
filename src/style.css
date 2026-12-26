@@ -1079,23 +1079,25 @@ dialog::backdrop {
   margin-right: 0;
 }
 #operation {
-  margin: 16px 0 20px;
+  position: relative;
+  margin: 12px 0 16px;
 }
 .terme {
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: baseline;
-  gap: 4px 16px;
-  padding: 7px 0;
+  grid-template-columns: 92px 1fr 88px;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
 }
 .terme b {
-  font-size: 22px;
+  font-size: 18px;
   font-variant-numeric: tabular-nums;
   text-align: right;
+  white-space: nowrap;
 }
 .terme i {
-  grid-column: 1 / 3;
-  height: 22px;
+  grid-area: 1 / 2;
+  height: 20px;
 }
 .terme:not(.ecart) i {
   border-radius: 3px;
@@ -1109,35 +1111,49 @@ dialog::backdrop {
 }
 .terme span {
   color: var(--encre);
+  font-size: 15px;
 }
 .ecart {
   margin-top: 5px;
-  padding-top: 11px;
+  padding-top: 9px;
   border-top: 2px solid var(--encre);
+}
+.ecart,
+#accolade {
   color: var(--manque);
 }
-.positif .ecart {
+.positif .ecart,
+.positif #accolade {
   color: var(--rec);
 }
 .ecart b {
-  font-size: 30px;
+  font-size: 23px;
 }
 .ecart strong {
-  font-size: 20px;
+  font-size: 17px;
 }
 .ecart u {
   margin-left: auto;
 }
+#accolade {
+  position: absolute;
+  border: 2px solid;
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  box-shadow:
+    0 0 0 1.5px var(--fond),
+    inset 0 1.5px 0 0 var(--fond),
+    inset 1.5px 0 0 0 var(--fond);
+  clip-path: inset(-2px -2px 0);
+  pointer-events: none;
+}
 #socle {
   margin-bottom: 16px;
 }
-#detailmesures {
-  margin: 16px 0;
-}
 #vliste {
+  margin: 0;
   padding: 8px 0;
-  font-weight: 600;
-  cursor: pointer;
+  font-size: 16px;
 }
 .mesure {
   display: flex;
@@ -1163,6 +1179,54 @@ dialog::backdrop {
 .mesure b {
   font-variant-numeric: tabular-nums;
 }
+#actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+  margin: 0 -16px;
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--trait);
+  background: var(--fond);
+}
+#actions button {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  margin: 0;
+  padding: 0 6px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+#actions .sec {
+  border: 0;
+  background: var(--carte);
+}
+#actions svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body.bilan {
+  padding-bottom: 0;
+}
+@media (max-width: 429px) {
+  #actions button {
+    flex-direction: column;
+    gap: 3px;
+    min-height: 52px;
+    font-size: 13px;
+  }
+}
 @media (min-width: 960px) {
   body.bilan {
     max-width: 1400px;
@@ -1170,47 +1234,57 @@ dialog::backdrop {
   body.bilan #vue3 {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto minmax(120px, 1fr) auto;
     column-gap: 40px;
-    align-items: start;
+    height: 100vh;
   }
   #socle {
-    position: sticky;
-    top: 0;
-    grid-area: 1 / 1 / 3 / 2;
+    grid-area: 1 / 1 / 4 / 2;
+    align-self: start;
+    margin: 0;
     padding-top: 12px;
   }
   #tete,
-  #pied {
+  #pied,
+  #actions {
     grid-column: 2;
   }
   #operation {
-    margin: 8px 0 12px;
+    margin: 8px 0 10px;
   }
   .terme {
     grid-template-columns: 110px 1fr 116px;
-    align-items: center;
-    padding: 3px 0;
-  }
-  .terme i {
-    grid-area: 1 / 2;
-    height: 20px;
+    padding: 4px 0;
   }
   .terme b {
-    grid-column: 3;
+    font-size: 22px;
+  }
+  .terme span {
+    font-size: 16px;
+  }
+  .ecart b {
+    font-size: 30px;
+  }
+  .ecart strong {
+    font-size: 20px;
   }
   .ecart {
-    padding-top: 5px;
+    padding-top: 6px;
   }
-  #pied #partager {
-    min-height: 44px;
-    margin: 0;
+  #pied {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 0 -8px;
+    padding: 0 8px;
+    border-top: 1px solid var(--trait);
   }
-  #detailmesures {
-    margin: 6px 0 12px;
+  #vliste {
+    position: sticky;
+    top: 0;
+    background: var(--fond);
   }
   .mesure {
-    padding: 1.5px 6px;
+    padding: 2px 6px;
     margin: 0 -6px;
     border-radius: 4px;
     font-size: 13.5px;
@@ -1218,10 +1292,8 @@ dialog::backdrop {
   .mesure:hover {
     background: var(--carte);
   }
-  #pied .sec {
-    width: calc(50% - 6px);
-  }
-  #reprendre {
-    margin-right: 12px;
+  #actions {
+    margin: 0 -8px;
+    padding: 10px 8px 12px;
   }
 }
