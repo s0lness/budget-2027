@@ -34,6 +34,7 @@ public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
   finances publiques. La poser entière ne donne pas les 158 milliards officiels : la base est 2025 et le reste des dépenses augmente.
 - Le filtre par origine est un bouton « Filtrer » qui ouvre un choix (25/12/2026). Jamais de « 3 % » seul : « 3 % du PIB ».
 - Boutons au-dessus des mesures : « Filtrer » à gauche des quatre, sur leurs deux lignes ; un seul style, icônes au trait alignées à gauche, couleur gardée quand un bouton est choisi (25/12/2026).
+- Le nombre de mesures posées est écrit à côté du déficit, dans le jeu et dans le bilan (26/12/2026) : sinon « Tout poser » se lit comme le coût d'un programme.
 - « Recommencer » dans le jeu enlève toutes les pièces et garde la liste et le filtre ; il devient « Annuler » tant que rien n'est reposé (26/12/2026).
 - Dans la boîte : survoler ou toucher une pièce ouvre une bulle à côté d'elle, sa croix la retire sur place, toucher ailleurs referme. Pas de barre sous la boîte (25/12/2026).
 - Couleurs de la page de garde : deux blocs voisins doivent contraster nettement (25/12/2026).

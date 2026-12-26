@@ -288,12 +288,14 @@ function bouger(de?: [string, Point][] | null) {
   dire();
   bulle();
 }
+const compte = (n: number) => `${n} mesure${n > 1 ? "s" : ""}`;
 let efface: [string[], string[]] | null = null;
 function dire() {
   const [o, k] = vus(),
     { reste, entre, sort } = chiffres(o, k),
     seuil = PIB * 0.03;
   $("deficit").textContent = (reste < 0 ? "Excédent : " : "Déficit : ") + f(Math.abs(reste)) + " milliards";
+  $("poses").textContent = o.length + k.length ? compte(o.length + k.length) : "";
   $("etat").textContent =
     reste <= 0
       ? "Les comptes sont équilibrés"
@@ -314,8 +316,7 @@ function dire() {
   const titre = document.createElement("b"),
     suite = document.createElement("small");
   titre.textContent = reste > 0.05 ? "Il manque " + f(reste) + " Mds" : reste < -0.05 ? f(-reste) + " Mds de trop" : "Équilibre";
-  suite.textContent = ajoute ? `dont ${f(ajoute)} ajoutés` : "";
-  suite.hidden = !ajoute || reste <= ajoute;
+  suite.textContent = (ajoute && reste > ajoute ? `dont ${f(ajoute)} ajoutés · ` : "") + compte(o.length + k.length);
   r.replaceChildren(titre, suite);
   const { cases, fin } = plan(),
     c = taille(),
@@ -1281,7 +1282,7 @@ function apres() {
   for (let i = bas; i < S + Math.round(moins); i++)
     i < S - Math.round(cs) ? pose(dx, i, css("--gris")) : i < S ? pose(dx, i, teintes.dm[0]) : pose(dx, i, css("--dep"), true);
   $("vdeficit").textContent = (reste < 0 ? "Excédent : " : "Déficit : ") + f(Math.abs(reste)) + " milliards";
-  $("vtexte").textContent = `${f(Math.abs(Math.round((reste / PIB) * 1000) / 10))} % du PIB.`;
+  $("vtexte").textContent = `${f(Math.abs(Math.round((reste / PIB) * 1000) / 10))} % du PIB, avec ${compte(o.length + k.length)}.`;
   $("ventre").textContent = "+" + f(Math.round(entre));
   $("vsort").textContent = "−" + f(Math.round(sort));
   const ligne = (a: string, b: string, g: Groupe) => `<div class="ligne"><span>${a}</span><b class="${g}">${b}</b></div>`,
