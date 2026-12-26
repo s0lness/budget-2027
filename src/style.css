@@ -1154,12 +1154,36 @@ dialog::backdrop {
   margin: 0;
   padding: 8px 0;
   font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+#pas button {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--carte);
+}
+#pas svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .mesure {
   display: flex;
   align-items: baseline;
   gap: 9px;
+  width: 100%;
   padding: 5px 0;
+  border: 0;
+  background: none;
+  text-align: left;
   font-size: 14px;
   line-height: 1.3;
 }
@@ -1218,6 +1242,109 @@ dialog::backdrop {
 }
 body.bilan {
   padding-bottom: 0;
+}
+@media (max-width: 959px) {
+  #pas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #mesures {
+    display: grid;
+    margin: 4px 0 16px;
+  }
+  .mesure {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    align-items: center;
+    padding: 6px 0;
+    font-size: 17px;
+    pointer-events: none;
+  }
+  .mesure.vive {
+    visibility: visible;
+  }
+  .mesure i {
+    width: 16px;
+    height: 16px;
+  }
+  .mesure small {
+    display: block;
+    margin-top: 2px;
+    color: var(--doux);
+    font-size: 14px;
+  }
+  .mesure b {
+    font-size: 22px;
+  }
+  #operation {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    margin: 10px 0 14px;
+  }
+  .terme,
+  .ecart {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .terme i,
+  #accolade {
+    display: none;
+  }
+  .terme b,
+  .ecart b {
+    font-size: 21px;
+  }
+  .terme span,
+  .ecart strong {
+    font-size: 13px;
+    font-weight: 400;
+  }
+  #vtexte {
+    grid-column: 1 / 4;
+    margin-top: 6px;
+    font-size: 13px;
+  }
+}
+@media (orientation: landscape) and (min-width: 560px) and (max-width: 959px) {
+  body.bilan {
+    max-width: none;
+  }
+  body.bilan #vue3 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 270px;
+    grid-template-rows: auto 1fr auto;
+    column-gap: 20px;
+  }
+  #socle {
+    grid-area: 1 / 1 / 3 / 2;
+    margin: 0;
+    padding-top: 8px;
+  }
+  #tete,
+  #pied {
+    grid-column: 2;
+  }
+  #actions {
+    grid-column: 1 / 3;
+  }
+  #vtitre {
+    margin-top: 10px;
+    font-size: 20px;
+  }
+  #operation {
+    margin: 4px 0;
+  }
+  .terme b,
+  .ecart b {
+    font-size: 18px;
+  }
 }
 @media (max-width: 429px) {
   #actions button {
@@ -1278,19 +1405,27 @@ body.bilan {
     padding: 0 8px;
     border-top: 1px solid var(--trait);
   }
-  #vliste {
+  #pas {
     position: sticky;
     top: 0;
     background: var(--fond);
   }
+  #pas button,
+  .mesure small {
+    display: none;
+  }
   .mesure {
+    width: calc(100% + 12px);
     padding: 2px 6px;
     margin: 0 -6px;
     border-radius: 4px;
     font-size: 13.5px;
+    scroll-margin: 42px 0 6px;
   }
-  .mesure:hover {
+  .mesure.vive {
     background: var(--carte);
+    outline: 2px solid var(--encre);
+    outline-offset: -2px;
   }
   #actions {
     margin: 0 -8px;

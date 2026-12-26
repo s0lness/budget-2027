@@ -92,7 +92,11 @@ const largeur = () => document.documentElement.clientWidth,
   taille = () => cote,
   aCote = () => paysage.matches && ecran !== 3,
   espace = (): Point => {
-    if (ecran === 3 && !bureau.matches) return [W(), Math.min(fenetre() * 0.6, W() * 0.85)];
+    if (ecran === 3 && paysage.matches) return [$("socle").clientWidth, fenetre() - $("actions").offsetHeight - TETE - 20];
+    if (ecran === 3 && !bureau.matches) {
+      const pris = ["tete", "pas", "mesures", "actions"].reduce((a, i) => a + $(i).offsetHeight, 0);
+      return [W(), Math.max(150, Math.min(fenetre() - pris - TETE - 62, W() * 1.1))];
+    }
     if (paysage.matches) return [$("haut").clientWidth, Math.max(110, fenetre() - $("bas").offsetHeight - TETE - 24)];
     if (!bureau.matches) return [W(), (8 * W()) / 23];
     const colonne = $(ecran === 3 ? "socle" : "haut"),
@@ -263,6 +267,13 @@ function peindre() {
   }
   const vif = actif(),
     petites = miettes();
+  if (ecran === 3 && vif) {
+    x.globalAlpha = 0.6;
+    x.fillStyle = fond;
+    for (const i of new Set([...cases.keys(), ...couvre.keys()]))
+      if ((cases.get(i)?.id ?? couvre.get(i)) !== vif) x.fillRect(...xy(i), c, c);
+    x.globalAlpha = 1;
+  }
   if (ecran === 3 && c >= 20) {
     const prises = new Set(petites.map((m) => m.i)),
       dites = new Set<string>();
@@ -273,13 +284,16 @@ function peindre() {
       if (dites.has(id) || prises.has(i)) continue;
       dites.add(id);
       const [X, Y] = xy(i);
+      x.globalAlpha = vif && id !== vif ? 0.45 : 1;
       x.fillStyle = creuse(P[id]) ? coul(P[id]) : fond;
       x.fillText(f(P[id].v), X + c / 2, Y + c / 2);
     }
     x.textBaseline = "alphabetic";
+    x.globalAlpha = 1;
   }
   for (const { id, X, Y, h } of petites) {
     const cout = creuse(P[id]);
+    x.globalAlpha = vif && id !== vif ? 0.4 : 1;
     x.fillStyle = cout ? css("--trou") : ton(id);
     x.fillRect(X, Y, c, h);
     x.strokeStyle = cout ? coul(P[id]) : fond;
@@ -287,6 +301,7 @@ function peindre() {
     x.setLineDash(cout ? [3, 2] : []);
     x.strokeRect(X + 0.5, Y, c - 1, h);
   }
+  x.globalAlpha = 1;
   x.setLineDash([]);
   let coin: Point | null = null;
   if (vif) {
@@ -383,7 +398,21 @@ function dire() {
   r.style.left = Math.max(0, Math.min(droite - r.offsetWidth - 4, (gauche + droite - r.offsetWidth) / 2)) + "px";
   r.style.top = TETE + (H * c - r.offsetHeight) / 2 + "px";
 }
+let dedans = false;
+function marquer() {
+  const id = actif(),
+    rang = [...ordre, ...couts].indexOf(id!);
+  for (const m of $("mesures").querySelectorAll<HTMLElement>(".mesure")) {
+    m.classList.toggle("vive", m.dataset.id === id);
+    m.setAttribute("aria-pressed", String(m.dataset.id === choisi));
+  }
+  $("vliste").textContent = rang < 0 || bureau.matches ? titreListe : `${rang + 1} / ${ordre.length + couts.length}`;
+}
+function amener(id: string | null) {
+  if (id && bureau.matches) $("mesures").querySelector(`[data-id="${id}"]`)?.scrollIntoView({ block: "nearest" });
+}
 function bulle() {
+  if (ecran === 3) marquer();
   const b = $("bulle"),
     id = tenu || actif(),
     alerte = tenu ? echange("Enlèvera", [tenu], chasses(tenu)) : "",
@@ -393,7 +422,7 @@ function bulle() {
       .map(([i]) => xy(i))
       .concat(miettes().flatMap((m): Point[] => (m.id === id ? [[m.X, m.Y]] : []))),
     vide = !tenu && !(o.length + k.length);
-  b.hidden = !vide && (!places.length || (!!tenu && !alerte));
+  b.hidden = (ecran === 3 && !(bureau.matches && dedans)) || (!vide && (!places.length || (!!tenu && !alerte)));
   b.classList.toggle("alerte", !!alerte);
   b.classList.toggle("doigt", doigt && !vide && !tenu);
   b.classList.toggle("fixe", !bureau.matches && !vide);
@@ -779,7 +808,10 @@ function trouver(e: MouseEvent, marge = 12) {
     Y = e.clientY - r.top,
     c = taille(),
     { cases, couvre } = plan();
-  const petite = miettes().find((m) => X >= m.X && X < m.X + c && Y >= m.Y - 1 && Y < m.Y + m.h + 1);
+  const loin = (m: Miette) => Math.max(m.Y - Y, 0, Y - m.Y - m.h),
+    petite = miettes()
+      .filter((m) => X >= m.X && X < m.X + c && loin(m) <= (doigt ? 5 : 1))
+      .sort((a, b) => loin(a) - loin(b))[0];
   if (petite) return petite.id;
   let d = marge,
     id: string | null = null;
@@ -797,8 +829,10 @@ $("boite").onclick = (e) => {
   if (ecran !== 3) return;
   const id = trouver(e);
   choisi = id === choisi ? null : id;
+  dedans = true;
   peindre();
   bulle();
+  amener(id);
 };
 $("boite").onpointerdown = (e) => {
   if (ecran === 3) return;
@@ -821,11 +855,19 @@ $("boite").onpointermove = (e) => {
   const id = trouver(e);
   $("boite").style.cursor = id ? (ecran === 3 ? "pointer" : "grab") : "";
   if (id !== muet) muet = null;
+  const autre = id !== pointe || !dedans;
+  dedans = true;
   pointer(muet ? null : id);
+  if (ecran === 3 && autre) {
+    bulle();
+    amener(id);
+  }
 };
 $("cadre").onpointerleave = () => {
   muet = null;
+  dedans = false;
   pointer(null);
+  if (ecran === 3) bulle();
 };
 $("croix").onpointerdown = () => {
   armee = true;
@@ -845,7 +887,7 @@ addEventListener("pointerup", lacher);
 addEventListener("pointercancel", lacher);
 addEventListener("pointerdown", (e: PointerEvent) => {
   const cible = e.target as Element;
-  if (!choisi || cible.closest("#boite, #croix, #vider") || (e.pointerType === "mouse" && cible.closest(".piece") && !cible.closest(".source")))
+  if (!choisi || cible.closest("#boite, #croix, #vider, #mesures, #pas") || (e.pointerType === "mouse" && cible.closest(".piece") && !cible.closest(".source")))
     return;
   choisi = null;
   bouger();
@@ -1353,6 +1395,7 @@ function recevoir(pieces = decoder(location.pathname.match(/^\/b\/([^/]+)$/)?.[1
   chemin = [3];
   return (recu = true);
 }
+let titreListe = "";
 function apres() {
   const tous = [...ordre, ...couts],
     { reste, entre } = chiffres(ordre, couts),
@@ -1362,8 +1405,8 @@ function apres() {
     depenses = dixieme(recettes + ecart),
     long = Math.max(recettes, depenses);
   const [ligneEntre, ligneSort] = ["ventre", "vsort"].map((i) => $(i).parentElement!);
-  ecart < 0 ? ligneEntre.before(ligneSort) : ligneSort.before(ligneEntre);
-  $("ventre").textContent = (ecart < 0 ? "+ " : "") + f(recettes);
+  ecart < 0 && bureau.matches ? ligneEntre.before(ligneSort) : ligneSort.before(ligneEntre);
+  $("ventre").textContent = (ecart < 0 && bureau.matches ? "+ " : "") + f(recettes);
   $("vsort").textContent = "− " + f(depenses);
   $("vnom").textContent = ecart > 0 ? "Déficit" : ecart < 0 ? "Excédent" : "Équilibre";
   $("vdeficit").textContent = "= " + f(Math.abs(ecart));
@@ -1372,7 +1415,7 @@ function apres() {
   $("bsort").style.width = (depenses / long) * 100 + "%";
   $("becart").style.width = (Math.abs(ecart) / long) * 100 + "%";
   $("operation").classList.toggle("positif", ecart <= 0);
-  $("vliste").textContent = recu && estVote(tous) ? `Ses ${tous.length} principales mesures` : compte(tous.length);
+  titreListe = recu && bureau.matches && estVote(tous) ? `Ses ${tous.length} principales mesures` : compte(tous.length);
   const depuis = $("operation").getBoundingClientRect(),
     court = $(ecart > 0 ? "bentre" : "bsort").parentElement!.getBoundingClientRect(),
     bout = $("becart").getBoundingClientRect(),
@@ -1385,7 +1428,7 @@ function apres() {
   $("pied").scrollTop = 0;
   $("mesures").innerHTML = tous
     .map((id) => P[id])
-    .map((p) => `<div class="mesure" data-id="${p.id}"><i${creuse(p) ? ` class="creuse ${p.g}"` : ""}></i><span>${p.nom}</span><b class="${p.g}">${signe(p)}</b></div>`)
+    .map((p) => `<button class="mesure" data-id="${p.id}"><i${creuse(p) ? ` class="creuse ${p.g}"` : ""}></i><span>${p.nom}<small>Touche : ${p.qui}</small></span><b class="${p.g}">${signe(p)}</b></button>`)
     .join("");
   tous.forEach((id, i) => {
     if (!creuse(P[id])) ($("mesures").children[i].firstElementChild as HTMLElement).style.background = ton(id);
@@ -1398,6 +1441,7 @@ function montrer(n: number) {
   document.body.classList.toggle("jeu", n === 2);
   document.body.classList.toggle("bilan", n === 3);
   pointe = null;
+  dedans = false;
   if (n === 2) $("bas").before($("cadre"));
   if (n === 3) $("socle").append($("cadre"));
   scrollTo(0, 0);
@@ -1434,6 +1478,26 @@ $("mesures").onpointerover = (e) => {
   if (e.pointerType === "mouse") pointer((e.target as Element).closest<HTMLElement>(".mesure")?.dataset.id ?? null);
 };
 $("mesures").onpointerleave = () => pointer(null);
+const choisir = (id: string | null) => {
+  choisi = id;
+  peindre();
+  bulle();
+};
+$("mesures").onclick = (e) => {
+  const id = (e.target as Element).closest<HTMLElement>(".mesure")?.dataset.id;
+  if (id && bureau.matches) choisir(id === choisi ? null : id);
+};
+$("mesures").addEventListener("focusin", (e) => {
+  const m = e.target as HTMLElement;
+  if (m.matches(":focus-visible")) pointer(m.dataset.id ?? null);
+});
+$("mesures").addEventListener("focusout", () => pointer(null));
+$("pas").onclick = (e) => {
+  const sens = Number((e.target as Element).closest<HTMLElement>("button")?.dataset.sens),
+    tous = [...ordre, ...couts],
+    i = tous.indexOf(choisi!);
+  if (sens) choisir(tous[i < 0 ? (sens > 0 ? 0 : tous.length - 1) : (i + sens + tous.length) % tous.length]);
+};
 $("accueil").onclick = () => {
   choisi = null;
   aller(1);
