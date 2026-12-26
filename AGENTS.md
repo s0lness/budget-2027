@@ -4,7 +4,7 @@ Jeu : on glisse des mesures débattues dans une boîte et on voit le déficit bo
 public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
 
 - `src/donnees.ts` : comptes de 2025, recettes (`entrees`, Insee, tableau 3.217) et dépenses (`sorties`, tableau 3.301) par bloc, mesures (`v` en milliards par an, `src` = page où le montant est lu).
-- `src/app.ts` : la boîte, le glisser-déposer, le bilan. `build.ts` produit `dist/`.
+- `src/app.ts` : la boîte, le glisser-déposer, le bilan. `outils/build.ts` produit `dist/`.
 - Lancer : `bun install`, `bun run servir`, puis http://127.0.0.1:8429. Avant un push : `bun run build` (types compris).
 - Déployer : `git push` sur `main`, Cloudflare Pages construit (`bun install && bun run build`, sortie `dist`).
 
@@ -102,7 +102,7 @@ public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
   d'argent, école. Électricité 18,3 % et gaz 18,7 % (abonnement à 5,5 % jusqu'en juillet 2025), 60 % des sucreries à 20 %, restaurants 11 %.
   Total 123,4 ; logements neufs et gros travaux par différence.
 - Mesures partagées avec https://github.com/s0lness/presidentielle-2027 (25/12/2026) : `pieces` est la référence, l'autre dépôt en garde une copie. Garder `id`, `v`, `g`,
-  `dit`, `src` stables, et lancer `bun mesures.ts` dans `2027` après tout changement de montant. Aucun lien visible entre les deux sites.
+  `dit`, `src` stables, et lancer `bun outils/mesures.ts` dans `2027` après tout changement de montant. Aucun lien visible entre les deux sites.
 - Marges : 2 points sur les 41 % déplacent chaque taille de 3 à 4 milliards ; sans aucun remboursement, les camions paieraient 5,3 et non 3,9.
 - Au doigt, la croix est au coin de la bulle : sur la pièce, elle recouvrait les petits carrés et retoucher une pièce la supprimait (25/12/2026).
 - Au toucher, la croix apparaît sous le doigt et recevait le même toucher : elle n'agit que si l'appui a commencé sur elle.

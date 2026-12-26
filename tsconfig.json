@@ -9,5 +9,5 @@
     "skipLibCheck": true,
     "lib": ["esnext", "dom", "dom.iterable"]
   },
-  "include": ["src", "functions", "outils", "build.ts"]
+  "include": ["src", "functions", "outils"]
 }
