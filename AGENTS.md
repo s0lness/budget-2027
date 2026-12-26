@@ -35,9 +35,9 @@ public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
   autres pièces pâlissent. Un clic garde le choix, un clic dehors l'enlève. Au téléphone, pas de liste : les cubes et la seule mesure touchée, à une place réservée (les cartes sont
   empilées, une seule visible) ; `‹ 3 / 24 ›` atteint les pièces trop petites ou cachées. L'opération y tient en trois nombres, sans barres ni accolade.
 - Haut du bilan (26/12/2026) : une soustraction posée, ce qui entre − ce qui sort = déficit, avec trois barres à la même échelle. Pas de déficit en titre. Les trois nombres affichés
-  tombent toujours juste. Budget voté : la note sur les 158 milliards est en petit, tout en bas.
+  tombent toujours juste. Aucune note sous le bilan, ni effets sur l'économie ni 158 milliards (demande de Sylve, 26/12/2026).
 - « Voir le budget voté » (26/12/2026) ouvre le bilan du jeu avec les mesures `adopte`, comme si un joueur l'avait construit, même écran et même lien `/b/`, jamais une vue à
-  part. Le déficit du jeu n'est pas le déficit officiel (158, `PREVU`) : toujours écrire les deux, bilan, partage et aperçu du lien compris. « Voté » partout, à la demande de Sylve.
+  part. Le déficit du jeu n'est pas le déficit officiel (158, `PREVU`) : écrire les deux dans le texte partagé et l'aperçu du lien, pas dans le bilan. « Voté » partout, à la demande de Sylve.
   Le budget commencé par le joueur est retrouvé au retour (historique).
 - Filtre « Débat 2027 » (26/12/2026) : mesures discutées au Parlement pour le budget 2027, État et Sécu, quel que soit leur sort. `debat` donne le sort et le
   lien ; seulement si l'amendement propose la même mesure au même niveau. Le meilleur total compatible est calculé (`mieux`), jamais écrit à la main.

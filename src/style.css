@@ -674,9 +674,6 @@ button {
     margin-left: 20px;
   }
 }
-.note {
-  margin: 16px 0;
-}
 #deux.vise {
   cursor: pointer;
 }
@@ -1067,9 +1064,6 @@ dialog::backdrop {
   #ptexte {
     grid-row: 2 / 7;
   }
-}
-#vreel a {
-  color: inherit;
 }
 #vue3 #boite {
   touch-action: auto;

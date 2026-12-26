@@ -8,7 +8,6 @@ import {
   P,
   PIB,
   pieces,
-  PREVU,
   RECETTES,
   sorties,
   TROU,
@@ -1462,8 +1461,6 @@ function montrer(n: number) {
   }
   if (n === 3) {
     const vote = recu && estVote([...ordre, ...couts]);
-    $("vreel").hidden = !vote;
-    $("vprevu").textContent = f(PREVU) + " milliards";
     $("vtitre").textContent = vote ? "Le budget voté" : recu ? "Un budget partagé" : "Votre budget";
     $("zero").lastElementChild!.textContent = recu ? "Faire le mien" : "Recommencer";
     remplace = null;
