@@ -46,7 +46,7 @@ let vu: [number, number] = [0, 0],
   H = 8,
   BOUT = Math.ceil(BASE / H),
   cote = 0;
-const teintes: Record<Groupe, string[]> = { rm: [], dp: [], dm: ["#c4493b", "#d76a5c", "#a3372b"], rp: ["#3a8f5f", "#57a878", "#2a734a"] };
+const teintes: Record<Groupe, string[]> = { rm: [], dp: [], dm: ["#b93a2c", "#d76a5c", "#93291e"], rp: ["#2b7a4b", "#57a878", "#1f5f39"] };
 let remplace: { id: string; texte: string } | null = null,
   ordre: string[] = [],
   couts: string[] = [],
@@ -1314,7 +1314,6 @@ addEventListener("resize", () => {
     scrollTo(0, y);
   }
 });
-matchMedia("(prefers-color-scheme:dark)").addEventListener("change", refaire);
 const debut = () => {
   if (recevoir()) return montrer(3);
   deux();

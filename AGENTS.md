@@ -23,6 +23,8 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
   les noms sont dans les marges, sur téléphone dans le dessin (Sylve, 25/12/2026).
 - Page de garde : un bouton discret passe les chiffres en % des recettes ou des dépenses totales, détails compris ; les pions restent à 1 milliard.
   « Il manque » est en % des dépenses (Sylve, 25/12/2026).
+- Toujours en clair, jamais de mode sombre, avec le thème du jeu de budget de 2027.sylve.org : fond blanc, cartes `#f4f4f2` sans bord,
+  texte `#17181b`, rouge `#b93a2c`, vert `#2b7a4b`, cases vides `#e9e3d5` (Sylve, 26/12/2026).
 - 1 carré = 1 milliard. Une pièce pleine réduit le déficit, une pièce en pointillés le creuse.
 - `de` : qui propose la mesure, jamais qui la chiffre seulement. Les partis sont regroupés par famille. « Tout poser » saute une mesure
   déjà comprise dans une plus grosse de la même origine (demande de Sylve, 25/12/2026).

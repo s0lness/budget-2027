@@ -1,28 +1,16 @@
 :root {
-  --fond: #fbfaf7;
-  --carte: #fff;
-  --encre: #1d1c1a;
-  --doux: #6b6860;
-  --trait: #e4e0d6;
+  color-scheme: light;
+  --fond: #fff;
+  --carte: #f4f4f2;
+  --encre: #17181b;
+  --doux: #5c5f66;
+  --trait: #dededa;
   --dep: #b93a2c;
   --rec: #2b7a4b;
   --manque: #c9711c;
+  --alerte: #a4520a;
   --trou: #e9e3d5;
   --gris: #8d8a80;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fond: #171614;
-    --carte: #22201d;
-    --encre: #f3f0e8;
-    --doux: #a5a096;
-    --trait: #38352f;
-    --dep: #f27a6c;
-    --rec: #5fc48a;
-    --manque: #eb9a4a;
-    --trou: #38342d;
-    --gris: #7f7c73;
-  }
 }
 * {
   box-sizing: border-box;
@@ -184,8 +172,8 @@ button {
   padding: 7px 11px;
   border: 1px solid var(--trait);
   border-radius: 10px;
-  background: var(--carte);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  background: var(--fond);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
   font-size: 14px;
   line-height: 1.3;
   pointer-events: none;
@@ -212,7 +200,7 @@ button {
 }
 #bulle.fixe small {
   display: block;
-  color: var(--manque);
+  color: var(--alerte);
   font-size: 12px;
 }
 #bulle.fixe b {
@@ -281,7 +269,7 @@ button {
   padding: 0 12px;
   border: 1px solid var(--trait);
   border-radius: 10px;
-  background: var(--carte);
+  background: var(--fond);
   font-size: 14px;
   text-align: left;
   text-wrap: balance;
@@ -348,8 +336,7 @@ button {
   align-items: center;
   gap: 12px;
   padding: 8px 12px 8px 8px;
-  border: 1px solid var(--trait);
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--carte);
   margin: 8px 0;
   user-select: none;
@@ -368,7 +355,7 @@ button {
 }
 .piece strong {
   display: block;
-  font-weight: 600;
+  font-weight: 650;
   font-size: 15px;
   line-height: 1.25;
 }
@@ -379,7 +366,7 @@ button {
   padding: 4px 0;
 }
 .alerte {
-  color: var(--manque);
+  color: var(--alerte);
   font-weight: 600;
 }
 .vire {
@@ -389,7 +376,7 @@ button {
   padding: 4px 0;
   font-size: 13px;
   font-weight: 600;
-  color: var(--manque);
+  color: var(--alerte);
 }
 .piece b {
   font-size: 18px;
@@ -569,7 +556,7 @@ button {
     padding: 0 12px;
     border: 1px solid var(--trait);
     border-radius: 10px;
-    background: var(--carte);
+    background: var(--fond);
     font-size: 15px;
     font-weight: 600;
     text-align: left;
@@ -606,8 +593,8 @@ button {
     padding: 4px;
     border: 1px solid var(--trait);
     border-radius: 12px;
-    background: var(--carte);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    background: var(--fond);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
   }
   .tri.ouvert button {
     min-height: 46px;
@@ -741,7 +728,7 @@ dialog {
   padding: 4px 20px calc(16px + env(safe-area-inset-bottom));
   border: 0;
   border-radius: 16px 16px 0 0;
-  background: var(--carte);
+  background: var(--fond);
   color: var(--encre);
   overflow-y: auto;
   overscroll-behavior: contain;
