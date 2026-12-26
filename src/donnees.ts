@@ -66,7 +66,6 @@ const CAE = "https://cae-eco.fr/static/pdf/Focus_124_Fipu_2510231.pdf",
   MEDEF =
     "https://www.medef.com/uploads/media/node/0020/08/17547-medef-strategie-de-redressement-des-finances-publiques-par-la-depense.pdf",
   BAYROU = "https://www.info.gouv.fr/upload/media/content/0001/14/0d2938baa12196593e3aa83620d64fca4c791f3e.pdf",
-  CCNICHES = "https://www.ccomptes.fr/sites/default/files/2026-11/20261109-note-structurelle-Depenses-fiscales.pdf",
   HCFP = "https://www.hcfp.fr/sites/default/files/2026-12/Avis%20HCFP%202026-7%20-%20R%C3%A9v.%20PLF-PLFSS%202027_0.pdf",
   HCFP5 = "https://www.hcfp.fr/sites/default/files/2026-10/Avis%20HCFP%202026-5%20-%20PLF-PLFSS%202027.pdf",
   ICI = "https://www.ici.fr/infos/economie-social/budget-2027-les-grandes-mesures-du-texte-en-passe-d-etre-definitivement-adopte-8867547",

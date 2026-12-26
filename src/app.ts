@@ -160,7 +160,7 @@ function plan() {
 }
 const actif = () => (tenu ? null : pointe || choisi);
 function peindre() {
-  const { o, k, cases, couvre, fin, total } = plan(),
+  const { o, cases, couvre, fin, total } = plan(),
     bout = Math.max(fin, ...[...cases.keys()].map((i) => i + 1));
   cadrer(bout);
   const c = taille(),

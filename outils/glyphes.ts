@@ -1,5 +1,12 @@
 import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
+import { pathToFileURL } from "node:url";
+
+const chrome = process.env.CHROME;
+if (!chrome) {
+  console.error("Indiquer où est Chrome : CHROME=/chemin/vers/chrome bun outils/glyphes.ts");
+  process.exit(1);
+}
 
 const dossier = await mkdtemp(`${tmpdir()}/glyphes-`);
 const page = `<body><script>
@@ -20,9 +27,8 @@ for (const [m, taille] of mots) sprite(m, m, taille);
 document.body.textContent = JSON.stringify(sorties);
 </script>`;
 await Bun.write(`${dossier}/g.html`, `<!doctype html><meta charset="utf-8">${page}`);
-const chrome = process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const dom = await new Response(
-  Bun.spawn([chrome, "--headless", `--user-data-dir=${dossier}/profil`, "--dump-dom", `file:///${dossier.replaceAll("\\", "/")}/g.html`], {
+  Bun.spawn([chrome, "--headless", `--user-data-dir=${dossier}/profil`, "--dump-dom", pathToFileURL(`${dossier}/g.html`).href], {
     stderr: "ignore",
   }).stdout,
 ).text();

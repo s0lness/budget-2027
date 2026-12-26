@@ -1,7 +1,7 @@
 # Construire le budget 2027
 
 Jeu : on glisse des mesures débattues dans une boîte et on voit le déficit bouger. En ligne sur https://budget-2027.sylve.org,
-public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budget-2027. Aucun lien avec 2027.sylve.org.
+public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
 
 - `src/donnees.ts` : comptes de 2025, recettes (`entrees`, Insee, tableau 3.217) et dépenses (`sorties`, tableau 3.301) par bloc, mesures (`v` en milliards par an, `src` = page où le montant est lu).
 - `src/app.ts` : la boîte, le glisser-déposer, le bilan. `build.ts` produit `dist/`.
@@ -11,46 +11,47 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 ## Règles
 
 - Uniquement des mesures débattues, avec un montant lu dans la source. Quatre groupes : `rp` et `rm` recettes en plus et en moins,
-  `dp` et `dm` dépenses en plus et en moins (Sylve, 25/12/2026).
+  `dp` et `dm` dépenses en plus et en moins (25/12/2026).
 - Neutre : décrire, jamais conseiller. Un montant donné par ceux qui proposent la mesure est signalé sur la carte.
 - Textes courts, mots simples, pas de jargon.
-- Page de garde et bilan : ronds pour les recettes, carrés pour les dépenses, sans compter sur la couleur (Sylve, 25/12/2026).
-- Recettes en vert, dépenses en rouge, partout ; orange pour ce qui manque (Sylve, 25/12/2026).
+- Page de garde et bilan : ronds pour les recettes, carrés pour les dépenses, sans compter sur la couleur (25/12/2026).
+- Recettes en vert, dépenses en rouge, partout ; orange pour ce qui manque (25/12/2026).
 - Ce qui entre porte un +, ce qui sort un −, et le déficit est écrit en gros dans le jeu, pas sur la page de garde. Sur ordinateur, la boîte remplit la colonne de gauche :
-  `cadrer` choisit le nombre de rangs selon la fenêtre (Sylve, 25/12/2026).
+  `cadrer` choisit le nombre de rangs selon la fenêtre (25/12/2026).
 - Page de garde : survoler un bloc le fait ressortir, cliquer ouvre son détail sur place, jamais dans une fenêtre : ses pions glissent vers ses sous-parties, le reste
   s'écarte (toute la largeur sur téléphone, dans sa colonne sur ordinateur) (`details`, mêmes tableaux de l'Insee, 2025). Sur ordinateur
-  les noms sont dans les marges, sur téléphone dans le dessin (Sylve, 25/12/2026).
+  les noms sont dans les marges, sur téléphone dans le dessin (25/12/2026).
 - Page de garde : un bouton discret passe les chiffres en % des recettes ou des dépenses totales, détails compris ; les pions restent à 1 milliard.
-  « Il manque » est en % des dépenses (Sylve, 25/12/2026).
+  « Il manque » est en % des dépenses (25/12/2026).
 - Toujours en clair, jamais de mode sombre, avec le thème du jeu de budget de 2027.sylve.org : fond blanc, cartes `#f4f4f2` sans bord,
-  texte `#17181b`, rouge `#b93a2c`, vert `#2b7a4b`, cases vides `#e9e3d5` (Sylve, 26/12/2026).
+  texte `#17181b`, rouge `#b93a2c`, vert `#2b7a4b`, cases vides `#e9e3d5` (26/12/2026).
 - Menu des quatre catégories ouvert (téléphone) : le premier toucher dehors le ferme et ne fait rien d'autre (26/12/2026).
-- Sur ordinateur, pas de barre en bas : « Accueil » et « Voir mon budget » sont petits, en haut à droite du déficit (Sylve, 26/12/2026).
+- Sur ordinateur, pas de barre en bas : « Accueil » et « Voir mon budget » sont petits, en haut à droite du déficit (26/12/2026).
 - 1 carré = 1 milliard. Une pièce pleine réduit le déficit, une pièce en pointillés le creuse.
 - `de` : qui propose la mesure, jamais qui la chiffre seulement. Les partis sont regroupés par famille. « Tout poser » saute une mesure
-  déjà comprise dans une plus grosse de la même origine (demande de Sylve, 25/12/2026).
+  déjà comprise dans une plus grosse de la même origine (25/12/2026).
 - Origine `adopte` : principales mesures du budget 2027 adopté le 18/12/2026 (ids en `27`, plus `def`), montants surtout du Haut Conseil des
   finances publiques. La poser entière ne donne pas les 158 milliards officiels : la base est 2025 et le reste des dépenses augmente.
-- Le filtre par origine est un bouton « Filtrer » qui ouvre un choix (Sylve, 25/12/2026). Jamais de « 3 % » seul : « 3 % du PIB ».
-- Boutons au-dessus des mesures : « Filtrer » à gauche des quatre, sur leurs deux lignes ; un seul style, icônes au trait alignées à gauche, couleur gardée quand un bouton est choisi (Sylve, 25/12/2026).
-- Dans la boîte : survoler ou toucher une pièce ouvre une bulle à côté d'elle, sa croix la retire sur place, toucher ailleurs referme. Pas de barre sous la boîte (Sylve, 25/12/2026).
-- Couleurs de la page de garde : deux blocs voisins doivent contraster nettement (Sylve, 25/12/2026).
-- Une mesure qui en chasserait une autre le dit avant d'être posée : sur sa carte, pendant le glisser, et sous « Tout poser » (Sylve, 25/12/2026).
-  Elle donne aussi le gain ou la perte de l'échange pour le budget, avant et après la pose (Sylve, 26/12/2026).
-- Pas de dosage (« 2 points de TVA ») : une pièce n'existe que si quelqu'un l'a proposée à ce niveau, avec un montant publié (Sylve, 25/12/2026).
+- Le filtre par origine est un bouton « Filtrer » qui ouvre un choix (25/12/2026). Jamais de « 3 % » seul : « 3 % du PIB ».
+- Boutons au-dessus des mesures : « Filtrer » à gauche des quatre, sur leurs deux lignes ; un seul style, icônes au trait alignées à gauche, couleur gardée quand un bouton est choisi (25/12/2026).
+- Dans la boîte : survoler ou toucher une pièce ouvre une bulle à côté d'elle, sa croix la retire sur place, toucher ailleurs referme. Pas de barre sous la boîte (25/12/2026).
+- Couleurs de la page de garde : deux blocs voisins doivent contraster nettement (25/12/2026).
+- Une mesure qui en chasserait une autre le dit avant d'être posée : sur sa carte, pendant le glisser, et sous « Tout poser » (25/12/2026).
+  Elle donne aussi le gain ou la perte de l'échange pour le budget, avant et après la pose (26/12/2026).
+- Pas de dosage (« 2 points de TVA ») : une pièce n'existe que si quelqu'un l'a proposée à ce niveau, avec un montant publié (25/12/2026).
 - Équilibre possible en 8 mesures au moins, recettes et dépenses mêlées (tri du 25/12/2026). La Cour additionne elle-même la pause des
   avancements et l'effort des communes : pas de `contre`.
-- Tri des montants, même règle pour tous les partis (Sylve, 25/12/2026) : une mesure reste si son montant vient d'un organisme qui ne la propose pas
+- Tri des montants, même règle pour tous les partis (25/12/2026) : une mesure reste si son montant vient d'un organisme qui ne la propose pas
   (Cour, Sénat, ministère, IPP, Institut Montaigne…), si une deuxième source le confirme, ou si un calcul simple le retrouve. Un total annoncé par
   son seul auteur sort. Une fourchette large est écrite sur la carte.
-- Budget partagé (Sylve, 25/12/2026) : adresse `/b/` suivi d'une lettre par mesure (écart entre deux numéros, `-` vaut 62). Rien n'est enregistré.
+- Budget partagé (25/12/2026) : adresse `/b/` suivi d'une lettre par mesure (écart entre deux numéros, `-` vaut 62). Rien n'est enregistré.
   `numeros` donne le numéro de chaque mesure : ajouter une mesure neuve à la fin, ne jamais retirer ni déplacer un id, même d'une mesure
   sortie du jeu, sinon les liens déjà envoyés changent de sens. Le lien garde les mesures, pas les montants.
   Les premiers liens (`/#…`) restent lus.
-- Aperçu d'un lien partagé (Sylve, 26/12/2026) : `functions/b/[code].ts` met le déficit dans le titre et sert `/b/CODE.png`, dessinée par `src/image.ts`
+- Aperçu d'un lien partagé (26/12/2026) : `functions/b/[code].ts` met le déficit dans le titre et sert `/b/CODE.png`, dessinée par `src/image.ts`
   sans dépendance (PNG à palette) : déficit et % du PIB en grand, pièces posées en vert et rouge, reste à trouver en orange. Le calcul doit rester
-  sous 10 ms, limite du compte gratuit. Lettres : `src/glyphes.ts`, produit par `bun outils/glyphes.ts` (Chrome), à relancer pour un nouveau mot.
+  sous 10 ms, limite du compte gratuit. Lettres : `src/glyphes.ts`, produit par `CHROME=/chemin/vers/chrome bun outils/glyphes.ts`,
+  à relancer pour un nouveau mot, sur une machine qui a la police Segoe UI.
 - `contre` : mesures incompatibles ou comptées deux fois. L'écrire d'un seul côté suffit, `donnees.ts` complète l'autre.
 
 ## Pièges
@@ -64,15 +65,15 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
   (EIR 2020, pension brute totale), montants multipliés par 1 752 / 1 532 (pension moyenne fin 2024 / fin 2020), 5 650 € de moyenne
   au-dessus de 4 500 €. Le reste (31,5) : maisons de retraite, aide, gestion.
 - Rechargement : `app.js` est dans le `head` avec `blocking="render"`, sinon la page s'affiche un instant sans les blocs. `app.js` et `style.css` sont gardés un an (leur adresse change à chaque version).
-- `retraites` dans `details` : cotisations de l'État pour les retraites de ses agents, déjà dans les salaires, dessinées en carrés vides (Sylve, 25/12/2026).
+- `retraites` dans `details` : cotisations de l'État pour les retraites de ses agents, déjà dans les salaires, dessinées en carrés vides (25/12/2026).
   Police et gendarmerie : crédits 2027 avec moins sans CAS Pensions (14 145 - 9 924, 11 314 - 7 176) ; armées : 59,95 - 50,5.
 - Détails Famille et Arrêts maladie : prestations des comptes de la Sécu (tous régimes, 2025), départements et communes de 2024, reste par différence.
-- « Administration » (fonction 01 hors dette, 122,9) est éclatée (Sylve, 25/12/2026) : communes et autres 52,7 (tableau 3.307, S1313, 01.1 et 01.3), recherche 20,6 (01.4),
+- « Administration » (fonction 01 hors dette, 122,9) est éclatée (25/12/2026) : communes et autres 52,7 (tableau 3.307, S1313, 01.1 et 01.3), recherche 20,6 (01.4),
   Europe 28,3 (versement 23,0, Sénat, plus 01.2), et l'État par différence (21,3 ; détail : missions du budget 2025 exécuté).
 - « Hôpitaux » de l'Insee (07.3) ne contient aucun paiement au privé : les cliniques sont dans 07.2, avec les médecins.
 - Découpages estimés (25/12/2026). Employeurs privés par taille d'établissement : salaire moyen × effectifs × 41 % (taux légal moyen, estimé) moins
   les cotisations exonérées (Urssaf, REPSS 1.6.3, 2025) ; le reste des 304,9 par différence. CSG du travail : moyenne de chaque dixième tirée des
-  déciles de l'Insee (Première 2132, moyenne 2 797 €), soit 32, 43 et 25 % des salaires. Seuils affichés en brut (Sylve, 25/12/2026) :
+  déciles de l'Insee (Première 2132, moyenne 2 797 €), soit 32, 43 et 25 % des salaires. Seuils affichés en brut (25/12/2026) :
   2 238 et 4 441 € nets × 3 693 / 2 797 (brut et net moyens, même source), arrondis à 50 €. Tout seuil de salaire dit « brut » sur sa ligne. Carburants : litres (bilan des transports 2024, G3-5) ×
   0,67 € l'essence, 0,6075 € le gazole, 0,4519 € pour camions et cars (taux remboursé) ; reste par différence.
 - Cotisations par payeur : Insee, tableau 7.301, 2025 (D611 304,9, D613CE 106,6, D613NSI 34,8, D612 52,4). Fonctionnaires de l'État : 7.301 moins 7.306 (7,6).
@@ -84,14 +85,14 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
   Les droits de douane versés à l'Europe (2,9) sont hors du total.
 - Ventes de services par vendeur : ligne P11 des tableaux 3.202 à 3.214 de l'Insee (2025).
 - Seuils des dixièmes (revenu fiscal de référence par part) : fichier DGFiP 2024, lu sur fgeerolf.com/data/desf/nid_25518_ir_deciles_rfr_par_part.html.
-  Affichés en brut mensuel (Sylve, 25/12/2026) : 35 900, 27 300, 22 800, 19 600, 16 900 € divisés par 0,9 (abattement) et 12, puis cotisations salariales
+  Affichés en brut mensuel (25/12/2026) : 35 900, 27 300, 22 800, 19 600, 16 900 € divisés par 0,9 (abattement) et 12, puis cotisations salariales
   déductibles 2024 d'un non-cadre du privé, 1 part (4 057, 3 082, 2 574, 2 213, 1 908), arrondis à 50 €.
   L'impôt par dixième est sur les revenus de 2025 : passer aux seuils 2025 quand ils sortent.
 - TVA par achat (25/12/2026) : payeurs selon le Trésor (Trésor-Éco 371, 2022 : ménages 65,1 %, entreprises 19,4, administrations 14,1, associations 1,5) × 208,8.
   Achats : consommation des ménages par fonction (Insee, 2025, T_CONSO_EFF_FONCTION) × taux / (100 + taux). Hors TVA : loyers, soins, assurances, jeux
   d'argent, école. Électricité 18,3 % et gaz 18,7 % (abonnement à 5,5 % jusqu'en juillet 2025), 60 % des sucreries à 20 %, restaurants 11 %.
   Total 123,4 ; logements neufs et gros travaux par différence.
-- Mesures partagées avec `~/projects/2027` (Sylve, 25/12/2026) : `pieces` est la référence, l'autre dépôt en garde une copie. Garder `id`, `v`, `g`,
+- Mesures partagées avec https://github.com/s0lness/2027 (25/12/2026) : `pieces` est la référence, l'autre dépôt en garde une copie. Garder `id`, `v`, `g`,
   `dit`, `src` stables, et lancer `bun mesures.ts` dans `2027` après tout changement de montant. Aucun lien visible entre les deux sites.
 - Marges : 2 points sur les 41 % déplacent chaque taille de 3 à 4 milliards ; sans aucun remboursement, les camions paieraient 5,3 et non 3,9.
 - Au doigt, la croix est au coin de la bulle : sur la pièce, elle recouvrait les petits carrés et retoucher une pièce la supprimait (25/12/2026).
@@ -118,17 +119,17 @@ public et `noindex` (demande de Sylve, 25/12/2026). Dépôt privé s0lness/budge
 - `src/_headers` interdit tout script extérieur, toute connexion et tout attribut `style` dans le HTML : passer par une classe.
   `no-transform` empêche Cloudflare d'insérer sa mesure d'audience.
 - Les couleurs des canvas viennent du CSS : premier dessin à `load`, jamais avant. Safari lance le script avant que la feuille de style
-  soit là, et tout sortait en noir (vu par Sylve sur iPhone, 25/12/2026).
+  soit là, et tout sortait en noir (vu sur iPhone, 25/12/2026).
 - Au chargement, Safari peut annoncer une largeur nulle et `devicePixelRatio` à 1 : sur écran tactile, `toile` dessine toujours en 3x au moins, sinon tout
-  est flou (vu par Sylve sur iPhone, 25/12/2026).
+  est flou (vu sur iPhone, 25/12/2026).
 - Retraites des fonctionnaires de l'État : l'Insee les compte deux fois en dépenses (cotisation dans les salaires de chaque fonction, pension
   dans Retraites) et une fois en recettes, sans effet sur le déficit (fiche méthodologique protection sociale, base 2020). Ne pas les
   soustraire de l'école sans changer les totaux.
-- La sonde flicker ne juge pas les canvas : regarder la boîte sur des captures.
-- Page de garde sous 960 px (choix de Sylve, 25/12/2026) : deux colonnes, noms à l'extérieur comme sur ordinateur, raccourcis en portrait (`COURTS`).
+- Un contrôle automatique de la page ne voit pas ce qui est dessiné dans les canvas : regarder la boîte sur des captures.
+- Page de garde sous 960 px (25/12/2026) : deux colonnes, noms à l'extérieur comme sur ordinateur, raccourcis en portrait (`COURTS`).
   Une colonne à la fois a été essayée puis retirée ; les noms posés sur les carrés étaient illisibles.
 - Téléphone en paysage (`paysage`) : noms entiers, « Commencer » en haut à droite, jeu côte à côte, explication d'une pièce à droite de la boîte.
-- Jeu en portrait (Sylve, 25/12/2026) : les quatre listes dans un menu, filtre en icône, source courte qui s'ouvre au toucher (`court`), barre du bas basse, « Voir mon budget » caché
+- Jeu en portrait (25/12/2026) : les quatre listes dans un menu, filtre en icône, source courte qui s'ouvre au toucher (`court`), barre du bas basse, « Voir mon budget » caché
   tant que la boîte est vide. Boîte vide : une explication ; ensuite `#reste` (« Il manque 116,1 Mds ») sur les cases restantes. Quatre boutons gardés en paysage et sur ordinateur.
-- Jeu sous 960 px : l'explication d'une pièce s'ouvre sous la boîte quand on touche une pièce posée, pas à la pose, sans place réservée
-  (Sylve : « c'est le bordel », puis « pour gagner de la place »). Déficit et totaux y sont cachés à sa demande ; l'ordinateur les garde.
+- Jeu sous 960 px : l'explication d'une pièce s'ouvre sous la boîte quand on touche une pièce posée, pas à la pose, sans place réservée.
+  Déficit et totaux y sont cachés pour gagner de la place ; l'ordinateur les garde.
