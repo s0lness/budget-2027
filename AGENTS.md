@@ -70,6 +70,8 @@ public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
   (EIR 2020, pension brute totale), montants multipliés par 1 752 / 1 532 (pension moyenne fin 2024 / fin 2020), 5 650 € de moyenne
   au-dessus de 4 500 €. Le reste (31,5) : maisons de retraite, aide, gestion.
 - Rechargement : `app.js` est dans le `head` avec `blocking="render"`, sinon la page s'affiche un instant sans les blocs. `app.js` et `style.css` sont gardés un an (leur adresse change à chaque version).
+- `app.js` et `style.css` portent leur empreinte dans leur nom, et `404.html` existe : avec `?v=`, Cloudflare a gardé un an l'ancien code sous la nouvelle
+  adresse, demandée pendant la mise en ligne (26/12/2026).
 - `retraites` dans `details` : cotisations de l'État pour les retraites de ses agents, déjà dans les salaires, dessinées en carrés vides (25/12/2026).
   Police et gendarmerie : crédits 2027 avec moins sans CAS Pensions (14 145 - 9 924, 11 314 - 7 176) ; armées : 59,95 - 50,5.
 - Détails Famille et Arrêts maladie : prestations des comptes de la Sécu (tous régimes, 2025), départements et communes de 2024, reste par différence.

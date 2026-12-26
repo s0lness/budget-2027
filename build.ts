@@ -1,4 +1,4 @@
-import { cp, mkdir, rm } from "node:fs/promises";
+import { cp, mkdir, rename, rm } from "node:fs/promises";
 import { onRequestGet } from "./functions/b/[code]";
 import { numeros, pieces } from "./src/donnees";
 
@@ -11,12 +11,17 @@ await rm(dist, { recursive: true, force: true });
 await mkdir(dist);
 const { success } = await Bun.build({ entrypoints: [`${src}/app.ts`], outdir: dist, minify: true });
 if (!success) process.exit(1);
-for (const fichier of ["index.html", "style.css", "icone.svg", "apercu.png", "_headers"])
+for (const fichier of ["index.html", "style.css", "icone.svg", "apercu.png", "404.html", "_headers"])
   await cp(`${src}/${fichier}`, `${dist}/${fichier}`);
-let page = await Bun.file(`${dist}/index.html`).text();
-for (const fichier of ["app.js", "style.css"])
-  page = page.replace(`"/${fichier}"`, `"/${fichier}?v=${Bun.hash(await Bun.file(`${dist}/${fichier}`).arrayBuffer()).toString(36)}"`);
-await Bun.write(`${dist}/index.html`, page);
+for (const fichier of ["app.js", "style.css"]) {
+  const nom = fichier.replace(".", `.${Bun.hash(await Bun.file(`${dist}/${fichier}`).arrayBuffer()).toString(36)}.`);
+  await rename(`${dist}/${fichier}`, `${dist}/${nom}`);
+  for (const [ou, avant, apres] of [
+    ["index.html", `"/${fichier}"`, `"/${nom}"`],
+    ["_headers", `/${fichier}`, `/${nom}`],
+  ] as const)
+    await Bun.write(`${dist}/${ou}`, (await Bun.file(`${dist}/${ou}`).text()).replace(avant, apres));
+}
 if (process.argv.includes("--servir")) {
   const politique = (await Bun.file(`${src}/_headers`).text()).match(/Content-Security-Policy: (.*)/i)![1];
   const serveur = Bun.serve({
