@@ -752,8 +752,10 @@ $("croix").onclick = (e) => {
 addEventListener("pointermove", suivre);
 addEventListener("pointerup", lacher);
 addEventListener("pointercancel", lacher);
-addEventListener("pointerdown", (e) => {
-  if (!choisi || (e.target as Element).closest("#boite, #croix")) return;
+addEventListener("pointerdown", (e: PointerEvent) => {
+  const cible = e.target as Element;
+  if (!choisi || cible.closest("#boite, #croix, #vider") || (e.pointerType === "mouse" && cible.closest(".piece") && !cible.closest(".source")))
+    return;
   choisi = null;
   bouger();
 });
