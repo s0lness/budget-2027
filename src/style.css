@@ -1258,9 +1258,11 @@ body.bilan {
   .mesure.vive {
     visibility: visible;
   }
-  .mesure i {
-    width: 16px;
-    height: 16px;
+  .mesure .forme {
+    display: grid;
+    place-items: center;
+    height: auto;
+    margin-right: 5px;
   }
   .mesure small {
     display: block;
@@ -1402,6 +1404,10 @@ body.bilan {
   #pas {
     position: sticky;
     top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 53px;
     background: var(--fond);
   }
   #pas button,
@@ -1414,7 +1420,7 @@ body.bilan {
     margin: 0 -6px;
     border-radius: 4px;
     font-size: 13.5px;
-    scroll-margin: 42px 0 6px;
+    scroll-margin: 55px 0 6px;
   }
   .mesure.vive {
     background: var(--carte);

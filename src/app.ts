@@ -398,6 +398,11 @@ function dire() {
   r.style.top = TETE + (H * c - r.offsetHeight) / 2 + "px";
 }
 let dedans = false;
+function silhouette(c: HTMLCanvasElement, id: string) {
+  const cote = Math.min(14, (bureau.matches ? 44 : 54) / Math.max(...[...ordre, ...couts].flatMap((i) => boiteDe(P[i], 1)))),
+    [w, h] = boiteDe(P[id], cote);
+  dessine(toile(c, w + 1, h + 1), P[id], 0, 0, cote, creuse(P[id]) ? undefined : ton(id));
+}
 function marquer() {
   const id = actif(),
     rang = [...ordre, ...couts].indexOf(id!);
@@ -405,6 +410,8 @@ function marquer() {
     m.classList.toggle("vive", m.dataset.id === id);
     m.setAttribute("aria-pressed", String(m.dataset.id === choisi));
   }
+  $("forme").hidden = rang < 0 || !bureau.matches;
+  if (!$("forme").hidden) silhouette($<HTMLCanvasElement>("forme"), id!);
   $("vliste").textContent = rang < 0 || bureau.matches ? titreListe : `${rang + 1} / ${ordre.length + couts.length}`;
 }
 function amener(id: string | null) {
@@ -483,7 +490,7 @@ const forme = (v: number): Point[] => {
     h = n > 35 ? 8 : n > 20 ? 6 : n > 12 ? 5 : n > 9 ? 4 : n > 3 ? 3 : n > 1 ? 2 : 1;
   return Array.from({ length: n }, (_, i) => [Math.floor(i / h), i % h]);
 };
-function dessine(x: CanvasRenderingContext2D, p: Piece, X: number, Y: number, c: number): Point[] {
+function dessine(x: CanvasRenderingContext2D, p: Piece, X: number, Y: number, c: number, teinte = teintes[p.g][0]): Point[] {
   const F = forme(p.v),
     h = Math.max(...F.map((a) => a[1])),
     pris = new Set(F.map(String)),
@@ -491,7 +498,7 @@ function dessine(x: CanvasRenderingContext2D, p: Piece, X: number, Y: number, c:
   for (const [a, b] of F) {
     const u = X + a * c,
       v = Y + (h - b) * c;
-    x.fillStyle = cout ? css("--trou") : teintes[p.g][0];
+    x.fillStyle = cout ? css("--trou") : teinte;
     x.fillRect(u, v, c + 0.3, c + 0.3);
     x.strokeStyle = cout ? css("--fond") : "rgba(255,255,255,.25)";
     x.lineWidth = 1;
@@ -859,7 +866,7 @@ $("boite").onpointermove = (e) => {
   pointer(muet ? null : id);
   if (ecran === 3 && autre) {
     bulle();
-    amener(id);
+    amener(actif());
   }
 };
 $("cadre").onpointerleave = () => {
@@ -1430,8 +1437,19 @@ function apres() {
     .map((p) => `<button class="mesure" data-id="${p.id}"><i${creuse(p) ? ` class="creuse ${p.g}"` : ""}></i><span>${p.nom}<small>Touche : ${p.qui}</small></span><b class="${p.g}">${signe(p)}</b></button>`)
     .join("");
   tous.forEach((id, i) => {
-    if (!creuse(P[id])) ($("mesures").children[i].firstElementChild as HTMLElement).style.background = ton(id);
+    const pion = $("mesures").children[i].firstElementChild as HTMLElement;
+    if (bureau.matches) {
+      if (!creuse(P[id])) pion.style.background = ton(id);
+      return;
+    }
+    const c = document.createElement("canvas");
+    silhouette(c, id);
+    pion.className = "forme";
+    pion.replaceChildren(c);
   });
+  const formes = [...$("mesures").querySelectorAll<HTMLElement>(".forme")],
+    large = Math.max(0, ...formes.map((i) => i.firstElementChild!.clientWidth));
+  for (const i of formes) i.style.width = large + "px";
 }
 function montrer(n: number) {
   if (n !== 1) ouvert = "";
