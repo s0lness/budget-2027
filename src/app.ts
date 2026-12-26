@@ -1238,17 +1238,19 @@ function ouvrir(nom: string) {
   pas();
 }
 $("dfermer").onclick = () => ouvrir("");
-for (const b of $("annees").children as Iterable<HTMLElement> & HTMLCollection)
-  b.onclick = () => {
-    comptes = b.dataset.an === "2027" ? C27 : C25;
-    ouvert = vise = "";
-    for (const a of $("annees").children) a.setAttribute("aria-pressed", String(a === b));
-    $("gentre").textContent = "+" + f(Math.round(comptes.recettes));
-    $("gsort").textContent = "−" + f(Math.round(comptes.depenses));
-    for (const e of document.querySelectorAll<HTMLElement>("[data-pour]")) e.hidden = e.dataset.pour !== b.dataset.an;
-    $("noms").replaceChildren();
-    deux();
-  };
+$("vote").onclick = () => {
+  const vote = comptes === C25,
+    an = vote ? "2027" : "2025";
+  comptes = vote ? C27 : C25;
+  ouvert = vise = "";
+  $("vote").textContent = vote ? "Revenir à 2025" : "Voir le budget voté";
+  $("gentre").textContent = "+" + f(Math.round(comptes.recettes));
+  $("gsort").textContent = "−" + f(Math.round(comptes.depenses));
+  for (const e of document.querySelectorAll(".an")) e.textContent = an;
+  for (const e of document.querySelectorAll<HTMLElement>("[data-pour]")) e.hidden = e.dataset.pour !== an;
+  $("noms").replaceChildren();
+  deux();
+};
 $("unite").onclick = () => {
   pourcent = !pourcent;
   $("unite").textContent = pourcent ? "En %" : "En Mds";
@@ -1269,7 +1271,7 @@ $("noms").onpointerover = (e) => {
 $("noms").onpointerleave = () => viser("");
 $("vue1").onclick = (e) => {
   const cible = e.target as Element;
-  if (cible.closest("#detail, #go, #unite, #annees")) return;
+  if (cible.closest("#detail, #suite, #unite")) return;
   const nom = cible === $("deux") ? sous(e)?.nom || "" : nomme(e);
   if (nom !== ouvert) ouvrir(nom);
 };
@@ -1376,7 +1378,7 @@ function montrer(n: number) {
   ecran = n;
   noter();
   if (n === 1) {
-    $("go").textContent = ordre.length + couts.length ? "Continuer" : "Commencer";
+    $("go").textContent = ordre.length + couts.length ? "Continuer" : "Construire mon budget";
     deux();
   }
   if (n === 2) {
@@ -1471,7 +1473,7 @@ const debut = () => {
   if (e && e.n > 1) return montrer(e.n);
   if (!e && recevoir()) return montrer(3);
   noter();
-  if (e) $("go").textContent = ordre.length + couts.length ? "Continuer" : "Commencer";
+  if (e) $("go").textContent = ordre.length + couts.length ? "Continuer" : "Construire mon budget";
   deux();
   for (const a of $("manque").getAnimations()) a.currentTime = Date.now() % 1600;
 };

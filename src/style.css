@@ -621,13 +621,10 @@ button {
     min-height: 0;
     padding: 0 6px;
   }
-  #go {
-    max-width: 448px;
-  }
   #garde {
     position: relative;
     width: fit-content;
-    margin: 16px auto 0;
+    margin: 40px auto 0;
   }
   #garde .cols {
     display: contents;
@@ -876,14 +873,6 @@ dialog::backdrop {
   #vue1 {
     position: relative;
   }
-  #go {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: auto;
-    min-height: 44px;
-    padding: 0 22px;
-  }
   .cols {
     margin: 6px 0;
     gap: 14px;
@@ -962,23 +951,17 @@ dialog::backdrop {
     white-space: nowrap;
   }
 }
-#annees {
-  display: inline-flex;
-  gap: 6px;
-  margin: 8px 0;
+#suite {
+  display: flex;
+  gap: 8px;
+  max-width: 480px;
+  margin: 0 auto 16px;
 }
-#annees button {
-  min-height: 44px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--carte);
-  font-size: 14px;
-  font-weight: 600;
-}
-#annees button[aria-pressed="true"] {
-  background: var(--encre);
-  color: var(--fond);
+#suite button {
+  flex: 1;
+  margin: 0;
+  padding: 0 8px;
+  line-height: 1.2;
 }
 .nom small {
   color: var(--doux);
@@ -997,9 +980,45 @@ dialog::backdrop {
     font-size: 11px;
   }
 }
+@media (max-width: 429px) {
+  #suite button {
+    font-size: 14px;
+  }
+}
 @media (orientation: landscape) and (min-width: 560px) and (max-width: 959px) {
-  #annees {
-    margin: 4px 0 0;
+  #suite {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+  }
+  #suite button {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 959px) {
+  .base {
+    margin-inline: 0;
+  }
+}
+@media (orientation: landscape) and (min-width: 560px) and (max-width: 799px) {
+  .avant {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (min-width: 560px) and (max-width: 659px) {
+  body.garde h1 {
+    font-size: 17px;
+  }
+  #suite {
+    gap: 6px;
+  }
+  #suite button {
+    padding: 0 8px;
+    font-size: 12px;
   }
 }
 .piece .sort {

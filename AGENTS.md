@@ -4,7 +4,7 @@ Jeu : on glisse des mesures débattues dans une boîte et on voit le déficit bo
 public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
 
 - `src/donnees.ts` : comptes de 2025, recettes (`entrees`, Insee, tableau 3.217) et dépenses (`sorties`, tableau 3.301) par bloc, mesures (`v` en milliards par an, `src` = page où le montant est lu).
-- `C25` et `C27` (`src/donnees.ts`) : les deux vues de la page de garde, « 2025 » à l'ouverture et « 2027 adopté ». Le jeu reste calculé sur 2025.
+- `C25` et `C27` (`src/donnees.ts`) : les deux vues de la page de garde, 2025 à l'ouverture et le budget 2027 voté. Le jeu reste calculé sur 2025.
 - `src/app.ts` : la boîte, le glisser-déposer, le bilan. `outils/build.ts` produit `dist/`.
 - Lancer : `bun install`, `bun run servir`, puis http://127.0.0.1:8429. Avant un push : `bun run build` (types compris).
 - Déployer : `git push` sur `main`, Cloudflare Pages construit (`bun install && bun run build`, sortie `dist`).
@@ -29,10 +29,10 @@ public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
 - Menu des quatre catégories ouvert (téléphone) : le premier toucher dehors le ferme et ne fait rien d'autre (26/12/2026).
 - Haut du jeu (26/12/2026) : une rangée de boutons, « Accueil » et « Recommencer » à gauche, « Voir mon budget » à droite, en haut sur ordinateur, en bas au téléphone. Un seul
   style de bouton : fond gris clair, sans contour ; le noir est réservé à « Voir mon budget » et à la liste choisie. La bulle d'une pièce reste dans la boîte.
-- Vue « 2027 adopté » (26/12/2026) : toutes les administrations, sans les crédits d'impôt (2025 sur la même base : 1 542 et 1 694). Dépenses : article
+- Vue du budget 2027 voté (26/12/2026), par le bouton « Voir le budget voté » en bas, à côté de « Construire mon budget », sans sélecteur d'année en haut : toutes les administrations, sans les crédits d'impôt (2025 sur la même base : 1 542 et 1 694). Dépenses : article
   liminaire de la loi de finances. Recettes : calcul, dépenses moins déficit prévu par le Haut Conseil (158,0), sans détail par impôt. Blocs : tableau 10 de
   l'avis 2026-5, répartition schématique du projet d'octobre, plus les mesures ajoutées ensuite (tableau 5 de l'avis 2026-7). Aucune répartition trouvée
-  pour le texte adopté : ne pas en inventer, et ne pas comparer ces blocs à ceux de 2025, découpés autrement. « Adopté », pas « voté » (49.3).
+  pour le texte adopté : ne pas en inventer, et ne pas comparer ces blocs à ceux de 2025, découpés autrement. « Voté » sur la page de garde, à la demande de Sylve.
 - Filtre « Débat 2027 » (26/12/2026) : mesures discutées au Parlement pour le budget 2027, État et Sécu, quel que soit leur sort. `debat` donne le sort et le
   lien ; seulement si l'amendement propose la même mesure au même niveau. Le meilleur total compatible est calculé (`mieux`), jamais écrit à la main.
 - 1 carré = 1 milliard. Une pièce pleine réduit le déficit, une pièce en pointillés le creuse.
@@ -155,7 +155,7 @@ public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
 - Un contrôle automatique de la page ne voit pas ce qui est dessiné dans les canvas : regarder la boîte sur des captures.
 - Page de garde sous 960 px (25/12/2026) : deux colonnes, noms à l'extérieur comme sur ordinateur, raccourcis en portrait (`COURTS`).
   Une colonne à la fois a été essayée puis retirée ; les noms posés sur les carrés étaient illisibles.
-- Téléphone en paysage (`paysage`) : noms entiers, « Commencer » en haut à droite, jeu côte à côte, explication d'une pièce à droite de la boîte.
+- Téléphone en paysage (`paysage`) : noms entiers, les deux boutons de la page de garde en haut à droite, jeu côte à côte, explication d'une pièce à droite de la boîte.
 - Jeu en portrait (25/12/2026) : les quatre listes dans un menu, filtre en icône, source courte qui s'ouvre au toucher (`court`), barre du bas basse, « Voir mon budget » caché
   tant que la boîte est vide. Boîte vide : une explication ; ensuite `#reste` (« Il manque 116,1 Mds ») sur les cases restantes. Quatre boutons gardés en paysage et sur ordinateur.
 - Jeu sous 960 px : l'explication d'une pièce s'ouvre sous la boîte quand on touche une pièce posée, pas à la pose, sans place réservée.
