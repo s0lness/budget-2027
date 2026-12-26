@@ -69,3 +69,7 @@ Après un changement, relancer `bun run servir`.
 
 Les règles d'affichage, les calculs et les pièges sont dans
 [`AGENTS.md`](AGENTS.md).
+
+## Licence
+
+Code sous licence [MIT](LICENSE).
