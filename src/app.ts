@@ -749,9 +749,27 @@ function deplier(oui: boolean) {
   $("menu").setAttribute("aria-expanded", String(oui));
 }
 $("menu").onclick = () => deplier(!$("tri").classList.contains("ouvert"));
-addEventListener("pointerdown", (e) => {
-  if (!(e.target as Element).closest("#tri, #menu")) deplier(false);
-});
+let ferme = false;
+addEventListener(
+  "pointerdown",
+  (e) => {
+    ferme = $("tri").classList.contains("ouvert") && !(e.target as Element).closest("#tri, #menu");
+    if (!ferme) return;
+    e.stopPropagation();
+    deplier(false);
+  },
+  true,
+);
+addEventListener(
+  "click",
+  (e: MouseEvent) => {
+    if (!ferme || !e.detail) return;
+    ferme = false;
+    e.stopPropagation();
+    e.preventDefault();
+  },
+  true,
+);
 addEventListener("keydown", (e) => {
   if ((e as KeyboardEvent).key === "Escape") deplier(false);
 });
