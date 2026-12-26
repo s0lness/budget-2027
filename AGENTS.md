@@ -28,8 +28,9 @@ public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
 - Menu des quatre catégories ouvert (téléphone) : le premier toucher dehors le ferme et ne fait rien d'autre (26/12/2026).
 - Haut du jeu (26/12/2026) : une rangée de boutons, « Accueil » et « Recommencer » à gauche, « Voir mon budget » à droite, en haut sur ordinateur, en bas au téléphone. Un seul
   style de bouton : fond gris clair, sans contour ; le noir est réservé à « Voir mon budget » et à la liste choisie. La bulle d'une pièce reste dans la boîte.
-- Bilan (26/12/2026) : chaque mesure est un bloc à sa vraie taille, relié par un ruban à son nom, à qui elle touche et à son montant (`relier`) ; recettes à gauche, dépenses à droite
-  comme sur la page de garde, une seule échelle pour tout l'écran. Tout se lit sans survol. La boîte du jeu y a été essayée puis retirée : presque vide, noms cachés.
+- Bilan (26/12/2026) : la boîte du jeu, figée (`#cadre` y est déplacé, ni croix ni glisser), montant écrit sur les pièces, nom au survol ou au toucher. Une mesure trop petite pour un
+  carré y est une tranche de carré (`miettes`). Sur ordinateur tout tient sur un écran : boîte à gauche, opération et liste d'une ligne par mesure à droite, dans l'ordre et les teintes de
+  la boîte, reliées au survol. Au téléphone la liste est repliée. Des blocs reliés par des rubans ont été essayés puis retirés : trop long.
 - Haut du bilan (26/12/2026) : une soustraction posée, ce qui entre − ce qui sort = déficit, avec trois barres à la même échelle. Pas de déficit en titre. Les trois nombres affichés
   tombent toujours juste. Budget voté : la note sur les 158 milliards est en petit, tout en bas.
 - « Voir le budget voté » (26/12/2026) ouvre le bilan du jeu avec les mesures `adopte`, comme si un joueur l'avait construit, même écran et même lien `/b/`, jamais une vue à
