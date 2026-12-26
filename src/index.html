@@ -112,7 +112,6 @@
       </div>
     </section>
     <section id="vue3" hidden>
-      <div id="recap">
       <h1 id="vtitre">Votre budget</h1>
       <p class="verdict" id="vdeficit"></p>
       <p id="vtexte"></p>
@@ -125,22 +124,23 @@
         >). Le jeu part des comptes de 2025 et ne compte que ces mesures, pas ce qui augmente à côté, comme les intérêts de la dette.
       </p>
       <button class="grand" id="partager">Partager mon budget</button>
-      <div class="cols">
-        <div><span class="doux">Ce qui entre</span><b id="ventre" class="rp"></b></div>
-        <div><span class="doux">Ce qui sort</span><b id="vsort" class="dp"></b></div>
+      <div id="barre" aria-hidden="true"></div>
+      <p id="legende"></p>
+      <p class="doux" id="vdepart"></p>
+      <div id="comptes">
+        <div>
+          <p class="sens"><span class="doux">Ce qui entre</span><b id="ventre" class="rp"></b></p>
+          <div id="gauche"></div>
+        </div>
+        <div>
+          <p class="sens"><span class="doux">Ce qui sort</span><b id="vsort" class="dp"></b></p>
+          <div id="droite"></div>
+        </div>
       </div>
-      <div id="socle"></div>
-      </div>
-      <div>
-      <h2>Qui est touché</h2>
-      <div id="qui"></div>
-      <h2 id="vliste">Vos mesures</h2>
-      <div id="mesures"></div>
       <p class="doux note">
         Sans compter les effets sur l’économie : les gens et les entreprises réagissent, les vrais montants seront différents.
       </p>
       <button class="grand sec" id="reprendre">Changer des pièces</button><button class="grand sec" id="zero">Recommencer</button>
-      </div>
     </section>
     <dialog id="filtres" aria-labelledby="ftitre">
       <h2 id="ftitre" tabindex="-1" autofocus>Montrer les mesures</h2>

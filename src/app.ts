@@ -90,14 +90,11 @@ const largeur = () => document.documentElement.clientWidth,
     return vu[1];
   },
   taille = () => cote,
-  aCote = () => paysage.matches && ecran !== 3,
   espace = (): Point => {
-    if (ecran === 3 && !bureau.matches) return [W(), paysage.matches ? fenetre() * 0.6 : (8 * W()) / 23];
     if (paysage.matches) return [$("haut").clientWidth, Math.max(110, fenetre() - $("bas").offsetHeight - TETE - 24)];
     if (!bureau.matches) return [W(), (8 * W()) / 23];
-    const colonne = $(ecran === 3 ? "recap" : "haut"),
-      reste = colonne.offsetHeight - $("boite").offsetHeight;
-    return [colonne.clientWidth, Math.max(200, innerHeight - reste - TETE - 16)];
+    const reste = $("haut").offsetHeight - $("boite").offsetHeight;
+    return [$("haut").clientWidth, Math.max(200, innerHeight - reste - TETE - 16)];
   };
 function cadrer(bout: number) {
   const [l, haut] = espace(),
@@ -166,26 +163,6 @@ function plan() {
     for (let i = a, n = 0; i < Math.round(s); i++, n++) cases.set(i, { id, cle: id + n });
   }
   return { o, k, cases, couvre, fin: Math.round(TROU + somme(k)), total: TROU + somme(k) };
-}
-type Miette = { id: string; X: number; Y: number; h: number };
-function miettes(): Miette[] {
-  if (ecran !== 3) return [];
-  const { o, k, cases, couvre, fin } = plan(),
-    c = taille(),
-    vues = new Set([...couvre.values(), ...[...cases.values()].map((z) => z.id)]),
-    ranger = (l: string[], de: number, max: number) =>
-      l.flatMap((id) => {
-        const a = de;
-        de += P[id].v;
-        if (vues.has(id)) return [];
-        const i = Math.min(max, Math.floor((a + de) / 2)),
-          bas = Math.min(0.9, Math.max(0, a - i)),
-          h = Math.max(3, (Math.min(1, Math.max(bas + 0.1, de - i)) - bas) * c),
-          [X, Y] = xy(i),
-          descend = Math.floor((i < BASE ? i : i - BASE) / H) % 2;
-        return [{ id, X, Y: descend ? Y + bas * c : Y + c - bas * c - h, h }];
-      });
-  return [...ranger(o, 0, Infinity), ...ranger(k, TROU, fin - 1)];
 }
 const actif = () => (tenu ? null : pointe || choisi);
 function peindre() {
@@ -261,18 +238,7 @@ function peindre() {
       bord(X, Y, n);
     });
   }
-  const vif = actif(),
-    petites = miettes();
-  for (const { id, X, Y, h } of petites) {
-    const cout = creuse(P[id]);
-    x.fillStyle = cout ? css("--trou") : ton(id);
-    x.fillRect(X, Y, c, h);
-    x.strokeStyle = cout ? coul(P[id]) : fond;
-    x.lineWidth = cout ? 1.5 : 1;
-    x.setLineDash(cout ? [3, 2] : []);
-    x.strokeRect(X + 0.5, Y, c - 1, h);
-  }
-  x.setLineDash([]);
+  const vif = actif();
   let coin: Point | null = null;
   if (vif) {
     x.strokeStyle = encre;
@@ -288,7 +254,6 @@ function peindre() {
         });
       }
     x.lineCap = "butt";
-    for (const { id, X, Y, h } of petites) if (id === vif) x.strokeRect(X + 1, Y, c - 2, h);
   }
   const s = Math.round(total - PIB * 0.03);
   x.strokeStyle = encre;
@@ -306,7 +271,7 @@ function peindre() {
   mot("3 % du PIB", s);
   mot("équilibre", fin - 1);
   const croix = $("croix");
-  croix.hidden = !coin || ecran === 3;
+  croix.hidden = !coin;
   if (vif && coin) {
     croix.setAttribute("aria-label", "Retirer : " + P[vif].nom);
     if (bureau.matches && !doigt) {
@@ -373,10 +338,7 @@ function bulle() {
     id = tenu || actif(),
     alerte = tenu ? echange("Enlèvera", [tenu], chasses(tenu)) : "",
     { cases, couvre, o, k } = plan(),
-    places = [...couvre, ...[...cases].map(([i, z]): [number, string] => [i, z.id])]
-      .filter((a) => a[1] === id)
-      .map(([i]) => xy(i))
-      .concat(miettes().flatMap((m): Point[] => (m.id === id ? [[m.X, m.Y]] : []))),
+    places = [...couvre, ...[...cases].map(([i, z]): [number, string] => [i, z.id])].filter((a) => a[1] === id).map(([i]) => xy(i)),
     vide = !tenu && !(o.length + k.length);
   b.hidden = !vide && (!places.length || (!!tenu && !alerte));
   b.classList.toggle("alerte", !!alerte);
@@ -401,8 +363,8 @@ function bulle() {
   alerte ? b.replaceChildren(alerte) : b.replaceChildren(p.nom, fort);
   if (!alerte && remplace?.id === id) b.append(remplace!.texte);
   if (!bureau.matches) {
-    const sommet = aCote() ? 0 : TETE + Math.min(h, H * c) + 6,
-      gauche = aCote() ? w + 20 : 0;
+    const sommet = paysage.matches ? 0 : TETE + Math.min(h, H * c) + 6,
+      gauche = paysage.matches ? w + 20 : 0;
     if (!alerte) {
       const texte = document.createElement("div"),
         nom = document.createElement("span"),
@@ -758,14 +720,12 @@ $("liste").onclick = (e) => {
   posees();
 };
 $("liste").ondragstart = (e) => e.preventDefault();
-function trouver(e: MouseEvent, marge = 12) {
+function trouver(e: PointerEvent, marge = 12) {
   const r = $("boite").getBoundingClientRect(),
     X = e.clientX - r.left,
     Y = e.clientY - r.top,
     c = taille(),
     { cases, couvre } = plan();
-  const petite = miettes().find((m) => X >= m.X && X < m.X + c && Y >= m.Y - 1 && Y < m.Y + m.h + 1);
-  if (petite) return petite.id;
   let d = marge,
     id: string | null = null;
   for (const [i, z] of [...cases].map(([i, z]): [number, string] => [i, z.id]).concat([...couvre].filter(([i]) => !cases.has(i)))) {
@@ -778,15 +738,7 @@ function trouver(e: MouseEvent, marge = 12) {
   }
   return id;
 }
-$("boite").onclick = (e) => {
-  if (ecran !== 3) return;
-  const id = trouver(e);
-  choisi = id === choisi ? null : id;
-  peindre();
-  bulle();
-};
 $("boite").onpointerdown = (e) => {
-  if (ecran === 3) return;
   armee = false;
   const id = trouver(e, choisi ? 1 : 12);
   if (id) saisir(e, id, true);
@@ -804,7 +756,7 @@ function pointer(id: string | null) {
 $("boite").onpointermove = (e) => {
   if (e.pointerType !== "mouse" || geste) return;
   const id = trouver(e);
-  $("boite").style.cursor = id ? (ecran === 3 ? "pointer" : "grab") : "";
+  $("boite").style.cursor = id ? "grab" : "";
   if (id !== muet) muet = null;
   pointer(muet ? null : id);
 };
@@ -1337,43 +1289,130 @@ function recevoir(pieces = decoder(location.pathname.match(/^\/b\/([^/]+)$/)?.[1
   chemin = [3];
   return (recu = true);
 }
+const titres: Record<Groupe, string> = { rp: "Recettes en plus", rm: "Recettes en moins", dm: "Dépenses en moins", dp: "Dépenses en plus" };
+const el = (balise: string, classe: string, ...dedans: (Node | string)[]) => {
+  const e = document.createElement(balise);
+  e.className = classe;
+  e.append(...dedans);
+  return e;
+};
+const trace = (nom: string, attributs: Record<string, string | number>) => {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", nom);
+  for (const [k, v] of Object.entries(attributs)) e.setAttribute(k, String(v));
+  return e;
+};
 function apres() {
-  const [o, k] = [ordre, couts],
-    { reste, entre, sort } = chiffres(o, k);
+  const { reste, entre, sort } = chiffres(ordre, couts),
+    tous = [...ordre, ...couts].map((i) => P[i]).sort((a, b) => b.v - a.v),
+    de = (g: Groupe) => tous.filter((p) => p.g === g),
+    ajoute = somme(couts);
   $("vdeficit").textContent = (reste < 0 ? "Excédent : " : "Déficit : ") + f(Math.abs(reste)) + " milliards";
-  $("vtexte").textContent = `${f(Math.abs(Math.round((reste / PIB) * 1000) / 10))} % du PIB, avec ${compte(o.length + k.length)}.`;
+  $("vtexte").textContent = `${f(Math.abs(Math.round((reste / PIB) * 1000) / 10))} % du PIB, avec ${recu && estVote([...ordre, ...couts]) ? "ses " + tous.length + " principales mesures" : compte(tous.length)}.`;
   $("ventre").textContent = "+" + f(Math.round(entre));
   $("vsort").textContent = "−" + f(Math.round(sort));
-  const tous = [...o, ...k].map((i) => P[i]),
-    noms = [...new Set(tous.map((p) => p.qui))];
-  const mot = { rp: "de recettes", rm: "de recettes", dp: "de dépenses", dm: "de dépenses" };
-  $("qui").innerHTML = noms
-    .map((q): [string, [Groupe, number][]] => [
-      q,
-      (["rp", "rm", "dp", "dm"] as Groupe[])
-        .map((g): [Groupe, number] => [g, total(tous.filter((p) => p.qui === q && p.g === g).map((p) => p.v))])
-        .filter((a) => a[1]),
-    ])
-    .sort((a, b) => b[1].reduce((s, z) => s + z[1], 0) - a[1].reduce((s, z) => s + z[1], 0))
-    .map(
-      ([q, l]) =>
-        `<div class="ligne"><span>${q}</span><span class="valeurs">${l.map(([g, v]) => `<b class="${g}">${g[1] === "p" ? "+" : "−"}${f(v)} ${mot[g]}</b>`).join("")}</span></div>`,
-    )
-    .join("");
-  $("mesures").innerHTML = tous
-    .sort((a, b) => b.v - a.v)
-    .map((p) => `<div class="ligne" data-id="${p.id}"><span>${p.nom}</span><b class="${p.g}">${signe(p)}</b></div>`)
-    .join("");
+  const parts: [string, string, number][] = [
+    ["rp", titres.rp, total(de("rp").map((p) => p.v))],
+    ["dm", titres.dm, total(de("dm").map((p) => p.v))],
+    ["trou", "Il manque", Math.max(0, reste)],
+  ];
+  $("barre").replaceChildren(
+    ...parts
+      .filter((a) => a[2])
+      .map(([g, , v]) => {
+        const e = el("i", g);
+        e.style.flexGrow = String(v);
+        return e;
+      }),
+  );
+  $("legende").replaceChildren(...parts.filter((a) => a[2]).map(([g, nom, v]) => el("span", "", el("i", g), nom + " ", el("b", "", f(v)))));
+  $("vdepart").textContent = `Au départ, il manquait ${f(TROU)} milliards.${ajoute ? ` Ces mesures en ajoutent ${f(ajoute)}.` : ""} 1 carré = 1 milliard.`;
+  const blocs: { g: Groupe; l: Piece[]; lignes: HTMLElement }[] = [];
+  for (const [lieu, groupes] of [
+    ["gauche", ["rp", "rm"]],
+    ["droite", ["dm", "dp"]],
+  ] as [string, Groupe[]][])
+    $(lieu).replaceChildren(
+      ...groupes.flatMap((g) => {
+        const l = de(g);
+        if (!l.length) return [];
+        const lignes = el(
+          "div",
+          "lignes",
+          ...l.map((p) => {
+            const e = el("div", "mesure", el("span", "", p.nom, el("small", "", p.qui)), el("b", g, signe(p)));
+            e.dataset.id = p.id;
+            e.style.flexGrow = String(p.v);
+            return e;
+          }),
+        );
+        blocs.push({ g, l, lignes });
+        return [el("section", "groupe", el("h2", "", titres[g], el("b", g, (g[1] === "p" ? "+" : "−") + f(total(l.map((p) => p.v))))), lignes)];
+      }),
+    );
+  relier(blocs);
 }
+function relier(blocs: { g: Groupe; l: Piece[]; lignes: HTMLElement }[]) {
+  const large = bureau.matches ? 96 : 44,
+    L = bureau.matches ? 150 : 76,
+    somme = total(blocs.flatMap((b) => b.l.map((p) => p.v))),
+    cible = blocs.reduce((a, b) => a + b.lignes.offsetHeight, 0) * 1.15 + 40,
+    cote = (n: number) => Math.min(large / n, (cible * n) / somme);
+  let n = 1;
+  while (n < 12 && n * cote(n) < large * 0.75) n++;
+  const c = cote(n),
+    T = n * c;
+  for (const b of blocs) {
+    const h = (total(b.l.map((p) => p.v)) / n) * c;
+    b.lignes.style.minHeight = h + "px";
+    const H = b.lignes.offsetHeight,
+      svg = trace("svg", { width: L, height: H, "aria-hidden": "true" });
+    let y = (H - h) / 2;
+    b.l.forEach((p, i) => {
+      const e = b.lignes.children[i] as HTMLElement,
+        fin = y + (p.v * c * c) / T,
+        haute = e.offsetTop + 3,
+        basse = e.offsetTop + e.offsetHeight - 3,
+        m = (T + L) / 2,
+        cout = creuse(p),
+        ton = cout ? coul(p) : teintes[p.g][i % 3],
+        g = trace("g", { "data-id": p.id });
+      g.append(
+        trace("path", { d: `M${T} ${y}C${m} ${y} ${m} ${haute} ${L} ${haute}V${basse}C${m} ${basse} ${m} ${fin} ${T} ${fin}Z`, fill: ton, class: "ruban" }),
+        trace("rect", { x: 0, y, width: T, height: fin - y, fill: cout ? css("--trou") : ton }),
+      );
+      let grille = "";
+      for (let k = 1; k < n; k++) grille += `M${k * c} ${y}V${fin}`;
+      for (let k = y + c; k < fin - 1; k += c) grille += `M0 ${k}H${T}`;
+      g.append(trace("path", { d: grille, class: "grille" }));
+      if (cout) g.append(trace("rect", { x: 1, y: y + 1, width: T - 2, height: Math.max(0.5, fin - y - 2), fill: "none", stroke: ton, "stroke-width": 1.5, "stroke-dasharray": "3 2" }));
+      if (i) g.append(trace("path", { d: `M0 ${y}H${T}`, class: "joint" }));
+      svg.append(g);
+      y = fin;
+    });
+    b.lignes.append(svg);
+  }
+}
+let montree = "";
+function eclairer(id: string) {
+  if (id === montree) return;
+  montree = id;
+  $("comptes").classList.toggle("vise", !!id);
+  for (const e of document.querySelectorAll<HTMLElement | SVGElement>("#comptes [data-id]")) e.classList.toggle("vive", e.dataset.id === id);
+}
+const visee = (e: Event) => (e.target as Element).closest<HTMLElement>("[data-id]")?.dataset.id || "";
+$("comptes").onpointerover = (e) => {
+  if (e.pointerType === "mouse") eclairer(visee(e));
+};
+$("comptes").onpointerleave = (e) => {
+  if (e.pointerType === "mouse") eclairer("");
+};
+$("comptes").onclick = (e) => eclairer(visee(e) === montree && doigt ? "" : visee(e));
 function montrer(n: number) {
   if (n !== 1) ouvert = "";
   for (const i of [1, 2, 3]) $("vue" + i).hidden = i !== n;
   document.body.classList.toggle("garde", n === 1);
   document.body.classList.toggle("jeu", n === 2);
   document.body.classList.toggle("bilan", n === 3);
-  pointe = null;
-  if (n === 2) $("bas").before($("cadre"));
-  if (n === 3) $("socle").append($("cadre"));
   scrollTo(0, 0);
   ecran = n;
   noter();
@@ -1394,22 +1433,14 @@ function montrer(n: number) {
     $("vreel").hidden = !vote;
     $("vprevu").textContent = f(PREVU) + " milliards";
     $("vtitre").textContent = vote ? "Le budget voté" : recu ? "Un budget partagé" : "Votre budget";
-    $("vliste").textContent = vote ? "Les principales mesures" : recu ? "Les mesures" : "Vos mesures";
     $("reprendre").textContent = recu ? "Modifier ce budget" : "Changer des pièces";
     $("zero").textContent = recu ? "Faire le mien" : "Recommencer";
     $("partager").textContent = recu ? "Partager ce budget" : "Partager mon budget";
-    remplace = null;
+    montree = "";
+    $("comptes").classList.remove("vise");
     apres();
-    t0 = 0;
-    peindre();
-    dire();
-    bulle();
   }
 }
-$("mesures").onpointerover = (e) => {
-  if (e.pointerType === "mouse") pointer((e.target as Element).closest<HTMLElement>(".ligne")?.dataset.id ?? null);
-};
-$("mesures").onpointerleave = () => pointer(null);
 $("accueil").onclick = () => {
   choisi = null;
   aller(1);

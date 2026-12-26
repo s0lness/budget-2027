@@ -1096,28 +1096,120 @@ dialog::backdrop {
 #vreel a {
   color: inherit;
 }
-#vue3 #boite {
-  touch-action: auto;
-  cursor: default;
+#barre {
+  display: flex;
+  gap: 2px;
+  height: 28px;
+  margin-top: 20px;
+  border-radius: 6px;
+  overflow: hidden;
 }
-#vue3 #bulle.fixe b {
-  margin-right: 0;
+#barre i {
+  flex: 1 1 0;
+  min-width: 3px;
+}
+i.rp {
+  background: var(--rec);
+}
+i.dm {
+  background: var(--dep);
+}
+i.trou {
+  background: var(--trou);
+}
+#legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin: 8px 0 2px;
+  font-size: 14px;
+}
+#legende i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 6px;
+}
+.sens {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 26px;
+}
+.sens b {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.groupe h2 {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 0 8px;
+}
+.lignes {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-left: 76px;
+}
+.lignes svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.mesure {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0 6px 10px;
+  font-size: 15px;
+  line-height: 1.25;
+}
+.mesure small {
+  display: block;
+  color: var(--doux);
+  font-size: 12px;
+}
+.mesure b {
+  font-variant-numeric: tabular-nums;
+}
+.ruban {
+  opacity: 0.16;
+}
+.grille {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.35);
+}
+.joint {
+  stroke: var(--fond);
+  stroke-width: 1.5;
+}
+.vise [data-id] {
+  opacity: 0.4;
+}
+.vise .vive {
+  opacity: 1;
+}
+.vive .ruban {
+  opacity: 0.4;
 }
 @media (min-width: 960px) {
   body.bilan {
-    max-width: 1400px;
+    max-width: 1200px;
   }
-  body.bilan #vue3 {
+  #comptes {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: 40px;
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px;
   }
-  #recap {
-    position: sticky;
-    top: 0;
+  .lignes {
+    padding-left: 150px;
   }
-  #mesures .ligne:hover {
-    background: var(--carte);
+  .bilan .grand {
+    max-width: 448px;
+  }
+  #reprendre {
+    margin-right: 12px;
   }
 }
