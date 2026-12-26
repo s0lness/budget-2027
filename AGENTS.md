@@ -48,6 +48,10 @@ public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
   `numeros` donne le numéro de chaque mesure : ajouter une mesure neuve à la fin, ne jamais retirer ni déplacer un id, même d'une mesure
   sortie du jeu, sinon les liens déjà envoyés changent de sens. Le lien garde les mesures, pas les montants.
   Les premiers liens (`/#…`) restent lus.
+- Recharger la page ou revenir en arrière ne perd rien (26/12/2026) : chaque écran est une étape de l'historique du navigateur, qui porte les mesures
+  posées (`Etape`). Le retour va du bilan au jeu puis à l'accueil. Un budget reçu garde ses propres mesures quand on y revient.
+- Un seul calcul du déficit, en centièmes (`deficit` dans `src/lien.ts`), pour l'écran, le lien, le titre et l'image.
+- Au toucher, le navigateur choisit parfois la source quand on vise le titre : c'est l'endroit touché qui compte (`appui`).
 - Aperçu d'un lien partagé (26/12/2026) : `functions/b/[code].ts` met le déficit dans le titre et sert `/b/CODE.png`, dessinée par `src/image.ts`
   sans dépendance (PNG à palette) : déficit et % du PIB en grand, pièces posées en vert et rouge, reste à trouver en orange. Le calcul doit rester
   sous 10 ms, limite du compte gratuit. Lettres : `src/glyphes.ts`, produit par `CHROME=/chemin/vers/chrome bun outils/glyphes.ts`,

@@ -13,7 +13,7 @@ import {
   type Origine,
   type Piece,
 } from "./donnees";
-import { coder, creuse, decoder, nombre as f } from "./lien";
+import { coder, creuse, decoder, deficit, nombre as f, total } from "./lien";
 
 type Point = [number, number];
 type Case = { id: string; cle: string };
@@ -130,12 +130,11 @@ const vus = (): [string[], string[]] => {
   }
   return [o, k];
 };
-const somme = (l: string[]) => l.reduce((a, id) => a + P[id].v, 0);
+const somme = (l: string[]) => total(l.map((id) => P[id].v));
 const chiffres = (o: string[], k: string[]) => {
-  const de = (l: string[], t: (id: string) => boolean) => somme(l.filter(t)),
-    reste = TROU + somme(k) - somme(o);
+  const de = (l: string[], t: (id: string) => boolean) => somme(l.filter(t));
   return {
-    reste,
+    reste: deficit([...o, ...k].map((id) => P[id])),
     entre: RECETTES + de(o, (i) => P[i].g === "rp") - de(k, (i) => P[i].g === "rm"),
     sort: DEPENSES - de(o, (i) => P[i].g === "dm") + de(k, (i) => P[i].g === "dp"),
   };
@@ -480,7 +479,7 @@ function liste() {
 }
 const posee = (id: string) => ordre.includes(id) || couts.includes(id);
 const chasses = (id: string) => (posee(id) ? [] : (P[id].contre || []).filter(posee));
-const effet = (l: string[]) => l.reduce((a, id) => a + (creuse(P[id]) ? -P[id].v : P[id].v), 0);
+const effet = (l: string[]) => total(l.map((id) => (creuse(P[id]) ? -P[id].v : P[id].v)));
 const echange = (mot: string, viennent: string[], partent: string[]) => {
   if (!partent.length) return "";
   const net = effet(viennent) - effet(partent),
@@ -511,6 +510,7 @@ function posees() {
   $("lotvire").textContent = partants;
   $("lotvire").hidden = !partants;
   $("tout").textContent = lot().every(posee) ? "Tout retirer" : "Tout poser";
+  noter();
 }
 function oter(id: string) {
   if (pointe === id) pointe = null;
@@ -645,7 +645,9 @@ $("tout").onclick = () => {
   bouger();
   posees();
 };
+let appui = 0;
 $("liste").onpointerdown = (e) => {
+  appui = e.clientY;
   const cible = e.target as Element,
     d = cible.closest<HTMLElement>(".piece");
   if (!d || cible.closest(".source")) return;
@@ -655,12 +657,15 @@ $("liste").onpointerdown = (e) => {
 $("liste").onclick = (e) => {
   const cible = e.target as Element,
     d = cible.closest<HTMLElement>(".piece");
-  if (cible.closest(".court")) {
+  const source = cible.closest(".source"),
+    titre = !!source && !!e.detail && appui < source.getBoundingClientRect().top;
+  if (titre) e.preventDefault();
+  if (!titre && cible.closest(".court")) {
     d!.classList.add("ouverte");
     d!.querySelector("a")!.focus({ preventScroll: true });
     return;
   }
-  if (!d || cible.closest("a") || performance.now() - fini < 250) return;
+  if (!d || (!titre && cible.closest("a")) || performance.now() - fini < 250) return;
   const id = d.dataset.id!;
   if (posee(id)) {
     oter(id);
@@ -1197,12 +1202,44 @@ $("vue1").onclick = (e) => {
 addEventListener("keydown", (e: KeyboardEvent) => {
   if (e.key === "Escape" && ouvert) ouvrir("");
 });
-let recu = false;
+type Etape = { n: number; chemin: number[]; o: string[]; k: string[]; recu: boolean };
+let recu = false,
+  chemin = [1],
+  ecran = 1;
+history.scrollRestoration = "manual";
+const etape = (): Etape => ({ n: ecran, chemin, o: ordre, k: couts, recu });
+const adresse = () => (ecran === 3 ? "/b/" + coder([...ordre, ...couts]) : "/");
+function noter() {
+  if (JSON.stringify(history.state) !== JSON.stringify(etape())) history.replaceState(etape(), "", adresse());
+}
+function aller(n: number) {
+  const recule = recu ? -1 : chemin.indexOf(n);
+  if (recule >= 0) {
+    if (recule < chemin.length - 1) history.go(recule - chemin.length + 1);
+    else montrer(n);
+    return;
+  }
+  chemin = recu ? [n] : [...chemin, n];
+  recu = false;
+  ecran = n;
+  history.pushState(etape(), "", adresse());
+  montrer(n);
+}
+function reprendre(e: Etape, pieces: boolean) {
+  if (pieces) {
+    ordre = e.o.filter((id) => P[id]);
+    couts = e.k.filter((id) => P[id]);
+  }
+  chemin = e.chemin;
+  recu = e.recu;
+  choisi = null;
+}
 function recevoir() {
   const pieces = decoder(location.pathname.match(/^\/b\/([^/]+)$/)?.[1] || location.hash.slice(1));
   if (!pieces.length) return false;
   ordre = pieces.filter((p) => !creuse(p)).map((p) => p.id);
   couts = pieces.filter(creuse).map((p) => p.id);
+  chemin = [3];
   return (recu = true);
 }
 function apres() {
@@ -1242,7 +1279,7 @@ function apres() {
     .map((q): [string, [Groupe, number][]] => [
       q,
       (["rp", "rm", "dp", "dm"] as Groupe[])
-        .map((g): [Groupe, number] => [g, tous.filter((p) => p.qui === q && p.g === g).reduce((a, p) => a + p.v, 0)])
+        .map((g): [Groupe, number] => [g, total(tous.filter((p) => p.qui === q && p.g === g).map((p) => p.v))])
         .filter((a) => a[1]),
     ])
     .sort((a, b) => b[1].reduce((s, z) => s + z[1], 0) - a[1].reduce((s, z) => s + z[1], 0))
@@ -1262,8 +1299,8 @@ function montrer(n: number) {
   document.body.classList.toggle("garde", n === 1);
   document.body.classList.toggle("jeu", n === 2);
   scrollTo(0, 0);
-  history.replaceState(null, "", n === 3 ? "/b/" + coder([...ordre, ...couts]) : "/");
-  if (n === 2) recu = false;
+  ecran = n;
+  noter();
   if (n === 1) {
     $("go").textContent = ordre.length + couts.length ? "Continuer" : "Commencer";
     deux();
@@ -1287,14 +1324,14 @@ function montrer(n: number) {
 }
 $("accueil").onclick = () => {
   choisi = null;
-  montrer(1);
+  aller(1);
 };
-$("go").onclick = () => montrer(2);
+$("go").onclick = () => aller(2);
 $("fin").onclick = () => {
   choisi = null;
-  montrer(3);
+  aller(3);
 };
-$("reprendre").onclick = () => montrer(2);
+$("reprendre").onclick = () => aller(2);
 $("partager").onclick = async () => {
   const url = location.href;
   if (matchMedia("(pointer: coarse)").matches && navigator.share) {
@@ -1307,8 +1344,12 @@ $("partager").onclick = async () => {
   );
   setTimeout(() => ($("partager").textContent = "Partager"), 2000);
 };
-addEventListener("hashchange", () => {
-  if (recevoir()) montrer(3);
+addEventListener("popstate", () => {
+  const e = history.state as Etape | null;
+  if (e) {
+    reprendre(e, e.recu || recu);
+    montrer(e.n);
+  } else if (recevoir()) montrer(3);
 });
 $("zero").onclick = () => {
   const vers = recu ? 1 : 2;
@@ -1317,8 +1358,7 @@ $("zero").onclick = () => {
   choisi = null;
   tri = "rp";
   origine = "";
-  recu = false;
-  montrer(vers);
+  aller(vers);
 };
 const refaire = () => montrer([1, 2, 3].find((i) => !$("vue" + i).hidden)!);
 const cadre = () => largeur() + (bureau.matches ? "x" + innerHeight : "");
@@ -1333,7 +1373,12 @@ addEventListener("resize", () => {
   }
 });
 const debut = () => {
-  if (recevoir()) return montrer(3);
+  const e = history.state as Etape | null;
+  if (e) reprendre(e, true);
+  if (e && e.n > 1) return montrer(e.n);
+  if (!e && recevoir()) return montrer(3);
+  noter();
+  if (e) $("go").textContent = ordre.length + couts.length ? "Continuer" : "Commencer";
   deux();
   for (const a of $("manque").getAnimations()) a.currentTime = Date.now() % 1600;
 };

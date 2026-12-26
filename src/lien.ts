@@ -4,9 +4,10 @@ const LETTRES = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
 export const creuse = (p: Piece) => p.g === "dp" || p.g === "rm";
 export const nombre = (m: number) =>
   ((n) => n.toLocaleString("fr-FR", { maximumFractionDigits: 1, minimumFractionDigits: n % 1 && Math.abs(n) < 1000 ? 1 : 0 }))(
-    Math.round(m * 10) / 10,
+    Math.round(+(m * 10).toFixed(6)) / 10,
   );
-export const deficit = (pieces: Piece[]) => pieces.reduce((a, p) => a + (creuse(p) ? p.v : -p.v), TROU);
+export const total = (valeurs: number[]) => valeurs.reduce((a, v) => a + Math.round(v * 100), 0) / 100;
+export const deficit = (pieces: Piece[]) => total([TROU, ...pieces.map((p) => (creuse(p) ? p.v : -p.v))]);
 export const coder = (ids: string[]) => {
   let avant = -1;
   return ids
