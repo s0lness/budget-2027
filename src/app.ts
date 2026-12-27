@@ -15,7 +15,7 @@ import {
   type Origine,
   type Piece,
 } from "./donnees";
-import { coder, creuse, decoder, deficit, nombre as f, total, VOTE, estVote } from "./lien";
+import { coder, creuse, decoder, deficit, dixieme, nombre as f, total, VOTE, estVote } from "./lien";
 import { resultat } from "./partage";
 
 type Filtre = Origine | "debat";
@@ -1405,7 +1405,6 @@ let titreListe = "";
 function apres() {
   const tous = [...ordre, ...couts],
     { reste, entre } = chiffres(ordre, couts),
-    dixieme = (v: number) => Math.round(v * 10) / 10,
     ecart = dixieme(reste),
     recettes = dixieme(entre),
     depenses = dixieme(recettes + ecart),
@@ -1570,7 +1569,7 @@ addEventListener("popstate", () => {
   const e = history.state as Etape | null;
   if (e) {
     reprendre(e, e.recu || recu);
-    montrer(e.n);
+    montrer(e.n === 3 && !ordre.length && !couts.length ? 2 : e.n);
   } else if (recevoir()) montrer(3);
 });
 $("zero").onclick = () => {

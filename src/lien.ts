@@ -2,9 +2,10 @@ import { numeros, P, pieces as toutes, TROU, type Piece } from "./donnees";
 
 const LETTRES = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 export const creuse = (p: Piece) => p.g === "dp" || p.g === "rm";
+export const dixieme = (m: number) => (Math.sign(m) * Math.round(+(Math.abs(m) * 10).toFixed(6))) / 10 || 0;
 export const nombre = (m: number) =>
   ((n) => n.toLocaleString("fr-FR", { maximumFractionDigits: 1, minimumFractionDigits: n % 1 && Math.abs(n) < 1000 ? 1 : 0 }))(
-    Math.round(+(m * 10).toFixed(6)) / 10,
+    dixieme(m),
   );
 export const total = (valeurs: number[]) => valeurs.reduce((a, v) => a + Math.round(v * 100), 0) / 100;
 export const deficit = (pieces: Piece[]) => total([TROU, ...pieces.map((p) => (creuse(p) ? p.v : -p.v))]);

@@ -1,5 +1,5 @@
 import { PREVU, TROU, type Piece } from "./donnees";
-import { deficit, estVote, nombre, total } from "./lien";
+import { deficit, dixieme, estVote, nombre, total } from "./lien";
 
 const CUBE = 5;
 const RANG = 8;
@@ -24,7 +24,7 @@ function repartir(parts: number[]) {
 export function resultat(pieces: Piece[], adresse: string, recu: boolean) {
   const somme = (g: Piece["g"]) => total(pieces.filter((p) => p.g === g).map((p) => p.v)),
     [plus, moins, perdu, ajoute] = [somme("rp"), somme("dm"), somme("rm"), somme("dp")],
-    reste = Math.round(deficit(pieces) * 10) / 10,
+    reste = dixieme(deficit(pieces)),
     [vert, rouge, blanc] = repartir([plus, moins, Math.max(0, reste)]) as [number, number, number],
     cubes = [..."🟩".repeat(vert) + "🟥".repeat(rouge) + "⬜".repeat(blanc)],
     rangs = Array.from({ length: Math.ceil(cubes.length / RANG) }, (_, i) => cubes.slice(i * RANG, (i + 1) * RANG).join("")),

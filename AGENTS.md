@@ -150,7 +150,7 @@ public et `noindex` (25/12/2026). Aucun lien visible avec 2027.sylve.org.
   La synthèse NFP de l'Institut Montaigne colle le mauvais titre au 6,3 : son PDF, p. 15, chiffre l'épargne salariale et les heures supplémentaires, pas la hausse des cotisations retraite.
 - `src/apercu.png` : image du lien partagé, 1200 × 630, dessinée à part ; à refaire si le nom ou les couleurs changent.
 - `src/_headers` interdit tout script extérieur, toute connexion et tout attribut `style` dans le HTML : passer par une classe.
-  `no-transform` empêche Cloudflare d'insérer sa mesure d'audience.
+  `no-transform` empêche Cloudflare d'insérer sa mesure d'audience. Il coupe aussi la compression : jamais sur le JS ni le CSS (27/12/2026).
 - Les couleurs des canvas viennent du CSS : premier dessin à `load`, jamais avant. Safari lance le script avant que la feuille de style
   soit là, et tout sortait en noir (vu sur iPhone, 25/12/2026).
 - Au chargement, Safari peut annoncer une largeur nulle et `devicePixelRatio` à 1 : sur écran tactile, `toile` dessine toujours en 3x au moins, sinon tout
